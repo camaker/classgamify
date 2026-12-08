@@ -58,7 +58,9 @@ export const Route = createFileRoute('/play/$shareId')({
     return seo(buildAssignmentSharePath(params.shareId), {
       title: `${seoView.titlePrefix} | ${websiteConfig.metadata?.name}`,
       description: seoView.description,
-      robots: 'noindex,follow',
+      // Only the bundled starter demo is public and listed in the sitemap.
+      // Real assignment links stay out of search results.
+      robots: starterDemo ? undefined : 'noindex,follow',
     });
   },
   component: PlayPage,

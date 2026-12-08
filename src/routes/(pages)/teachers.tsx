@@ -210,9 +210,8 @@ function TeachersPage() {
 }
 
 /**
- * Locales whose `/teachers` page carries the template chooser and localized
- * template links. The remaining translations are still on the older, thinner
- * version and are tracked as follow-up work.
+ * Every published `/teachers` locale now carries the template chooser and
+ * localized template links.
  */
 const TEACHER_CHOOSER_LOCALES: readonly string[] = [
   'en',
@@ -220,6 +219,11 @@ const TEACHER_CHOOSER_LOCALES: readonly string[] = [
   'fr',
   'de',
   'es',
+  'ja',
+  'ko',
+  'it',
+  'pt-BR',
+  'ar',
 ];
 
 const TEACHER_GUIDE_LINKS = [

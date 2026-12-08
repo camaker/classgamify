@@ -13157,6 +13157,7 @@ assert.deepEqual(
   [
     'home',
     'templates',
+    'play-demo-food',
     'classroom-quiz-game',
     'classroom-matching-game',
     'review-game-for-classroom',
@@ -13217,6 +13218,8 @@ const publicIndexingBaseUrl = 'https://classgamify.example/';
 const robotsTxt = buildRobotsTxt({ baseUrl: publicIndexingBaseUrl });
 verifyDomainAssertions(() => {
 assert.match(robotsTxt, /^User-agent: \*\nAllow: \//);
+assert.match(robotsTxt, /Allow: \/play\/demo-/);
+assert.match(robotsTxt, /Allow: \/fr\/play\/demo-/);
 assert.match(robotsTxt, /Disallow: \/play/);
 assert.match(robotsTxt, /Disallow: \/zh\/play/);
 assert.match(
@@ -13268,7 +13271,7 @@ assert.match(
   /getSortedPosts\(baseLocale\)\.map\(\(post\) => \(\{[\s\S]*lastmod: post\.date[\s\S]*path: `\$\{Routes\.Blog\}\/\$\{post\.slug\}`/,
   'Sitemap should derive indexed editorial URLs from the ClassGamify blog collection.'
 );
-assert.doesNotMatch(publicRoutesSource, /Routes\.StudentPreview/);
+assert.match(publicRoutesSource, /Routes\.StudentPreview/);
 assert.doesNotMatch(
   indexedStaticRoutePathText + publicIndexingSource,
   /Routes\.Changelog|['"]\/changelog|['"]\/hsk|['"]\/hanzi|['"]\/learn|getlangstudy/i,
@@ -13307,10 +13310,9 @@ assert.match(
   sitemapXml,
   /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/classgamify\.example\/worksheets" \/>/
 );
-assert.doesNotMatch(
-  sitemapXml,
-  /\/play\/demo-food|\/learn|\/hsk|\/hanzi|getlangstudy/i
-);
+assert.match(sitemapXml, /\/play\/demo-food<\/loc>/);
+assert.match(sitemapXml, /\/fr\/play\/demo-food<\/loc>/);
+assert.doesNotMatch(sitemapXml, /\/learn|\/hsk|\/hanzi|getlangstudy/i);
 assert.deepEqual(WEB_MANIFEST_HEADERS, {
   'Cache-Control': 'public, max-age=3600',
   'Content-Type': 'application/manifest+json; charset=utf-8',
@@ -13349,7 +13351,7 @@ assert.doesNotMatch(
 );
 assert.doesNotMatch(routeConstantsSource, /['"]\/play\/demo-food['"]/);
 assert.equal(isLocalizedPath('/worksheets'), true);
-assert.equal(isLocalizedPath('/play/demo-food'), false);
+assert.equal(isLocalizedPath('/play/demo-food'), true);
 assert.equal(isLinkActive(Routes.Templates, '/zh/templates'), true);
 assert.equal(isLinkActive(Routes.ContactClassroom, '/zh/contact?subject=classroom'), true);
 assert.equal(isLinkActive(Routes.Blog, '/blog/wordwall-style-activity-loop'), false);
@@ -13878,7 +13880,11 @@ assert.doesNotMatch(
   /instructions\?\.trim\(\)/,
   'Student runner instructions should not use trim-only display normalization.'
 );
-assert.match(playRouteSource, /robots: 'noindex,follow'/);
+assert.match(
+  playRouteSource,
+  /robots: starterDemo \? undefined : 'noindex,follow'/,
+  'Only the public demo should be indexable; real assignment links stay noindex.'
+);
 assert.match(
   playRouteSource,
   /seo\(buildAssignmentSharePath\(params\.shareId\),/,

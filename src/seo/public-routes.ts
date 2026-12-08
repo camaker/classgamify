@@ -17,6 +17,7 @@ type PublicIndexableRouteId =
   | 'contact'
   | 'cookie'
   | 'home'
+  | 'play-demo-food'
   | 'pricing'
   | 'privacy'
   | 'roadmap'
@@ -30,6 +31,8 @@ type PublicIndexableRouteId =
   | 'template-open-box'
   | 'terms'
   | 'worksheets';
+
+type PublicRobotsAllowRuleId = 'play-demo';
 
 type PublicRobotsDisallowRuleId =
   | 'admin'
@@ -57,6 +60,11 @@ type PublicIndexableStaticRoute = {
   path: string;
 };
 
+type PublicRobotsAllowRule = {
+  id: PublicRobotsAllowRuleId;
+  path: string;
+};
+
 type PublicRobotsDisallowRule = {
   id: PublicRobotsDisallowRuleId;
   path: string;
@@ -70,6 +78,13 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     localeLastmod: { en: '2026-11-23', zh: '2026-11-23' },
   },
   { id: 'templates', path: Routes.Templates, lastmod: '2026-12-08' },
+  {
+    // The only public /play demo: it is server-rendered, linked from the
+    // homepage and quiz guide, and indexed in every locale.
+    id: 'play-demo-food',
+    path: Routes.StudentPreview,
+    lastmod: '2026-12-08',
+  },
   {
     id: 'classroom-quiz-game',
     path: '/classroom-quiz-game',
@@ -139,14 +154,7 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
   {
     id: 'teachers',
     path: Routes.Teachers,
-    lastmod: '2026-07-07',
-    localeLastmod: {
-      en: '2026-12-08',
-      zh: '2026-12-08',
-      fr: '2026-12-08',
-      de: '2026-12-08',
-      es: '2026-12-08',
-    },
+    lastmod: '2026-12-08',
   },
   {
     id: 'contact',
@@ -232,6 +240,11 @@ export function linkChangesLocale(path: string | undefined) {
 export const PUBLIC_LOCALIZED_PATHS = PUBLIC_INDEXABLE_STATIC_ROUTES.filter(
   (route) => !('localized' in route) || route.localized !== false
 ).map((route) => route.path);
+
+export const PUBLIC_ROBOTS_ALLOW_RULES = [
+  // Keep the generic /play disallow, but let crawlers reach demo paths.
+  { id: 'play-demo', path: '/play/demo-' },
+] as const satisfies readonly PublicRobotsAllowRule[];
 
 export const PUBLIC_ROBOTS_DISALLOW_RULES = [
   { id: 'auth', path: Routes.Auth },

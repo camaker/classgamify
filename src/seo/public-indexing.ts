@@ -16,6 +16,7 @@ import { getBaseUrl } from '@/lib/urls';
 import {
   getIndexableLocalesForStaticPath,
   PUBLIC_INDEXABLE_STATIC_ROUTES,
+  PUBLIC_ROBOTS_ALLOW_RULES,
   PUBLIC_ROBOTS_DISALLOW_RULES,
 } from '@/seo/public-routes';
 
@@ -56,6 +57,7 @@ export function buildRobotsTxt({ baseUrl = getBaseUrl() } = {}) {
 
   return `User-agent: *
 Allow: /
+${getRobotsAllowLines().join('\n')}
 ${getRobotsDisallowLines().join('\n')}
 
 Sitemap: ${base}/sitemap.xml`;
@@ -134,9 +136,19 @@ ${pages}
 
 ## Notes
 
-- Student play links (/play/...), teacher dashboard, settings, and print pages are private and not meant for indexing.
+- Student assignment links (/play/:shareId), teacher dashboard, settings, and print pages are private and not meant for indexing. The public food-vocabulary demo lives at /play/demo-food.
 - Pricing and plan limits are on the pricing page.
 `;
+}
+
+function getRobotsAllowLines() {
+  return getRobotsAllowPaths().map((path) => `Allow: ${path}`);
+}
+
+export function getRobotsAllowPaths() {
+  return PUBLIC_ROBOTS_ALLOW_RULES.flatMap((rule) =>
+    getLocalizedPublicPathVariants(rule.path)
+  );
 }
 
 function getRobotsDisallowLines() {

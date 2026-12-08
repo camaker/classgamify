@@ -510,6 +510,36 @@ test.describe('public page smoke coverage', () => {
     await expect(cards.getByText('Individual', { exact: true })).toHaveCount(0);
   });
 
+  test('teachers page uses the same class format for Open the box', async ({
+    page,
+  }) => {
+    await page.goto('/teachers');
+    await expect(
+      page.locator('dl').filter({ hasText: 'Open the box' })
+    ).toContainText('Whole class');
+    await expect(
+      page.locator('tbody tr').filter({ hasText: 'Open the box' })
+    ).toContainText('Whole class');
+  });
+
+  test('public demo is discoverable while other play links stay blocked', async ({
+    request,
+  }) => {
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Allow: /play/demo-');
+    expect(robots).toContain('Allow: /fr/play/demo-');
+    expect(robots).toContain('Disallow: /play');
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('/play/demo-food</loc>');
+    expect(sitemap).toContain('/fr/play/demo-food</loc>');
+
+    const demo = await request.get('/play/demo-food');
+    expect(demo.status()).toBe(200);
+    const html = (await demo.text()) ?? '';
+    expect(html).not.toContain('name="robots"');
+  });
+
   test('health check responds with pong', async ({ request }) => {
     const response = await request.get('/api/ping');
 
