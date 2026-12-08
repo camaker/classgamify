@@ -22,11 +22,13 @@ import {
 import { Link } from '@tanstack/react-router';
 
 type StudentRunnerHeaderCardProps = {
+  headingLevel?: 'h1' | 'h2';
   templateLabel: string;
   view: StudentRunnerHeaderView;
 };
 
 export function StudentRunnerHeaderCard({
+  headingLevel = 'h1',
   templateLabel,
   view,
 }: StudentRunnerHeaderCardProps) {
@@ -34,14 +36,15 @@ export function StudentRunnerHeaderCard({
     view.ruleSummaryView.items,
     view.ruleSummaryView.summary
   );
+  const Heading = headingLevel;
 
   return (
     <header className="grid gap-5">
       <div className="grid gap-2">
         <p className="font-semibold text-primary text-sm">{templateLabel}</p>
-        <h1 className="text-balance font-bold text-3xl tracking-tight md:text-4xl">
+        <Heading className="text-balance font-bold text-3xl tracking-tight md:text-4xl">
           {view.title}
-        </h1>
+        </Heading>
         <p className="max-w-2xl text-base text-muted-foreground leading-7">
           {m.student_play_intro()}
         </p>

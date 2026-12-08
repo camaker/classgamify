@@ -35202,9 +35202,10 @@ assert.deepEqual(buildTemplatesPageViewModel(), {
     description:
       'See a real starter example for each format. Open one in the editor, add your lesson content, then share it with students.',
     studentPreviewAction: {
-      ariaLabel: 'Open the demo student assignment preview.',
-      label: 'Open student preview',
-      to: Routes.StudentPreview,
+      ariaLabel:
+        'Open the match up template guide and play its example without an account.',
+      label: 'Try a live example',
+      to: Routes.TemplateMatchUpDemo,
     },
     title: 'Editable classroom game templates',
   },
@@ -35431,7 +35432,7 @@ assert.deepEqual(teachersPageVisibleView, {
   hero: {
     badgeLabel: 'Teachers and learning teams',
     description:
-      'Create an activity, switch games, publish a student link, and review student results.',
+      'Choose by the lesson content you already have — vocabulary, questions, pairs, or groups — and try each template before you create an activity.',
     primaryAction: {
       ariaLabel: 'Create a reusable activity from the teachers page.',
       label: 'Create activity',
@@ -35442,8 +35443,7 @@ assert.deepEqual(teachersPageVisibleView, {
       label: 'Talk to us',
       to: Routes.ContactClassroom,
     },
-    title:
-      'Build repeatable game-based assignments from the lessons you already teach.',
+    title: 'Pick a classroom game by what you teach',
   },
   schoolCta: {
     action: {
@@ -36014,7 +36014,7 @@ assert.match(
 );
 assert.match(
   templateEntrySource,
-  /export type CreateActivityTemplateSearch = \{[\s\S]*source\?: CreateActivityTemplateSource;[\s\S]*template: ActivityTemplateType;[\s\S]*export type CreateActivityTemplateSource = 'templates' \| 'worksheets';[\s\S]*export type TemplateEntryAction = \{[\s\S]*search: CreateActivityTemplateSearch;[\s\S]*to: typeof Routes\.Create;[\s\S]*export type TemplateEntryLinkAction = \{[\s\S]*to: typeof Routes\.StudentPreview \| typeof Routes\.Templates;[\s\S]*export type TemplateEntryCreateLinkAction = \{[\s\S]*label: string;[\s\S]*to: typeof Routes\.Create;[\s\S]*buildTemplateCreateSearch\(\s*template: ActivityTemplateType,[\s\S]*source\?: CreateActivityTemplateSource[\s\S]*parseCreateActivityTemplateSearch\([\s\S]*\): ActivityTemplateType \| undefined[\s\S]*parseCreateActivityTemplateSourceSearch\([\s\S]*\): CreateActivityTemplateSource \| undefined/,
+  /export type CreateActivityTemplateSearch = \{[\s\S]*source\?: CreateActivityTemplateSource;[\s\S]*template: ActivityTemplateType;[\s\S]*export type CreateActivityTemplateSource = 'templates' \| 'worksheets';[\s\S]*export type TemplateEntryAction = \{[\s\S]*search: CreateActivityTemplateSearch;[\s\S]*to: typeof Routes\.Create;[\s\S]*export type TemplateEntryLinkAction = \{[\s\S]*to:[\s\S]*typeof Routes\.StudentPreview[\s\S]*typeof Routes\.Templates[\s\S]*typeof Routes\.TemplateMatchUpDemo;[\s\S]*export type TemplateEntryCreateLinkAction = \{[\s\S]*label: string;[\s\S]*to: typeof Routes\.Create;[\s\S]*buildTemplateCreateSearch\(\s*template: ActivityTemplateType,[\s\S]*source\?: CreateActivityTemplateSource[\s\S]*parseCreateActivityTemplateSearch\([\s\S]*\): ActivityTemplateType \| undefined[\s\S]*parseCreateActivityTemplateSourceSearch\([\s\S]*\): CreateActivityTemplateSource \| undefined/,
   'Template entry helpers should expose explicit create-search source, action, link-action, and create-link contracts.'
 );
 assert.doesNotMatch(

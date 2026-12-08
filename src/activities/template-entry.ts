@@ -29,7 +29,10 @@ export type TemplateEntryAction = {
 export type TemplateEntryLinkAction = {
   ariaLabel: string;
   label: string;
-  to: typeof Routes.StudentPreview | typeof Routes.Templates;
+  to:
+    | typeof Routes.StudentPreview
+    | typeof Routes.Templates
+    | typeof Routes.TemplateMatchUpDemo;
 };
 
 export type TemplateEntryCreateLinkAction = {

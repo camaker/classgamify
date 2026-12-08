@@ -40,6 +40,19 @@ function formatLocaleMessage(message: string, values: Record<string, string>) {
 }
 
 test.describe('student runner', () => {
+  test('starter demo server-renders a heading, explanation, and first question', async ({
+    request,
+  }) => {
+    const response = await request.get('/play/demo-food');
+    expect(response.status()).toBe(200);
+    const html = (await response.text()) ?? '';
+
+    expect(html).toContain('<h1');
+    expect(html).toContain(getLocaleMessage('en', 'student_demo_heading'));
+    expect(html).toContain('Which word means a red or green fruit?');
+    expect(html).not.toContain('Loading student activity...');
+  });
+
   test('starter play link stays interactive while read-only', async ({
     page,
   }) => {
@@ -79,24 +92,31 @@ test.describe('student runner', () => {
       )
     ).toBeVisible();
 
-    await page
-      .getByRole('button', {
-        name: getLocaleMessage('en', 'activity_starter_food_vocabulary_apple'),
-      })
-      .first()
-      .click();
-    await expect(
-      page.getByText(
-        formatLocaleMessage(
-          getLocaleMessage('en', 'student_attempt_progress_label'),
-          {
-            answeredCount: '1',
-            itemCount: '3',
-            verb: getLocaleMessage('en', 'student_attempt_progress_answered'),
-          }
+    // The demo is server-rendered now, so wait for hydration by retrying the
+    // click until the progress state actually moves.
+    await expect(async () => {
+      await page
+        .getByRole('button', {
+          name: getLocaleMessage(
+            'en',
+            'activity_starter_food_vocabulary_apple'
+          ),
+        })
+        .first()
+        .click({ timeout: 1000 });
+      await expect(
+        page.getByText(
+          formatLocaleMessage(
+            getLocaleMessage('en', 'student_attempt_progress_label'),
+            {
+              answeredCount: '1',
+              itemCount: '3',
+              verb: getLocaleMessage('en', 'student_attempt_progress_answered'),
+            }
+          )
         )
-      )
-    ).toBeVisible();
+      ).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 20_000 });
 
     // Answering a question moves the runner on to the next one.
     await expect(
@@ -107,24 +127,26 @@ test.describe('student runner', () => {
         )
       )
     ).toBeVisible();
-    await page
-      .getByRole('button', {
-        name: getLocaleMessage('en', 'activity_starter_food_vocabulary_milk'),
-      })
-      .first()
-      .click();
-    await expect(
-      page.getByText(
-        formatLocaleMessage(
-          getLocaleMessage('en', 'student_attempt_progress_label'),
-          {
-            answeredCount: '2',
-            itemCount: '3',
-            verb: getLocaleMessage('en', 'student_attempt_progress_answered'),
-          }
+    await expect(async () => {
+      await page
+        .getByRole('button', {
+          name: getLocaleMessage('en', 'activity_starter_food_vocabulary_milk'),
+        })
+        .first()
+        .click({ timeout: 1000 });
+      await expect(
+        page.getByText(
+          formatLocaleMessage(
+            getLocaleMessage('en', 'student_attempt_progress_label'),
+            {
+              answeredCount: '2',
+              itemCount: '3',
+              verb: getLocaleMessage('en', 'student_attempt_progress_answered'),
+            }
+          )
         )
-      )
-    ).toBeVisible();
+      ).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 20_000 });
 
     const submitButton = page.getByRole('button', {
       name: getLocaleMessage('en', 'student_attempt_submit_answers'),
@@ -179,22 +201,24 @@ test.describe('student runner', () => {
       })
     ).toBeDisabled();
 
-    await page
-      .getByRole('button', {
-        name: formatLocaleMessage(
-          getLocaleMessage('en', 'student_play_go_to_question'),
-          { number: '3' }
-        ),
-      })
-      .click();
-    await expect(
-      page.getByText(
-        formatLocaleMessage(
-          getLocaleMessage('en', 'student_play_question_position'),
-          { current: '3', total: '3' }
+    await expect(async () => {
+      await page
+        .getByRole('button', {
+          name: formatLocaleMessage(
+            getLocaleMessage('en', 'student_play_go_to_question'),
+            { number: '3' }
+          ),
+        })
+        .click({ timeout: 1000 });
+      await expect(
+        page.getByText(
+          formatLocaleMessage(
+            getLocaleMessage('en', 'student_play_question_position'),
+            { current: '3', total: '3' }
+          )
         )
-      )
-    ).toBeVisible();
+      ).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 20_000 });
 
     // Full rules stay behind the disclosure until the student opens it.
     const rulesToggle = page.getByText(

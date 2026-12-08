@@ -69,7 +69,7 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     lastmod: '2026-11-26',
     localeLastmod: { en: '2026-11-23', zh: '2026-11-23' },
   },
-  { id: 'templates', path: Routes.Templates, lastmod: '2026-11-26' },
+  { id: 'templates', path: Routes.Templates, lastmod: '2026-12-08' },
   {
     id: 'classroom-quiz-game',
     path: '/classroom-quiz-game',
@@ -140,7 +140,13 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     id: 'teachers',
     path: Routes.Teachers,
     lastmod: '2026-07-07',
-    localeLastmod: { en: '2026-11-26' },
+    localeLastmod: {
+      en: '2026-12-08',
+      zh: '2026-12-08',
+      fr: '2026-12-08',
+      de: '2026-12-08',
+      es: '2026-12-08',
+    },
   },
   {
     id: 'contact',

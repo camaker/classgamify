@@ -535,11 +535,27 @@ export function buildStudentRunnerPageState({
   shareId: string;
   starterPreview: StudentRunnerStarterPreview;
 }): StudentRunnerPageState {
+  const normalizedShareId = normalizeAssignmentShareSlug(shareId);
+
+  // The starter demo is bundled with the app, not fetched. Resolve it before
+  // the loading branch so the first server response already contains a
+  // heading, an explanation, and the first playable question instead of a
+  // JavaScript-only "Loading" shell.
+  if (
+    normalizedShareId ===
+    normalizeAssignmentShareSlug(starterPreview.assignment.shareId)
+  ) {
+    return buildStudentRunnerReadyState({
+      activity: starterPreview.activity,
+      assignment: starterPreview.assignment,
+      runtimeItems: starterPreview.runtimeItems,
+      source: 'starter-preview',
+    });
+  }
+
   if (isLoading) {
     return { status: 'loading' };
   }
-
-  const normalizedShareId = normalizeAssignmentShareSlug(shareId);
 
   if (data?.status === 'available') {
     const assignment = buildPublicAssignmentPreviewAssignment(data.payload);

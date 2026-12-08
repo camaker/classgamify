@@ -1051,6 +1051,17 @@
       "activity_form_other_content_summary",
       "activity_new_page_description",
       "activity_new_page_title"
+    ],
+    "teachers-chooser": [
+      "teachers_page_chooser_title",
+      "teachers_page_chooser_description",
+      "teachers_page_chooser_caption",
+      "teachers_page_chooser_template_column",
+      "teachers_page_chooser_best_for_column",
+      "teachers_page_chooser_format_column",
+      "teachers_page_chooser_links_lead",
+      "teachers_page_chooser_browse_templates",
+      "teachers_page_chooser_browse_worksheets"
     ]
   },
   "englishOnlyKeys": [

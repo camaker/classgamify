@@ -204,7 +204,9 @@ export function buildTemplatesPageViewModel({
       studentPreviewAction: {
         ariaLabel: m.templates_page_student_preview_action_aria_label(),
         label: m.templates_page_open_student_preview(),
-        to: Routes.StudentPreview,
+        // The starter /play link is robots-blocked and was only a JS shell;
+        // send visitors to a template guide that plays a real example inline.
+        to: Routes.TemplateMatchUpDemo,
       },
       title: m.templates_page_title(),
     },
