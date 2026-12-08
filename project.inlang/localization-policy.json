@@ -1062,6 +1062,18 @@
       "teachers_page_chooser_links_lead",
       "teachers_page_chooser_browse_templates",
       "teachers_page_chooser_browse_worksheets"
+    ],
+    "teachers-scenarios": [
+      "teachers_page_scenarios_title",
+      "teachers_page_scenario_review_title",
+      "teachers_page_scenario_review_body",
+      "teachers_page_scenario_review_link",
+      "teachers_page_scenario_vocabulary_title",
+      "teachers_page_scenario_vocabulary_body",
+      "teachers_page_scenario_vocabulary_link",
+      "teachers_page_scenario_groups_title",
+      "teachers_page_scenario_groups_body",
+      "teachers_page_scenario_groups_link"
     ]
   },
   "englishOnlyKeys": [
@@ -1607,7 +1619,6 @@
   ],
   "englishOnlyKeyPatterns": [
     "^legal_",
-    "legal",
     "privacy",
     "terms",
     "cookie",

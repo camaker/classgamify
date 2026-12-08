@@ -63,14 +63,16 @@ export function parseCreateActivityTemplateSourceSearch(
 export function buildTemplateEntryAction(
   template: ActivityTemplateDefinition
 ): TemplateEntryAction {
+  // Use the full template name so the card title and its start button say the
+  // same thing in every locale; short names remain for editor badges.
   const label = m.activity_template_start_action({
-    template: template.shortName,
+    template: template.name,
   });
 
   return {
     ariaLabel: m.template_entry_action_aria_label({
       label,
-      template: template.shortName,
+      template: template.name,
     }),
     label,
     search: buildTemplateCreateSearch(template.type, 'templates'),

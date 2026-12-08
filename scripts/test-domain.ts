@@ -12883,7 +12883,7 @@ assert.match(
 );
 assert.match(
   publicPagesSpecSource,
-  /getLocaleMessage\(locale, 'worksheets_page_title'\)[\s\S]*getLocaleMessage\(locale, mode\.titleKey\)[\s\S]*getLocaleMessage\(locale, mode\.actionKey\)[\s\S]*getLocaleMessage\(locale, 'templates_page_title'\)[\s\S]*getTemplateEntryActionLabel\(locale, action\.shortNameKey\)/,
+  /getLocaleMessage\(locale, 'worksheets_page_title'\)[\s\S]*getLocaleMessage\(locale, mode\.titleKey\)[\s\S]*getLocaleMessage\(locale, mode\.actionKey\)[\s\S]*getLocaleMessage\(locale, 'templates_page_title'\)[\s\S]*getTemplateEntryActionLabel\(locale, action\.nameKey\)/,
   'Public entry E2E tests should assert localized headings, worksheet mode titles, and create actions through locale keys.'
 );
 assert.match(
@@ -34626,8 +34626,8 @@ assert.deepEqual(buildTemplateCreateSearch('line-match'), {
 assert.deepEqual(
   activityTemplates.map((template) => buildTemplateEntryAction(template)),
   activityTemplates.map((template) => ({
-    ariaLabel: `Start ${template.shortName}. Opens the activity editor with ${template.shortName} selected and its scaffold ready for teacher review.`,
-    label: `Start ${template.shortName}`,
+    ariaLabel: `Start ${template.name}. Opens the activity editor with ${template.name} selected and its scaffold ready for teacher review.`,
+    label: `Start ${template.name}`,
     search: { source: 'templates', template: template.type },
     to: Routes.Create,
   }))
@@ -35167,8 +35167,8 @@ verifyDomainAssertions(() => {
 assert.deepEqual(buildTemplatesPageViewModel(), {
   cards: activityTemplates.map((template) => ({
     action: {
-      ariaLabel: `Start ${template.shortName}. Opens the activity editor with ${template.shortName} selected and its scaffold ready for teacher review.`,
-      label: `Start ${template.shortName}`,
+      ariaLabel: `Start ${template.name}. Opens the activity editor with ${template.name} selected and its scaffold ready for teacher review.`,
+      label: `Start ${template.name}`,
       search: { source: 'templates', template: template.type },
       to: Routes.Create,
     },

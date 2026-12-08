@@ -204,6 +204,8 @@ function TeachersPage() {
         {TEACHER_CHOOSER_LOCALES.includes(getLocale()) ? (
           <TemplateChooser />
         ) : null}
+
+        <TeacherScenarios />
       </div>
     </Container>
   );
@@ -213,6 +215,68 @@ function TeachersPage() {
  * Every published `/teachers` locale now carries the template chooser and
  * localized template links.
  */
+/**
+ * Practical, action-first scenarios that extend the chooser. Each paragraph
+ * starts from lesson content the teacher already has and names the search
+ * intent in the page copy, without turning the page into a sales pitch.
+ */
+function TeacherScenarios() {
+  const english = getLocale() === 'en';
+  const localizedTemplatesHref = getPathWithLocale(Routes.Templates);
+  const scenarios = [
+    {
+      body: m.teachers_page_scenario_review_body(),
+      href: english ? '/review-game-for-classroom' : localizedTemplatesHref,
+      id: 'review',
+      linkLabel: m.teachers_page_scenario_review_link(),
+      title: m.teachers_page_scenario_review_title(),
+    },
+    {
+      body: m.teachers_page_scenario_vocabulary_body(),
+      href: english ? '/classroom-matching-game' : localizedTemplatesHref,
+      id: 'vocabulary',
+      linkLabel: m.teachers_page_scenario_vocabulary_link(),
+      title: m.teachers_page_scenario_vocabulary_title(),
+    },
+    {
+      body: m.teachers_page_scenario_groups_body(),
+      href: english
+        ? TEMPLATE_GUIDE_PATHS['group-sort']
+        : localizedTemplatesHref,
+      id: 'groups',
+      linkLabel: m.teachers_page_scenario_groups_link(),
+      title: m.teachers_page_scenario_groups_title(),
+    },
+  ];
+
+  return (
+    <section aria-labelledby="teachers-scenarios-heading" className="space-y-4">
+      <h2
+        id="teachers-scenarios-heading"
+        className="text-2xl font-semibold tracking-normal"
+      >
+        {m.teachers_page_scenarios_title()}
+      </h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {scenarios.map((scenario) => (
+          <article key={scenario.id} className="rounded-lg border bg-card p-5">
+            <h3 className="font-semibold">{scenario.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {scenario.body}
+            </p>
+            <a
+              className="mt-4 inline-flex font-medium text-primary text-sm underline-offset-4 hover:underline"
+              href={scenario.href}
+            >
+              {scenario.linkLabel}
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const TEACHER_CHOOSER_LOCALES: readonly string[] = [
   'en',
   'zh',
