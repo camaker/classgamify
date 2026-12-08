@@ -7,8 +7,10 @@ import {
 } from '@/locale/paraglide/runtime';
 
 type PublicIndexableRouteId =
+  | 'bingo-game-generator'
   | 'blog'
   | 'about'
+  | 'board-game-maker'
   | 'classroom-quiz-game'
   | 'classroom-matching-game'
   | 'review-game-for-classroom'
@@ -107,6 +109,18 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     id: 'spelling-game-generator',
     path: '/spelling-game-generator',
     lastmod: '2026-11-26',
+    localized: false,
+  },
+  {
+    id: 'bingo-game-generator',
+    path: '/bingo-game-generator',
+    lastmod: '2026-12-08',
+    localized: false,
+  },
+  {
+    id: 'board-game-maker',
+    path: '/board-game-maker',
+    lastmod: '2026-12-08',
     localized: false,
   },
   {

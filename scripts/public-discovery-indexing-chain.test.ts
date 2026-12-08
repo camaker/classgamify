@@ -73,6 +73,8 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
       ['classroom-matching-game', '/classroom-matching-game'],
       ['review-game-for-classroom', '/review-game-for-classroom'],
       ['spelling-game-generator', '/spelling-game-generator'],
+      ['bingo-game-generator', '/bingo-game-generator'],
+      ['board-game-maker', '/board-game-maker'],
       ['juegos-para-clase', '/juegos-para-clase'],
       ['template-match-up', '/templates/match-up'],
       ['template-line-match', '/templates/line-match'],
@@ -130,6 +132,8 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
     buildSitemap(),
     /<loc>https?:\/\/[^<]+\/templates<\/loc>|<loc>\/templates<\/loc>/
   );
+  assert.match(buildSitemap(), /\/bingo-game-generator<\/loc>/);
+  assert.match(buildSitemap(), /\/board-game-maker<\/loc>/);
   assert.match(buildRobotsTxt(), /Disallow: \/dashboard/);
   assert.match(buildRobotsTxt(), /Disallow: \/settings/);
   assert.match(buildRobotsTxt(), /Allow: \/play\/demo-/);

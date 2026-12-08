@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BingoGameGeneratorRouteImport } from './routes/bingo-game-generator'
+import { Route as BoardGameMakerRouteImport } from './routes/board-game-maker'
 import { Route as ClassroomMatchingGameRouteImport } from './routes/classroom-matching-game'
 import { Route as ClassroomQuizGameRouteImport } from './routes/classroom-quiz-game'
 import { Route as CreateRouteImport } from './routes/create'
@@ -83,6 +85,16 @@ const AdminRoute = AdminRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BingoGameGeneratorRoute = BingoGameGeneratorRouteImport.update({
+  id: '/bingo-game-generator',
+  path: '/bingo-game-generator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardGameMakerRoute = BoardGameMakerRouteImport.update({
+  id: '/board-game-maker',
+  path: '/board-game-maker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassroomMatchingGameRoute = ClassroomMatchingGameRouteImport.update({
@@ -378,6 +390,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/bingo-game-generator': typeof BingoGameGeneratorRoute
+  '/board-game-maker': typeof BoardGameMakerRoute
   '/classroom-matching-game': typeof ClassroomMatchingGameRoute
   '/classroom-quiz-game': typeof ClassroomQuizGameRoute
   '/create': typeof CreateRoute
@@ -439,6 +453,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
+  '/bingo-game-generator': typeof BingoGameGeneratorRoute
+  '/board-game-maker': typeof BoardGameMakerRoute
   '/classroom-matching-game': typeof ClassroomMatchingGameRoute
   '/classroom-quiz-game': typeof ClassroomQuizGameRoute
   '/create': typeof CreateRoute
@@ -500,6 +516,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/bingo-game-generator': typeof BingoGameGeneratorRoute
+  '/board-game-maker': typeof BoardGameMakerRoute
   '/classroom-matching-game': typeof ClassroomMatchingGameRoute
   '/classroom-quiz-game': typeof ClassroomQuizGameRoute
   '/create': typeof CreateRoute
@@ -564,6 +582,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/bingo-game-generator'
+    | '/board-game-maker'
     | '/classroom-matching-game'
     | '/classroom-quiz-game'
     | '/create'
@@ -625,6 +645,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/bingo-game-generator'
+    | '/board-game-maker'
     | '/classroom-matching-game'
     | '/classroom-quiz-game'
     | '/create'
@@ -685,6 +707,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth'
+    | '/bingo-game-generator'
+    | '/board-game-maker'
     | '/classroom-matching-game'
     | '/classroom-quiz-game'
     | '/create'
@@ -748,6 +772,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  BingoGameGeneratorRoute: typeof BingoGameGeneratorRoute
+  BoardGameMakerRoute: typeof BoardGameMakerRoute
   ClassroomMatchingGameRoute: typeof ClassroomMatchingGameRoute
   ClassroomQuizGameRoute: typeof ClassroomQuizGameRoute
   CreateRoute: typeof CreateRoute
@@ -808,6 +834,20 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bingo-game-generator': {
+      id: '/bingo-game-generator'
+      path: '/bingo-game-generator'
+      fullPath: '/bingo-game-generator'
+      preLoaderRoute: typeof BingoGameGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/board-game-maker': {
+      id: '/board-game-maker'
+      path: '/board-game-maker'
+      fullPath: '/board-game-maker'
+      preLoaderRoute: typeof BoardGameMakerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/classroom-matching-game': {
@@ -1310,6 +1350,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  BingoGameGeneratorRoute: BingoGameGeneratorRoute,
+  BoardGameMakerRoute: BoardGameMakerRoute,
   ClassroomMatchingGameRoute: ClassroomMatchingGameRoute,
   ClassroomQuizGameRoute: ClassroomQuizGameRoute,
   CreateRoute: CreateRoute,

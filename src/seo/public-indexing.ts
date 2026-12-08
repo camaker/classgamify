@@ -102,6 +102,18 @@ const LLMS_TXT_PAGES = [
   },
   {
     description:
+      'Make printable bingo cards from your own word list, with several shuffled cards at once.',
+    path: '/bingo-game-generator',
+    title: 'Bingo game generator',
+  },
+  {
+    description:
+      'Turn review prompts into a printable classroom board game with editable spaces.',
+    path: '/board-game-maker',
+    title: 'Board game maker',
+  },
+  {
+    description:
       'Matching worksheet generator: online and printable worksheets from one activity.',
     path: Routes.Worksheets,
     title: 'Matching worksheet generator',

@@ -913,6 +913,20 @@ and `/blog` respectively instead of serving 404 pages.
 | 5k | Template pages finish localization and align card and button names | **File:** `specs/public-pages.spec.ts`. Open `/fr/templates`, `/pt-BR/templates`, and `/ar/templates`. Verify the body no longer contains the English fill-blank or open-box prompts, the footer Legal label is localized, each of the eight cards has a distinct start action, and every action label ends with the card name. |
 | 5l | Teacher page adds three practical classroom scenarios | **File:** `specs/public-pages.spec.ts`. Open `/teachers` and verify the "Put a classroom game to work" section covers review, new-vocabulary, and group-competition scenarios with the search phrases "classroom review games", "vocabulary games for the classroom", and "classroom team games"; verify the review scenario links to `/review-game-for-classroom`. |
 
+## 1a. Generator Tools
+
+**File:** `specs/generator-tools.spec.ts` | **Priority:** P1
+
+Verifies the two printable generator pages are real tools, not thin
+introduction pages. The generator logic has a fast script-level gate via
+`pnpm exec tsx --test scripts/generator-tools.test.ts`.
+
+| # | Test name | Flow |
+|---|---|---|
+| 1 | Bingo game generator makes printable cards | Open `/bingo-game-generator`; verify the H1, Title, FAQPage and BreadcrumbList JSON-LD, self canonical, no robots meta, and links to `/teachers` and `/templates`. Change the grid to 3x3 and cards to 2; verify two cards render with a FREE centre. Press Shuffle cards and verify the cards stay generated and Print cards is enabled. Verify `/fr/bingo-game-generator` returns 404. |
+| 2 | Board game maker makes a start-to-finish board | Open `/board-game-maker`; verify the H1, Title, FAQPage and BreadcrumbList JSON-LD, self canonical, no robots meta, and links to `/teachers` and `/templates`. Verify the default board has 12 spaces, the first says START and the last FINISH, change columns to 5 and the title to a unit review, and verify the printed board updates. Verify `/fr/board-game-maker` returns 404. |
+| 3 | Generator pages enter the sitemap | Request `/sitemap.xml` and verify `/bingo-game-generator` and `/board-game-maker` are listed. |
+
 ## 2. Authentication And Protected Routes
 
 **File:** `specs/auth.spec.ts` | **Priority:** P0
