@@ -157,7 +157,7 @@ function BoardGameMakerPage() {
             for whole-class turns, the{' '}
             <a
               className="font-medium text-primary underline-offset-4 hover:underline"
-              href="/templates/quiz"
+              href="/classroom-quiz-game"
             >
               quiz template
             </a>{' '}

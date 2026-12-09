@@ -35440,7 +35440,7 @@ assert.deepEqual(teachersPageVisibleView, {
   hero: {
     badgeLabel: 'Teachers and learning teams',
     description:
-      'Choose by the lesson content you already have — vocabulary, questions, pairs, or groups — and try each template before you create an activity.',
+      'Pick classroom games for teachers by the lesson content you already have — vocabulary, questions, pairs, or groups — and try each template before you create an activity.',
     primaryAction: {
       ariaLabel: 'Create a reusable activity from the teachers page.',
       label: 'Create activity',
@@ -35451,7 +35451,7 @@ assert.deepEqual(teachersPageVisibleView, {
       label: 'Talk to us',
       to: Routes.ContactClassroom,
     },
-    title: 'Pick a classroom game by what you teach',
+    title: 'Classroom games for teachers, picked by what you teach',
   },
   schoolCta: {
     action: {

@@ -151,7 +151,7 @@ function BingoGameGeneratorPage() {
             into the{' '}
             <a
               className="font-medium text-primary underline-offset-4 hover:underline"
-              href="/templates/quiz"
+              href="/classroom-quiz-game"
             >
               quiz template
             </a>{' '}
@@ -165,7 +165,7 @@ function BingoGameGeneratorPage() {
             for whole-class turns, or the{' '}
             <a
               className="font-medium text-primary underline-offset-4 hover:underline"
-              href="/templates/matching-pairs"
+              href="/classroom-matching-game"
             >
               matching pairs template
             </a>{' '}
