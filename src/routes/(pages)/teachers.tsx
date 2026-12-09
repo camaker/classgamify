@@ -1,4 +1,7 @@
-import { getActivityTemplates } from '@/activities/catalog';
+import {
+  formatActivityTemplateClassroomMode,
+  getActivityTemplates,
+} from '@/activities/catalog';
 import Container from '@/components/layout/container';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -7,6 +10,7 @@ import { m } from '@/locale/paraglide/messages';
 import { getLocale } from '@/lib/locale';
 import { Routes } from '@/lib/routes';
 import { seo } from '@/lib/seo';
+import { getPathWithLocale } from '@/lib/urls';
 import { jsonLdScript } from '@/lib/structured-data';
 import {
   buildTeachersPageViewModel,
@@ -197,11 +201,94 @@ function TeachersPage() {
           </div>
         </section>
 
-        {getLocale() === 'en' ? <TemplateChooser /> : null}
+        {TEACHER_CHOOSER_LOCALES.includes(getLocale()) ? (
+          <TemplateChooser />
+        ) : null}
+
+        <TeacherScenarios />
       </div>
     </Container>
   );
 }
+
+/**
+ * Every published `/teachers` locale now carries the template chooser and
+ * localized template links.
+ */
+/**
+ * Practical, action-first scenarios that extend the chooser. Each paragraph
+ * starts from lesson content the teacher already has and names the search
+ * intent in the page copy, without turning the page into a sales pitch.
+ */
+function TeacherScenarios() {
+  const english = getLocale() === 'en';
+  const localizedTemplatesHref = getPathWithLocale(Routes.Templates);
+  const scenarios = [
+    {
+      body: m.teachers_page_scenario_review_body(),
+      href: english ? '/review-game-for-classroom' : localizedTemplatesHref,
+      id: 'review',
+      linkLabel: m.teachers_page_scenario_review_link(),
+      title: m.teachers_page_scenario_review_title(),
+    },
+    {
+      body: m.teachers_page_scenario_vocabulary_body(),
+      href: english ? '/classroom-matching-game' : localizedTemplatesHref,
+      id: 'vocabulary',
+      linkLabel: m.teachers_page_scenario_vocabulary_link(),
+      title: m.teachers_page_scenario_vocabulary_title(),
+    },
+    {
+      body: m.teachers_page_scenario_groups_body(),
+      href: english
+        ? TEMPLATE_GUIDE_PATHS['group-sort']
+        : localizedTemplatesHref,
+      id: 'groups',
+      linkLabel: m.teachers_page_scenario_groups_link(),
+      title: m.teachers_page_scenario_groups_title(),
+    },
+  ];
+
+  return (
+    <section aria-labelledby="teachers-scenarios-heading" className="space-y-4">
+      <h2
+        id="teachers-scenarios-heading"
+        className="text-2xl font-semibold tracking-normal"
+      >
+        {m.teachers_page_scenarios_title()}
+      </h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {scenarios.map((scenario) => (
+          <article key={scenario.id} className="rounded-lg border bg-card p-5">
+            <h3 className="font-semibold">{scenario.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {scenario.body}
+            </p>
+            <a
+              className="mt-4 inline-flex font-medium text-primary text-sm underline-offset-4 hover:underline"
+              href={scenario.href}
+            >
+              {scenario.linkLabel}
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const TEACHER_CHOOSER_LOCALES: readonly string[] = [
+  'en',
+  'zh',
+  'fr',
+  'de',
+  'es',
+  'ja',
+  'ko',
+  'it',
+  'pt-BR',
+  'ar',
+];
 
 const TEACHER_GUIDE_LINKS = [
   { href: '/classroom-quiz-game', label: 'Classroom quiz game' },
@@ -214,9 +301,11 @@ const TEACHER_GUIDE_LINKS = [
   { href: '/spelling-game-generator', label: 'Spelling game generator' },
 ] as const;
 
-/** English-only chooser: which template fits which content and class format. */
+/** Which template fits which content and class format, per locale. */
 function TemplateChooser() {
   const templates = getActivityTemplates();
+  const localizedTemplatesHref = getPathWithLocale(Routes.Templates);
+  const localizedWorksheetsHref = getPathWithLocale(Routes.Worksheets);
 
   return (
     <section aria-labelledby="teachers-chooser-heading" className="space-y-4">
@@ -225,28 +314,27 @@ function TemplateChooser() {
           id="teachers-chooser-heading"
           className="text-2xl font-semibold tracking-normal"
         >
-          Pick a game by what you are teaching
+          {m.teachers_page_chooser_title()}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Every template starts from an editable example. Choose by the kind of
-          content you have and how the class will play.
+          {m.teachers_page_chooser_description()}
         </p>
       </div>
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
-            Classroom game templates by content and class format
+            {m.teachers_page_chooser_caption()}
           </caption>
           <thead className="bg-muted/50">
             <tr>
               <th className="px-4 py-3 font-semibold" scope="col">
-                Template
+                {m.teachers_page_chooser_template_column()}
               </th>
               <th className="px-4 py-3 font-semibold" scope="col">
-                Best for
+                {m.teachers_page_chooser_best_for_column()}
               </th>
               <th className="px-4 py-3 font-semibold" scope="col">
-                Class format
+                {m.teachers_page_chooser_format_column()}
               </th>
             </tr>
           </thead>
@@ -256,7 +344,11 @@ function TemplateChooser() {
                 <th className="px-4 py-3 font-medium" scope="row">
                   <a
                     className="text-primary underline-offset-4 hover:underline"
-                    href={TEMPLATE_GUIDE_PATHS[template.type]}
+                    href={
+                      getLocale() === 'en'
+                        ? TEMPLATE_GUIDE_PATHS[template.type]
+                        : localizedTemplatesHref
+                    }
                   >
                     {template.name}
                   </a>
@@ -265,34 +357,51 @@ function TemplateChooser() {
                   {template.bestFor}
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">
-                  {template.classroomMode === 'small-group'
-                    ? 'Small group'
-                    : 'Individual'}
+                  {formatActivityTemplateClassroomMode(template.classroomMode)}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-sm leading-6 text-muted-foreground">
-        Looking for a specific activity? See the{' '}
-        {TEACHER_GUIDE_LINKS.map((link, index) => (
-          <span key={link.href}>
-            {index > 0
-              ? index === TEACHER_GUIDE_LINKS.length - 1
-                ? ', or '
-                : ', '
-              : ''}
-            <a
-              className="font-medium text-primary underline-offset-4 hover:underline"
-              href={link.href}
-            >
-              {link.label.toLowerCase()}
-            </a>
-          </span>
-        ))}
-        .
-      </p>
+      {getLocale() === 'en' ? (
+        <p className="text-sm leading-6 text-muted-foreground">
+          Looking for a specific activity? See the{' '}
+          {TEACHER_GUIDE_LINKS.map((link, index) => (
+            <span key={link.href}>
+              {index > 0
+                ? index === TEACHER_GUIDE_LINKS.length - 1
+                  ? ', or '
+                  : ', '
+                : ''}
+              <a
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                href={link.href}
+              >
+                {link.label.toLowerCase()}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
+      ) : (
+        <p className="text-sm leading-6 text-muted-foreground">
+          {m.teachers_page_chooser_links_lead()}{' '}
+          <Link
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            to={localizedTemplatesHref}
+          >
+            {m.teachers_page_chooser_browse_templates()}
+          </Link>{' '}
+          ·{' '}
+          <Link
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            to={localizedWorksheetsHref}
+          >
+            {m.teachers_page_chooser_browse_worksheets()}
+          </Link>
+        </p>
+      )}
     </section>
   );
 }

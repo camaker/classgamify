@@ -12883,7 +12883,7 @@ assert.match(
 );
 assert.match(
   publicPagesSpecSource,
-  /getLocaleMessage\(locale, 'worksheets_page_title'\)[\s\S]*getLocaleMessage\(locale, mode\.titleKey\)[\s\S]*getLocaleMessage\(locale, mode\.actionKey\)[\s\S]*getLocaleMessage\(locale, 'templates_page_title'\)[\s\S]*getTemplateEntryActionLabel\(locale, action\.shortNameKey\)/,
+  /getLocaleMessage\(locale, 'worksheets_page_title'\)[\s\S]*getLocaleMessage\(locale, mode\.titleKey\)[\s\S]*getLocaleMessage\(locale, mode\.actionKey\)[\s\S]*getLocaleMessage\(locale, 'templates_page_title'\)[\s\S]*getTemplateEntryActionLabel\(locale, action\.nameKey\)/,
   'Public entry E2E tests should assert localized headings, worksheet mode titles, and create actions through locale keys.'
 );
 assert.match(
@@ -13157,10 +13157,13 @@ assert.deepEqual(
   [
     'home',
     'templates',
+    'play-demo-food',
     'classroom-quiz-game',
     'classroom-matching-game',
     'review-game-for-classroom',
     'spelling-game-generator',
+    'bingo-game-generator',
+    'board-game-maker',
     'juegos-para-clase',
     'template-match-up',
     'template-line-match',
@@ -13217,6 +13220,8 @@ const publicIndexingBaseUrl = 'https://classgamify.example/';
 const robotsTxt = buildRobotsTxt({ baseUrl: publicIndexingBaseUrl });
 verifyDomainAssertions(() => {
 assert.match(robotsTxt, /^User-agent: \*\nAllow: \//);
+assert.match(robotsTxt, /Allow: \/play\/demo-/);
+assert.match(robotsTxt, /Allow: \/fr\/play\/demo-/);
 assert.match(robotsTxt, /Disallow: \/play/);
 assert.match(robotsTxt, /Disallow: \/zh\/play/);
 assert.match(
@@ -13268,7 +13273,7 @@ assert.match(
   /getSortedPosts\(baseLocale\)\.map\(\(post\) => \(\{[\s\S]*lastmod: post\.date[\s\S]*path: `\$\{Routes\.Blog\}\/\$\{post\.slug\}`/,
   'Sitemap should derive indexed editorial URLs from the ClassGamify blog collection.'
 );
-assert.doesNotMatch(publicRoutesSource, /Routes\.StudentPreview/);
+assert.match(publicRoutesSource, /Routes\.StudentPreview/);
 assert.doesNotMatch(
   indexedStaticRoutePathText + publicIndexingSource,
   /Routes\.Changelog|['"]\/changelog|['"]\/hsk|['"]\/hanzi|['"]\/learn|getlangstudy/i,
@@ -13307,10 +13312,9 @@ assert.match(
   sitemapXml,
   /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/classgamify\.example\/worksheets" \/>/
 );
-assert.doesNotMatch(
-  sitemapXml,
-  /\/play\/demo-food|\/learn|\/hsk|\/hanzi|getlangstudy/i
-);
+assert.match(sitemapXml, /\/play\/demo-food<\/loc>/);
+assert.match(sitemapXml, /\/fr\/play\/demo-food<\/loc>/);
+assert.doesNotMatch(sitemapXml, /\/learn|\/hsk|\/hanzi|getlangstudy/i);
 assert.deepEqual(WEB_MANIFEST_HEADERS, {
   'Cache-Control': 'public, max-age=3600',
   'Content-Type': 'application/manifest+json; charset=utf-8',
@@ -13349,7 +13353,7 @@ assert.doesNotMatch(
 );
 assert.doesNotMatch(routeConstantsSource, /['"]\/play\/demo-food['"]/);
 assert.equal(isLocalizedPath('/worksheets'), true);
-assert.equal(isLocalizedPath('/play/demo-food'), false);
+assert.equal(isLocalizedPath('/play/demo-food'), true);
 assert.equal(isLinkActive(Routes.Templates, '/zh/templates'), true);
 assert.equal(isLinkActive(Routes.ContactClassroom, '/zh/contact?subject=classroom'), true);
 assert.equal(isLinkActive(Routes.Blog, '/blog/wordwall-style-activity-loop'), false);
@@ -13878,7 +13882,11 @@ assert.doesNotMatch(
   /instructions\?\.trim\(\)/,
   'Student runner instructions should not use trim-only display normalization.'
 );
-assert.match(playRouteSource, /robots: 'noindex,follow'/);
+assert.match(
+  playRouteSource,
+  /robots: starterDemo \? undefined : 'noindex,follow'/,
+  'Only the public demo should be indexable; real assignment links stay noindex.'
+);
 assert.match(
   playRouteSource,
   /seo\(buildAssignmentSharePath\(params\.shareId\),/,
@@ -34620,8 +34628,8 @@ assert.deepEqual(buildTemplateCreateSearch('line-match'), {
 assert.deepEqual(
   activityTemplates.map((template) => buildTemplateEntryAction(template)),
   activityTemplates.map((template) => ({
-    ariaLabel: `Start ${template.shortName}. Opens the activity editor with ${template.shortName} selected and its scaffold ready for teacher review.`,
-    label: `Start ${template.shortName}`,
+    ariaLabel: `Start ${template.name}. Opens the activity editor with ${template.name} selected and its scaffold ready for teacher review.`,
+    label: `Start ${template.name}`,
     search: { source: 'templates', template: template.type },
     to: Routes.Create,
   }))
@@ -35161,8 +35169,8 @@ verifyDomainAssertions(() => {
 assert.deepEqual(buildTemplatesPageViewModel(), {
   cards: activityTemplates.map((template) => ({
     action: {
-      ariaLabel: `Start ${template.shortName}. Opens the activity editor with ${template.shortName} selected and its scaffold ready for teacher review.`,
-      label: `Start ${template.shortName}`,
+      ariaLabel: `Start ${template.name}. Opens the activity editor with ${template.name} selected and its scaffold ready for teacher review.`,
+      label: `Start ${template.name}`,
       search: { source: 'templates', template: template.type },
       to: Routes.Create,
     },
@@ -35202,9 +35210,10 @@ assert.deepEqual(buildTemplatesPageViewModel(), {
     description:
       'See a real starter example for each format. Open one in the editor, add your lesson content, then share it with students.',
     studentPreviewAction: {
-      ariaLabel: 'Open the demo student assignment preview.',
-      label: 'Open student preview',
-      to: Routes.StudentPreview,
+      ariaLabel:
+        'Open the match up template guide and play its example without an account.',
+      label: 'Try a live example',
+      to: Routes.TemplateMatchUpDemo,
     },
     title: 'Editable classroom game templates',
   },
@@ -35431,7 +35440,7 @@ assert.deepEqual(teachersPageVisibleView, {
   hero: {
     badgeLabel: 'Teachers and learning teams',
     description:
-      'Create an activity, switch games, publish a student link, and review student results.',
+      'Choose by the lesson content you already have — vocabulary, questions, pairs, or groups — and try each template before you create an activity.',
     primaryAction: {
       ariaLabel: 'Create a reusable activity from the teachers page.',
       label: 'Create activity',
@@ -35442,8 +35451,7 @@ assert.deepEqual(teachersPageVisibleView, {
       label: 'Talk to us',
       to: Routes.ContactClassroom,
     },
-    title:
-      'Build repeatable game-based assignments from the lessons you already teach.',
+    title: 'Pick a classroom game by what you teach',
   },
   schoolCta: {
     action: {
@@ -36014,7 +36022,7 @@ assert.match(
 );
 assert.match(
   templateEntrySource,
-  /export type CreateActivityTemplateSearch = \{[\s\S]*source\?: CreateActivityTemplateSource;[\s\S]*template: ActivityTemplateType;[\s\S]*export type CreateActivityTemplateSource = 'templates' \| 'worksheets';[\s\S]*export type TemplateEntryAction = \{[\s\S]*search: CreateActivityTemplateSearch;[\s\S]*to: typeof Routes\.Create;[\s\S]*export type TemplateEntryLinkAction = \{[\s\S]*to: typeof Routes\.StudentPreview \| typeof Routes\.Templates;[\s\S]*export type TemplateEntryCreateLinkAction = \{[\s\S]*label: string;[\s\S]*to: typeof Routes\.Create;[\s\S]*buildTemplateCreateSearch\(\s*template: ActivityTemplateType,[\s\S]*source\?: CreateActivityTemplateSource[\s\S]*parseCreateActivityTemplateSearch\([\s\S]*\): ActivityTemplateType \| undefined[\s\S]*parseCreateActivityTemplateSourceSearch\([\s\S]*\): CreateActivityTemplateSource \| undefined/,
+  /export type CreateActivityTemplateSearch = \{[\s\S]*source\?: CreateActivityTemplateSource;[\s\S]*template: ActivityTemplateType;[\s\S]*export type CreateActivityTemplateSource = 'templates' \| 'worksheets';[\s\S]*export type TemplateEntryAction = \{[\s\S]*search: CreateActivityTemplateSearch;[\s\S]*to: typeof Routes\.Create;[\s\S]*export type TemplateEntryLinkAction = \{[\s\S]*to:[\s\S]*typeof Routes\.StudentPreview[\s\S]*typeof Routes\.Templates[\s\S]*typeof Routes\.TemplateMatchUpDemo;[\s\S]*export type TemplateEntryCreateLinkAction = \{[\s\S]*label: string;[\s\S]*to: typeof Routes\.Create;[\s\S]*buildTemplateCreateSearch\(\s*template: ActivityTemplateType,[\s\S]*source\?: CreateActivityTemplateSource[\s\S]*parseCreateActivityTemplateSearch\([\s\S]*\): ActivityTemplateType \| undefined[\s\S]*parseCreateActivityTemplateSourceSearch\([\s\S]*\): CreateActivityTemplateSource \| undefined/,
   'Template entry helpers should expose explicit create-search source, action, link-action, and create-link contracts.'
 );
 assert.doesNotMatch(

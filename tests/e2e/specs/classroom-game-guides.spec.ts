@@ -196,7 +196,11 @@ test('template guide aliases, unknown templates, and other locales', async ({
   );
 
   expect((await request.get('/templates/not-a-template')).status()).toBe(404);
-  expect((await request.get('/es/templates/match-up')).status()).toBe(404);
+  const localizedGuide = await request.get('/es/templates/match-up', {
+    maxRedirects: 0,
+  });
+  expect(localizedGuide.status()).toBe(307);
+  expect(localizedGuide.headers().location).toMatch(/\/templates\/match-up$/);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const guide of templateGuides) {
@@ -218,7 +222,7 @@ test('English template directory links every card to its guide', async ({
   ]) {
     await expect(
       page.getByRole('main').locator(`a[href="${href}"]`)
-    ).toHaveCount(1);
+    ).toHaveCount(href === '/templates/match-up' ? 2 : 1);
   }
   await expect(
     page.getByRole('heading', {
@@ -403,4 +407,18 @@ test('Spanish class games page and spelling save actions', async ({
   await expect(
     page.getByRole('link', { name: 'Save as fill in the blank' })
   ).toHaveAttribute('href', /template=fill-blank/);
+});
+
+test('template landing pages no longer link to the blocked play demo', async ({
+  request,
+}: {
+  request: APIRequestContext;
+}) => {
+  for (const prefix of ['', '/fr', '/de', '/es', '/pt-BR', '/ar']) {
+    const response = await request.get(`${prefix}/templates`);
+    expect(response.status(), `${prefix}/templates`).toBe(200);
+    const html = (await response.text()) ?? '';
+    expect(html, `${prefix}/templates`).not.toContain('/play/demo');
+    expect(html, `${prefix}/templates`).toContain('/templates/match-up');
+  }
 });

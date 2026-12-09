@@ -1,3 +1,4 @@
+import { STARTER_FOOD_ASSIGNMENT_SHARE_ID } from '@/activities/starter-ids';
 import { buildAssignmentSharePath } from '@/assignments/share-link';
 import { getOrCreateAnonymousAttemptToken } from '@/assignments/identity';
 import {
@@ -31,19 +32,35 @@ import { StudentRunnerMissingPanel } from '@/components/assignments/student-runn
 import { StudentRunnerSubmitControls } from '@/components/assignments/student-runner-submit-controls';
 import { websiteConfig } from '@/config/website';
 import { usePublicAssignment, useSubmitAttempt } from '@/hooks/use-assignments';
+import { m } from '@/locale/paraglide/messages';
 import { seo } from '@/lib/seo';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
+function isStarterDemoShareId(shareId: string) {
+  return (
+    normalizeAssignmentShareSlug(shareId) ===
+    normalizeAssignmentShareSlug(STARTER_FOOD_ASSIGNMENT_SHARE_ID)
+  );
+}
+
 export const Route = createFileRoute('/play/$shareId')({
   head: ({ params }) => {
-    const seoView = buildStudentRunnerSeoView();
+    const starterDemo = isStarterDemoShareId(params.shareId);
+    const seoView = starterDemo
+      ? {
+          description: m.student_demo_seo_description(),
+          titlePrefix: m.student_demo_seo_title(),
+        }
+      : buildStudentRunnerSeoView();
 
     return seo(buildAssignmentSharePath(params.shareId), {
       title: `${seoView.titlePrefix} | ${websiteConfig.metadata?.name}`,
       description: seoView.description,
-      robots: 'noindex,follow',
+      // Only the bundled starter demo is public and listed in the sitemap.
+      // Real assignment links stay out of search results.
+      robots: starterDemo ? undefined : 'noindex,follow',
     });
   },
   component: PlayPage,
@@ -52,6 +69,7 @@ export const Route = createFileRoute('/play/$shareId')({
 function PlayPage() {
   const { shareId } = Route.useParams();
   const normalizedShareId = normalizeAssignmentShareSlug(shareId);
+  const starterDemo = isStarterDemoShareId(shareId);
   const { data, isLoading } = usePublicAssignment(normalizedShareId);
   const submitAttemptMutation = useSubmitAttempt();
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -311,7 +329,21 @@ function PlayPage() {
 
   return (
     <StudentRunnerFrame>
+      {starterDemo ? (
+        <section className="mb-8 grid gap-3">
+          <p className="font-semibold text-primary text-sm">
+            {m.student_demo_eyebrow()}
+          </p>
+          <h1 className="max-w-3xl text-balance font-bold text-3xl tracking-tight md:text-4xl">
+            {m.student_demo_heading()}
+          </h1>
+          <p className="max-w-3xl text-base text-muted-foreground leading-7">
+            {m.student_demo_intro()}
+          </p>
+        </section>
+      ) : null}
       <StudentRunnerHeaderCard
+        headingLevel={starterDemo ? 'h2' : 'h1'}
         templateLabel={controlView.runnerTitle}
         view={runnerRouteState.headerView}
       />

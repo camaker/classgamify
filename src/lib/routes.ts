@@ -13,6 +13,7 @@ export const Routes = {
 
   // Marketing routes
   Templates: '/templates',
+  TemplateMatchUpDemo: '/templates/match-up',
   Create: '/create',
   Worksheets: '/worksheets',
   StudentPreview: STARTER_PLAY_PATH,

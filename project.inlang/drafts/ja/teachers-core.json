@@ -1,6 +1,6 @@
 {
   "teachers_page_audience_type": "教師、個別指導者、学校、学習塾",
-  "teachers_page_description": "アクティビティを作成し、ゲームを切り替え、生徒用リンクを公開して結果を確認します。",
+  "teachers_page_description": "手持ちの教材——語彙、問題、ペア、グループ——から選び、活動を作る前に各テンプレートを試せます。",
   "teachers_page_eyebrow": "教師と教育チーム向け",
   "teachers_page_primary_cta": "アクティビティを作成",
   "teachers_page_primary_cta_aria_label": "教師向けページから再利用できるアクティビティを作成します。",
@@ -11,7 +11,7 @@
   "teachers_page_school_cta_title": "学校や学習センター向けの運用が必要ですか？",
   "teachers_page_secondary_cta": "相談する",
   "teachers_page_secondary_cta_aria_label": "授業での活用方法についてClassGamifyに相談します。",
-  "teachers_page_seo_description": "ClassGamifyでゲーム形式の授業アクティビティを計画し、課題リンクを公開して、生徒の結果をまとめられます。",
-  "teachers_page_seo_title": "教師向け",
-  "teachers_page_title": "いつもの授業を、繰り返し使えるゲーム形式の課題に。"
+  "teachers_page_seo_description": "教師向けのクラスゲーム：ログイン不要で、クイズ・マッチング・分類・リスニング・ボックス開封の 8 テンプレートを試し、そのまま生徒用リンクとして共有できます。",
+  "teachers_page_seo_title": "教師向けクラスゲーム：8 つのテンプレートを試す",
+  "teachers_page_title": "教えている内容からクラスゲームを選ぶ"
 }

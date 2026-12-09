@@ -288,3 +288,79 @@ export const JUEGOS_PARA_CLASE_FAQS: GuideFaq[] = [
       'Sí. Cada tarea se puede imprimir como ficha para el alumnado que trabaja en papel.',
   },
 ];
+
+export const BINGO_GENERATOR_FAQS: GuideFaq[] = [
+  {
+    question: 'What is a bingo game generator?',
+    answer:
+      'A bingo game generator turns a word list into printable bingo cards. You paste the words, choose a grid size, and the tool places the words in a different order for each card.',
+  },
+  {
+    question: 'How do I make bingo cards for my class?',
+    answer:
+      'Paste one word or short phrase per line, choose a 3x3, 4x4, or 5x5 grid, pick how many cards you need, and press Print cards. Cut the pages apart if you want one card per student or pair.',
+  },
+  {
+    question: 'How many words do I need for a bingo card?',
+    answer:
+      'A 3x3 card needs 8 words when the free space is on, a 4x4 card needs 16, and a 5x5 card needs 24. Add a few extra words so the cards can vary.',
+  },
+  {
+    question: 'Can I print several different cards at once?',
+    answer:
+      'Yes. Choose 2, 4, 6, or 8 cards and the generator shuffles the word list for each card. Use Shuffle cards to deal a fresh set.',
+  },
+  {
+    question: 'Do students need an account to play bingo?',
+    answer:
+      'No. The bingo cards are printed on paper, so students only need the card and something to mark it. If you want a scored activity, turn the same word list into a ClassGamify assignment link.',
+  },
+  {
+    question: 'Is the bingo card generator free?',
+    answer:
+      'Yes. This page is free to use and does not save your word list. A ClassGamify account is only needed when you want to save an activity and collect student results.',
+  },
+  {
+    question: 'What can I use bingo cards for?',
+    answer:
+      'Use them for vocabulary review, listening practice, word recognition, or a quick filler at the end of a lesson. Read a clue aloud and ask students to cover the matching word.',
+  },
+];
+
+export const BOARD_GAME_MAKER_FAQS: GuideFaq[] = [
+  {
+    question: 'What is a board game maker?',
+    answer:
+      'A board game maker turns your prompts into a printable board. Each space holds one question or task, and students move around the board with a die and answer the prompt where they land.',
+  },
+  {
+    question: 'How do I make a printable board game?',
+    answer:
+      'Give the board a title, paste one prompt per line, choose the number of columns, and press Print board. The first space becomes START and the last becomes FINISH.',
+  },
+  {
+    question: 'How many spaces should a board game have?',
+    answer:
+      'Six to 30 spaces works well. A short board with 8 to 12 prompts is enough for a five-minute review round; a longer board suits a full lesson or a station activity.',
+  },
+  {
+    question: 'Do I need dice and counters?',
+    answer:
+      'Yes. One die and a small counter per player or group are enough. If you do not have counters, students can use a coin, a button, or a scrap of paper.',
+  },
+  {
+    question: 'Can I use my own questions and vocabulary?',
+    answer:
+      'Yes. Every space is editable, so you can use review questions, vocabulary prompts, grammar tasks, or classroom instructions such as move forward or roll again.',
+  },
+  {
+    question: 'Is the board game maker free?',
+    answer:
+      'Yes. The printable board tool is free and does not save your prompts. A ClassGamify account is only needed when you want to save the same content as an online assignment and collect scores.',
+  },
+  {
+    question: 'Can students play the same questions online?',
+    answer:
+      'Yes. Put the same prompts into the open the box template for whole-class turns, the quiz template for individual answers, or group sort when the content is a set of categories.',
+  },
+];

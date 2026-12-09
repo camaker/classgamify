@@ -91,33 +91,33 @@ const worksheetEntryCases = [
 ] as const;
 
 const templateEntryCases = [
-  { shortNameKey: 'activity_template_quiz_short_name', template: 'quiz' },
+  { nameKey: 'activity_template_quiz_name', template: 'quiz' },
   {
-    shortNameKey: 'activity_template_match_up_short_name',
+    nameKey: 'activity_template_match_up_name',
     template: 'match-up',
   },
   {
-    shortNameKey: 'activity_template_line_match_short_name',
+    nameKey: 'activity_template_line_match_name',
     template: 'line-match',
   },
   {
-    shortNameKey: 'activity_template_group_sort_short_name',
+    nameKey: 'activity_template_group_sort_name',
     template: 'group-sort',
   },
   {
-    shortNameKey: 'activity_template_fill_blank_short_name',
+    nameKey: 'activity_template_fill_blank_name',
     template: 'fill-blank',
   },
   {
-    shortNameKey: 'activity_template_listening_short_name',
+    nameKey: 'activity_template_listening_name',
     template: 'listening',
   },
   {
-    shortNameKey: 'activity_template_matching_pairs_short_name',
+    nameKey: 'activity_template_matching_pairs_name',
     template: 'matching-pairs',
   },
   {
-    shortNameKey: 'activity_template_open_box_short_name',
+    nameKey: 'activity_template_open_box_name',
     template: 'open-box',
   },
 ] as const;
@@ -147,10 +147,10 @@ function formatLocaleMessage(message: string, values: Record<string, string>) {
   });
 }
 
-function getTemplateEntryActionLabel(locale: LocaleMode, shortNameKey: string) {
+function getTemplateEntryActionLabel(locale: LocaleMode, nameKey: string) {
   return formatLocaleMessage(
     getLocaleMessage(locale, 'activity_template_start_action'),
-    { template: getLocaleMessage(locale, shortNameKey) }
+    { template: getLocaleMessage(locale, nameKey) }
   );
 }
 
@@ -407,7 +407,7 @@ test.describe('public page smoke coverage', () => {
       for (const action of templateEntryCases) {
         const link = page
           .getByRole('link', {
-            name: getTemplateEntryActionLabel(locale, action.shortNameKey),
+            name: getTemplateEntryActionLabel(locale, action.nameKey),
           })
           .first();
 
@@ -427,10 +427,7 @@ test.describe('public page smoke coverage', () => {
 
       await page
         .getByRole('link', {
-          name: getTemplateEntryActionLabel(
-            locale,
-            lineMatchAction.shortNameKey
-          ),
+          name: getTemplateEntryActionLabel(locale, lineMatchAction.nameKey),
         })
         .first()
         .click();
@@ -508,6 +505,84 @@ test.describe('public page smoke coverage', () => {
     await expect(cards).toHaveCount(8, { timeout: 20_000 });
     await expect(page.getByText('Creation path')).toHaveCount(0);
     await expect(cards.getByText('Individual', { exact: true })).toHaveCount(0);
+  });
+
+  test('template pages finish their localization in fr, pt-BR, and ar', async ({
+    page,
+  }) => {
+    for (const locale of ['fr', 'pt-BR', 'ar'] as const) {
+      await page.goto(`/${locale}/templates`);
+      const body = await page.locator('body').innerText();
+      expect(body, locale).not.toMatch(/I drink ___ in the morning/);
+      expect(body, locale).not.toMatch(
+        /Which fruit do people say keeps the doctor away/
+      );
+      await expect(
+        page.locator('footer').getByText('Legal', { exact: true })
+      ).toHaveCount(0);
+
+      const cards = page.getByRole('article');
+      await expect(cards).toHaveCount(8);
+      for (let index = 0; index < 8; index += 1) {
+        const card = cards.nth(index);
+        const cardName = (
+          await card.getByRole('heading', { level: 2 }).innerText()
+        ).trim();
+        const actionName = (
+          await card.locator('a[href*="source=templates"]').innerText()
+        ).trim();
+        expect(actionName.endsWith(cardName), `${locale}/${cardName}`).toBe(
+          true
+        );
+      }
+    }
+  });
+
+  test('teachers page explains three classroom scenarios with search intent', async ({
+    page,
+  }) => {
+    await page.goto('/teachers');
+    await expect(
+      page.getByRole('heading', { name: 'Put a classroom game to work' })
+    ).toBeVisible();
+    await expect(page.getByText(/classroom review games/i)).toBeVisible();
+    await expect(
+      page.getByText(/vocabulary games for the classroom/i)
+    ).toBeVisible();
+    await expect(page.getByText(/classroom team games/i)).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Open the classroom review game guide' })
+    ).toHaveAttribute('href', '/review-game-for-classroom');
+  });
+
+  test('teachers page uses the same class format for Open the box', async ({
+    page,
+  }) => {
+    await page.goto('/teachers');
+    await expect(
+      page.locator('dl').filter({ hasText: 'Open the box' })
+    ).toContainText('Whole class');
+    await expect(
+      page.locator('tbody tr').filter({ hasText: 'Open the box' })
+    ).toContainText('Whole class');
+  });
+
+  test('public demo is discoverable while other play links stay blocked', async ({
+    request,
+  }) => {
+    const robots = await (await request.get('/robots.txt')).text();
+    expect(robots).toContain('Allow: /play/demo-');
+    expect(robots).toContain('Allow: /fr/play/demo-');
+    expect(robots).toContain('Disallow: /play');
+
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    expect(sitemap).toContain('/play/demo-food</loc>');
+    expect(sitemap).toContain('/fr/play/demo-food</loc>');
+
+    const demo = await request.get('/play/demo-food');
+    expect(demo.status()).toBe(200);
+    const html = (await demo.text()) ?? '';
+    expect(html).not.toContain('name="robots"');
   });
 
   test('health check responds with pong', async ({ request }) => {

@@ -31,8 +31,6 @@ const TEMPLATES_BREADCRUMB_LABEL = 'Classroom game templates';
 
 export const Route = createFileRoute('/templates_/$template')({
   loader: ({ location, params }) => {
-    if (getLocale() !== 'en') throw notFound();
-
     // Quiz and matching pairs keep their dedicated guide URLs. Carry the
     // query string over so campaign and tracking parameters survive.
     if (params.template === 'quiz' || params.template === 'matching-pairs') {
@@ -44,6 +42,16 @@ export const Route = createFileRoute('/templates_/$template')({
 
     const guide = getTemplateDetailGuide(params.template);
     if (!guide) throw notFound();
+
+    // Guide copy is English-only. Locale-prefixed links such as
+    // /fr/templates/match-up redirect to the canonical English guide instead
+    // of 404ing, so localized navigation can still reach a playable demo.
+    if (getLocale() !== 'en') {
+      throw redirect({
+        href: `${TEMPLATE_GUIDE_PATHS[guide.type]}${location.searchStr}`,
+        statusCode: 307,
+      });
+    }
 
     return {
       example: buildGuideExample(guide),

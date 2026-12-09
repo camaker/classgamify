@@ -30,7 +30,9 @@ export function getFooterLinks(): MenuItemConfig[] {
     {
       id: 'student-preview',
       title: m.nav_student_preview(),
-      href: Routes.StudentPreview,
+      // Point at the live in-page demo instead of the robots-blocked
+      // /play starter link.
+      href: Routes.TemplateMatchUpDemo,
       description: m.footer_link_play_desc(),
       external: false,
     },

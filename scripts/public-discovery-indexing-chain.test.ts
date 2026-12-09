@@ -7,11 +7,13 @@ import {
   buildRobotsTxt,
   buildSitemap,
   buildSitemapUrlEntries,
+  getRobotsAllowPaths,
   getRobotsDisallowPaths,
   getSitemapUrls,
 } from '@/seo/public-indexing';
 import {
   PUBLIC_INDEXABLE_STATIC_ROUTES,
+  PUBLIC_ROBOTS_ALLOW_RULES,
   PUBLIC_ROBOTS_DISALLOW_RULES,
   RETIRED_LEGACY_PUBLIC_PATHS,
 } from '@/seo/public-routes';
@@ -66,10 +68,13 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
     [
       ['home', Routes.Root],
       ['templates', Routes.Templates],
+      ['play-demo-food', Routes.StudentPreview],
       ['classroom-quiz-game', '/classroom-quiz-game'],
       ['classroom-matching-game', '/classroom-matching-game'],
       ['review-game-for-classroom', '/review-game-for-classroom'],
       ['spelling-game-generator', '/spelling-game-generator'],
+      ['bingo-game-generator', '/bingo-game-generator'],
+      ['board-game-maker', '/board-game-maker'],
       ['juegos-para-clase', '/juegos-para-clase'],
       ['template-match-up', '/templates/match-up'],
       ['template-line-match', '/templates/line-match'],
@@ -88,6 +93,10 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
       ['terms', Routes.TermsOfService],
       ['privacy', Routes.PrivacyPolicy],
     ]
+  );
+  assert.deepEqual(
+    PUBLIC_ROBOTS_ALLOW_RULES.map((rule) => [rule.id, rule.path]),
+    [['play-demo', '/play/demo-']]
   );
   assert.deepEqual(
     PUBLIC_ROBOTS_DISALLOW_RULES.map((rule) => [rule.id, rule.path]),
@@ -114,16 +123,20 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
   );
   assert.doesNotMatch(
     JSON.stringify(getSitemapUrls()),
-    /\/play|\/print|\/dashboard|\/settings|\/auth|\/admin|\/learn|\/hsk|\/hanzi|\/waitlist/i,
-    'Sitemap URL helpers should not include protected or retired public paths.'
+    /\/play\/(?!demo-food)|\/print|\/dashboard|\/settings|\/auth|\/admin|\/learn|\/hsk|\/hanzi|\/waitlist/i,
+    'Sitemap URL helpers should include only the public demo under /play.'
   );
+  assert.match(JSON.stringify(getSitemapUrls()), /\/play\/demo-food/);
   assert.match(buildSitemap(), /hreflang="x-default"/);
   assert.match(
     buildSitemap(),
     /<loc>https?:\/\/[^<]+\/templates<\/loc>|<loc>\/templates<\/loc>/
   );
+  assert.match(buildSitemap(), /\/bingo-game-generator<\/loc>/);
+  assert.match(buildSitemap(), /\/board-game-maker<\/loc>/);
   assert.match(buildRobotsTxt(), /Disallow: \/dashboard/);
   assert.match(buildRobotsTxt(), /Disallow: \/settings/);
+  assert.match(buildRobotsTxt(), /Allow: \/play\/demo-/);
   assert.match(buildRobotsTxt(), /Disallow: \/play/);
   assert.match(buildRobotsTxt(), /Disallow: \/print/);
   assert.match(buildRobotsTxt(), /Disallow: \/auth/);
@@ -249,6 +262,10 @@ test('manifest and robots keep protected and legacy paths out of discovery', () 
     ),
     []
   );
+  assert.ok(sitemapEntryPaths.includes('/play/demo-food'));
+  assert.ok(sitemapEntryPaths.includes('/fr/play/demo-food'));
+  assert.ok(getRobotsAllowPaths().includes('/play/demo-'));
+  assert.ok(getRobotsAllowPaths().includes('/fr/play/demo-'));
 });
 
 test('public discovery/indexing chain focused gate is documented', () => {

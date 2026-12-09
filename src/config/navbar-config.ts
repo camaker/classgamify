@@ -35,7 +35,9 @@ export function getNavbarLinks(): MenuItemConfig[] {
     {
       id: 'student-preview',
       title: m.nav_student_preview(),
-      href: Routes.StudentPreview,
+      // Point at the live in-page demo instead of the robots-blocked
+      // /play starter link.
+      href: Routes.TemplateMatchUpDemo,
       icon: IconDeviceGamepad2,
     },
     {
