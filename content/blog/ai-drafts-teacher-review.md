@@ -2,6 +2,7 @@
 title: AI activity drafts should still end in teacher review
 description: The safest AI workflow is source notes to structured draft to editable activity, never straight to published homework.
 date: 2026-07-02
+updated: 2026-12-11
 category: AI Authoring
 image: https://classgamify.com/og.png
 ---
@@ -93,3 +94,8 @@ they receive, when answers appear, and what the teacher will see in the results.
 This final preview is the boundary between generated material and accountable
 classroom use. It keeps AI useful precisely because the teacher remains the
 person making the instructional decision.
+
+## Where to go next
+
+See how [classroom games for teachers](/teachers) fit a lesson plan, then
+[create an activity](/create) and review the draft yourself.

@@ -7,13 +7,6 @@ import type { MenuItemConfig } from '../types';
 export function getFooterLinks(): MenuItemConfig[] {
   const productItems: MenuItemConfig[] = [
     {
-      id: 'templates',
-      title: m.nav_templates(),
-      href: Routes.Templates,
-      description: m.footer_link_templates_desc(),
-      external: false,
-    },
-    {
       id: 'worksheets',
       title: m.footer_link_worksheets(),
       href: Routes.Worksheets,
@@ -21,19 +14,10 @@ export function getFooterLinks(): MenuItemConfig[] {
       external: false,
     },
     {
-      id: 'create',
-      title: m.nav_create(),
-      href: Routes.Create,
-      description: m.footer_link_create_desc(),
-      external: false,
-    },
-    {
-      id: 'student-preview',
-      title: m.nav_student_preview(),
-      // Point at the live in-page demo instead of the robots-blocked
-      // /play starter link.
-      href: Routes.TemplateMatchUpDemo,
-      description: m.footer_link_play_desc(),
+      id: 'teachers',
+      title: m.footer_link_teachers(),
+      href: Routes.Teachers,
+      description: m.footer_link_teachers_desc(),
       external: false,
     },
     {
@@ -44,19 +28,20 @@ export function getFooterLinks(): MenuItemConfig[] {
       external: false,
     },
   ];
+  // Public, crawlable entry points only: /dashboard is blocked in robots.txt.
   const platformItems: MenuItemConfig[] = [
     {
-      id: 'activities',
-      title: m.dashboard_sidebar_activities(),
-      href: Routes.DashboardActivities,
-      description: m.footer_link_activities_desc(),
+      id: 'templates',
+      title: m.nav_templates(),
+      href: Routes.Templates,
+      description: m.footer_link_templates_desc(),
       external: false,
     },
     {
-      id: 'assignments',
-      title: m.dashboard_sidebar_assignments(),
-      href: Routes.DashboardAssignments,
-      description: m.footer_link_assignments_desc(),
+      id: 'create',
+      title: m.nav_create(),
+      href: Routes.Create,
+      description: m.footer_link_create_desc(),
       external: false,
     },
   ];
@@ -87,13 +72,6 @@ export function getFooterLinks(): MenuItemConfig[] {
       title: m.nav_about_title(),
       href: Routes.About,
       description: m.teachers_page_description(),
-      external: false,
-    },
-    {
-      id: 'teachers',
-      title: m.footer_link_teachers(),
-      href: Routes.Teachers,
-      description: m.footer_link_teachers_desc(),
       external: false,
     },
   ];

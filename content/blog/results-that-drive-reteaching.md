@@ -2,6 +2,7 @@
 title: Results should tell teachers what to reteach next
 description: Assignment analytics are useful when they show item performance, student follow-up, explanations, and exportable evidence.
 date: 2026-07-02
+updated: 2026-12-11
 category: Results
 image: https://classgamify.com/og.png
 ---
@@ -64,3 +65,9 @@ tables, copied summaries, and CSV exports.
 The assignment is not finished when the student submits. It is finished when the
 teacher knows what to do next. That is why ClassGamify treats results as a core
 workflow, not an afterthought.
+
+## Plan the next lesson
+
+The overview of [classroom games for teachers](/teachers) shows where results
+fit, and a short [classroom quiz game](/classroom-quiz-game) is an easy way to
+check the reteach.

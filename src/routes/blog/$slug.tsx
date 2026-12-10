@@ -11,6 +11,7 @@ import {
   getBlogIndexingPolicy,
   getPostBySlug,
   getPostLocales,
+  getSortedPosts,
 } from '@/lib/blog';
 import { getLocale, localeConfig } from '@/lib/locale';
 import { Routes } from '@/lib/routes';
@@ -53,7 +54,12 @@ export const Route = createFileRoute('/blog/$slug')({
     const post = getPostBySlug(params.slug);
     if (!post) throw notFound();
 
-    return { post };
+    const related = getSortedPosts(post.locale)
+      .filter((candidate) => candidate.slug !== post.slug)
+      .slice(0, 3)
+      .map(({ slug, title }) => ({ slug, title }));
+
+    return { post, related };
   },
   head: ({ loaderData }) => {
     const post = loaderData?.post;
@@ -98,7 +104,7 @@ export const Route = createFileRoute('/blog/$slug')({
 });
 
 function BlogPostPage() {
-  const { post } = Route.useLoaderData();
+  const { post, related } = Route.useLoaderData();
   if (!post) throw notFound();
   const ctaView = buildBlogPostCtaViewModel();
 
@@ -137,6 +143,26 @@ function BlogPostPage() {
           content={post.content}
           className="prose prose-neutral dark:prose-invert max-w-none"
         />
+        {related.length > 0 ? (
+          <nav aria-labelledby="related-articles-heading" className="space-y-3">
+            <h2 id="related-articles-heading" className="text-lg font-semibold">
+              {post.locale === 'zh' ? '相关文章' : 'Related articles'}
+            </h2>
+            <ul className="space-y-2">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: item.slug }}
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         <aside className="rounded-lg border border-primary/20 bg-primary/5 p-4 sm:p-5">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="min-w-0 space-y-2">

@@ -76,16 +76,15 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
   {
     id: 'home',
     path: Routes.Root,
-    lastmod: '2026-11-26',
-    localeLastmod: { en: '2026-11-23', zh: '2026-11-23' },
+    lastmod: '2026-12-11',
   },
-  { id: 'templates', path: Routes.Templates, lastmod: '2026-12-08' },
+  { id: 'templates', path: Routes.Templates, lastmod: '2026-12-11' },
   {
     // The only public /play demo: it is server-rendered, linked from the
     // homepage and quiz guide, and indexed in every locale.
     id: 'play-demo-food',
     path: Routes.StudentPreview,
-    lastmod: '2026-12-08',
+    lastmod: '2026-12-11',
   },
   {
     id: 'classroom-quiz-game',
@@ -114,13 +113,13 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
   {
     id: 'bingo-game-generator',
     path: '/bingo-game-generator',
-    lastmod: '2026-12-08',
+    lastmod: '2026-12-11',
     localized: false,
   },
   {
     id: 'board-game-maker',
     path: '/board-game-maker',
-    lastmod: '2026-12-08',
+    lastmod: '2026-12-11',
     localized: false,
   },
   {
@@ -150,38 +149,37 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     id: 'worksheets',
     path: Routes.Worksheets,
     indexableLocales: ['en', 'zh', 'es'],
-    lastmod: '2026-11-24',
-    localeLastmod: { es: '2026-11-26' },
+    lastmod: '2026-12-11',
   },
   {
     id: 'pricing',
     path: Routes.Pricing,
     indexableLocales: ['en', 'zh'],
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-11',
   },
   {
     id: 'about',
     path: Routes.About,
     indexableLocales: ['en'],
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-11',
   },
   {
     id: 'teachers',
     path: Routes.Teachers,
-    lastmod: '2026-12-08',
+    lastmod: '2026-12-11',
   },
   {
     id: 'contact',
     path: Routes.Contact,
     indexableLocales: ['en', 'zh'],
-    lastmod: '2026-07-03',
+    lastmod: '2026-12-11',
   },
-  { id: 'blog', path: Routes.Blog, lastmod: '2026-10-24' },
+  { id: 'blog', path: Routes.Blog, lastmod: '2026-12-11' },
   {
     id: 'roadmap',
     path: Routes.Roadmap,
     indexableLocales: ['en', 'zh'],
-    lastmod: '2026-07-07',
+    lastmod: '2026-12-11',
   },
   {
     id: 'cookie',

@@ -192,6 +192,11 @@ function BingoGameGeneratorPage() {
         <RelatedGuides
           links={[
             {
+              href: '/board-game-maker',
+              label: 'Board game maker',
+              detail: 'Print a game board for the same word list.',
+            },
+            {
               href: '/spelling-game-generator',
               label: 'Spelling game generator',
               detail: 'Turn the same word list into spelling practice.',

@@ -1,8 +1,10 @@
 import Container from '@/components/layout/container';
+import { PrintableToolLinks } from '@/components/shared/printable-tool-links';
 import { TemplateDirectoryCard } from '@/components/activities/template-directory-card';
 import { Badge } from '@/components/ui/badge';
 import { buildTemplatesPageViewModel } from '@/activities/entry-page-view';
 import { websiteConfig } from '@/config/website';
+import { getLocale } from '@/lib/locale';
 import { getPathWithLocale } from '@/lib/urls';
 import { m } from '@/locale/paraglide/messages';
 import { seo } from '@/lib/seo';
@@ -48,9 +50,12 @@ function TemplatesPage() {
               <IconPlus className="size-4" />
               {pageView.hero.createAction.label}
             </Link>
-            <Link
+            {/* Plain anchor: the template guides have no localized URLs, and a
+                router link would add the locale prefix and hit a redirect. */}
+            <a
               aria-label={pageView.hero.studentPreviewAction.ariaLabel}
-              to={pageView.hero.studentPreviewAction.to}
+              href={pageView.hero.studentPreviewAction.to}
+              hrefLang="en"
               className={cn(
                 buttonVariants({ variant: 'outline' }),
                 'w-fit bg-background'
@@ -58,7 +63,8 @@ function TemplatesPage() {
             >
               <IconPlayerPlay className="size-4" />
               {pageView.hero.studentPreviewAction.label}
-            </Link>
+              {getLocale() === 'en' ? null : ' (EN)'}
+            </a>
           </div>
         </div>
 
@@ -97,6 +103,8 @@ function TemplatesPage() {
             ))}
           </dl>
         </section>
+
+        <PrintableToolLinks />
 
         <div className="rounded-lg border bg-card p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

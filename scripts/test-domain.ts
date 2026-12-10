@@ -1476,8 +1476,8 @@ const pricingRouteSource = readFileSync(
 verifyDomainAssertions(() => {
 assert.match(
   pricingRouteSource,
-  /pageView\.faq\.items\.map[\s\S]*<AccordionItem[\s\S]*key=\{item\.id\}[\s\S]*value=\{item\.id\}[\s\S]*item\.question[\s\S]*item\.answer/,
-  'The pricing route should render FAQ accordion rows with stable FAQ ids.'
+  /pageView\.faq\.items\.map[\s\S]*<article[\s\S]*key=\{item\.id\}[\s\S]*item\.question[\s\S]*item\.answer/,
+  'The pricing route should render visible FAQ rows with stable FAQ ids.'
 );
 assert.match(
   pricingRouteSource,
@@ -1501,7 +1501,7 @@ assert.doesNotMatch(
 );
 assert.match(
   pricingRouteSource,
-  /aria-label=\{pageView\.faq\.ariaLabel\}[\s\S]*pageView\.faq\.items\.map[\s\S]*<AccordionItem[\s\S]*aria-label=\{item\.ariaLabel\}/,
+  /aria-label=\{pageView\.faq\.ariaLabel\}[\s\S]*pageView\.faq\.items\.map[\s\S]*<article[\s\S]*aria-label=\{item\.ariaLabel\}/,
   'The pricing route should render the prepared FAQ section and item semantics.'
 );
 assert.match(
@@ -7871,7 +7871,7 @@ assert.doesNotMatch(
 );
 assert.match(
   templatesRouteSource,
-  /to=\{getPathWithLocale\(pageView\.hero\.createAction\.to\)\}[\s\S]*pageView\.hero\.createAction\.search[\s\S]*to=\{pageView\.hero\.studentPreviewAction\.to\}[\s\S]*to=\{getPathWithLocale\(pageView\.footer\.createAction\.to\)\}/,
+  /to=\{getPathWithLocale\(pageView\.hero\.createAction\.to\)\}[\s\S]*pageView\.hero\.createAction\.search[\s\S]*href=\{pageView\.hero\.studentPreviewAction\.to\}[\s\S]*to=\{getPathWithLocale\(pageView\.footer\.createAction\.to\)\}/,
   'Templates route should preserve locale for public create CTAs while keeping the student preview share link raw.'
 );
 assert.match(
@@ -12366,7 +12366,7 @@ assert.match(
 );
 assert.deepEqual(
   getNavbarLinks().map((item) => item.id),
-  ['templates', 'worksheets', 'create', 'student-preview', 'pricing', 'blog']
+  ['templates', 'worksheets', 'create', 'teachers', 'pricing', 'blog']
 );
 });
 const avatarLinkIds = getAvatarLinks().map((item) => item.id);
@@ -13270,7 +13270,7 @@ verifyDomainAssertions(() => {
 assert.match(publicRoutesSource, /Routes\.Worksheets/);
 assert.match(
   publicIndexingSource,
-  /getSortedPosts\(baseLocale\)\.map\(\(post\) => \(\{[\s\S]*lastmod: post\.date[\s\S]*path: `\$\{Routes\.Blog\}\/\$\{post\.slug\}`/,
+  /getSortedPosts\(baseLocale\)\.map\(\(post\) => \(\{[\s\S]*lastmod: post\.updated \?\? post\.date[\s\S]*path: `\$\{Routes\.Blog\}\/\$\{post\.slug\}`/,
   'Sitemap should derive indexed editorial URLs from the ClassGamify blog collection.'
 );
 assert.match(publicRoutesSource, /Routes\.StudentPreview/);
@@ -35775,9 +35775,9 @@ assert.deepEqual(worksheetsPageView, {
     },
     {
       ariaLabel:
-        'Start line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
+        'Create line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
       isPrimary: false,
-      label: 'Start line match',
+      label: 'Create line match',
       search: { source: 'worksheets', template: 'line-match' },
       template: 'line-match',
       to: Routes.Create,
@@ -35823,8 +35823,8 @@ assert.deepEqual(worksheetsPageView, {
     {
       action: {
         ariaLabel:
-          'Start line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
-        label: 'Start line match',
+          'Create line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
+        label: 'Create line match',
         search: { source: 'worksheets', template: 'line-match' },
         to: Routes.Create,
       },
@@ -35917,9 +35917,9 @@ assert.deepEqual(buildWorksheetHeroActions(getWorksheetModeDefinitions()), [
   },
   {
     ariaLabel:
-      'Start line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
+      'Create line match. Opens Line matching in the shared activity editor with the worksheet scaffold selected.',
     isPrimary: false,
-    label: 'Start line match',
+    label: 'Create line match',
     search: { source: 'worksheets', template: 'line-match' },
     template: 'line-match',
     to: Routes.Create,

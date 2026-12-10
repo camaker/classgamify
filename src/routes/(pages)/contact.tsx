@@ -1,3 +1,4 @@
+import { getLocale } from '@/lib/locale';
 import { m } from '@/locale/paraglide/messages';
 import { ContactFormCard } from '@/components/contact/contact-form-card';
 import Container from '@/components/layout/container';
@@ -34,7 +35,10 @@ export const Route = createFileRoute('/(pages)/contact')({
   }),
   head: () =>
     seo('/contact', {
-      title: `${m.contact_title()} | ${websiteConfig.metadata?.name}`,
+      title:
+        getLocale() === 'en'
+          ? 'Contact ClassGamify: Classroom Support and Feedback'
+          : `${m.contact_title()} | ${websiteConfig.metadata?.name}`,
       description: m.contact_description(),
     }),
   component: ContactPage,
@@ -155,6 +159,30 @@ function ContactPage() {
               {pageView.supportCta.label}
             </a>
           </div>
+        ) : null}
+        {getLocale() === 'en' && mailto ? (
+          <p className="text-center text-sm leading-6 text-muted-foreground">
+            Email{' '}
+            <a
+              href={`mailto:${emailAddress}`}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {emailAddress}
+            </a>
+            , or check{' '}
+            <a href="/pricing" className="text-primary underline">
+              ClassGamify pricing
+            </a>
+            ,{' '}
+            <a href="/about" className="text-primary underline">
+              about ClassGamify
+            </a>{' '}
+            and the{' '}
+            <a href="/templates" className="text-primary underline">
+              classroom game templates
+            </a>
+            .
+          </p>
         ) : null}
       </div>
     </Container>

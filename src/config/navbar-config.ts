@@ -2,10 +2,10 @@ import { m } from '@/locale/paraglide/messages';
 import { Routes } from '@/lib/routes';
 import {
   IconArticle,
-  IconDeviceGamepad2,
   IconListDetails,
   IconLayoutGrid,
   IconPlus,
+  IconSchool,
   IconSparkles,
 } from '@tabler/icons-react';
 import type { MenuItemConfig } from '../types';
@@ -33,12 +33,10 @@ export function getNavbarLinks(): MenuItemConfig[] {
       icon: IconPlus,
     },
     {
-      id: 'student-preview',
-      title: m.nav_student_preview(),
-      // Point at the live in-page demo instead of the robots-blocked
-      // /play starter link.
-      href: Routes.TemplateMatchUpDemo,
-      icon: IconDeviceGamepad2,
+      id: 'teachers',
+      title: m.nav_teachers(),
+      href: Routes.Teachers,
+      icon: IconSchool,
     },
     {
       id: 'pricing',

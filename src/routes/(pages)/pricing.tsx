@@ -4,13 +4,8 @@ import Container from '@/components/layout/container';
 import { PricingTable } from '@/components/pricing/pricing-table';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import { websiteConfig } from '@/config/website';
+import { getLocale } from '@/lib/locale';
 import { useCurrentPlan } from '@/hooks/use-payment';
 import { Routes } from '@/lib/routes';
 import { seo } from '@/lib/seo';
@@ -49,8 +44,14 @@ export const Route = createFileRoute('/(pages)/pricing')({
 
     return {
       ...seo(Routes.Pricing, {
-        title: `${m.nav_pricing()} | ${websiteConfig.metadata?.name}`,
-        description: m.pricing_description(),
+        title:
+          getLocale() === 'en'
+            ? 'ClassGamify Pricing: Free Teacher Plan and Pro Limits'
+            : `${m.nav_pricing()} | ${websiteConfig.metadata?.name}`,
+        description:
+          getLocale() === 'en'
+            ? 'ClassGamify pricing for teachers: a free plan with every template and no credit card, plus Teacher Pro without activity or assignment link limits.'
+            : m.pricing_description(),
       }),
       scripts: [jsonLdScript(faqJsonLd)],
     };
@@ -137,22 +138,20 @@ function PricingPage() {
             </h2>
             <p className="text-muted-foreground">{pageView.faq.description}</p>
           </div>
-          <Accordion className="rounded-lg border px-4">
+          <div className="divide-y rounded-lg border px-4">
             {pageView.faq.items.map((item) => (
-              <AccordionItem
+              <article
                 aria-label={item.ariaLabel}
                 key={item.id}
-                value={item.id}
+                className="space-y-2 py-4"
               >
-                <AccordionTrigger className="text-left">
-                  {item.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
+                <h3 className="font-medium">{item.question}</h3>
+                <p className="text-sm leading-6 text-muted-foreground">
                   {item.answer}
-                </AccordionContent>
-              </AccordionItem>
+                </p>
+              </article>
             ))}
-          </Accordion>
+          </div>
         </section>
       </div>
     </Container>

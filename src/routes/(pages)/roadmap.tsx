@@ -1,3 +1,4 @@
+import { getLocale } from '@/lib/locale';
 import Container from '@/components/layout/container';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -29,7 +30,10 @@ import { Link, createFileRoute } from '@tanstack/react-router';
 export const Route = createFileRoute('/(pages)/roadmap')({
   head: () =>
     seo(Routes.Roadmap, {
-      title: `${m.roadmap_title()} | ${websiteConfig.metadata?.name}`,
+      title:
+        getLocale() === 'en'
+          ? 'ClassGamify Roadmap: Templates, Assignments, Results'
+          : `${m.roadmap_title()} | ${websiteConfig.metadata?.name}`,
       description: m.roadmap_description(),
     }),
   component: RoadmapPage,

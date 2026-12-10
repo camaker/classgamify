@@ -22,6 +22,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.string(),
+    updated: z.string().optional(),
     category: z.string(),
     content: z.string(),
     image: z.url(),

@@ -37,9 +37,15 @@ const ABOUT_EN_SECTIONS = [
   },
 ] as const;
 
+const ABOUT_EN_LEAD =
+  'ClassGamify turns one set of lesson content into playable classroom games, student links, and printable worksheets for teachers and tutors. Students play without an account, and teachers decide whether names are collected.';
+
 export const Route = createFileRoute('/(pages)/about')({
   head: () => {
-    const title = m.nav_about_title();
+    const title =
+      getLocale() === 'en'
+        ? 'About ClassGamify: Classroom Games Built for Teachers'
+        : m.nav_about_title();
     // /about is indexed in English only. Its description must differ from
     // /teachers, which reuses the shared teachers_page_seo_description.
     const description =
@@ -86,7 +92,9 @@ function AboutPage() {
             {m.nav_about_title()}
           </h1>
           <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
-            {m.teachers_page_description()}
+            {getLocale() === 'en'
+              ? ABOUT_EN_LEAD
+              : m.teachers_page_description()}
           </p>
         </header>
 

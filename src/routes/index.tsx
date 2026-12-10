@@ -1,3 +1,4 @@
+import { PrintableToolLinks } from '@/components/shared/printable-tool-links';
 import { linkChangesLocale } from '@/seo/public-routes';
 import Container from '@/components/layout/container';
 import { HomeHeroGame } from '@/components/page/home-hero-game';
@@ -289,6 +290,8 @@ function HomePage() {
             })}
           </ul>
         </section>
+
+        <PrintableToolLinks />
 
         <section
           id="faqs"

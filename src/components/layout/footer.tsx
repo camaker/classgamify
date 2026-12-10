@@ -36,9 +36,9 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
             <p className="text-xs font-semibold uppercase text-primary">
               {m.footer_cta_eyebrow()}
             </p>
-            <h2 className="mt-2 max-w-2xl text-balance text-2xl font-semibold tracking-normal sm:text-3xl">
+            <h3 className="mt-2 max-w-2xl text-balance text-2xl font-semibold tracking-normal sm:text-3xl">
               {m.footer_cta_title()}
-            </h2>
+            </h3>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
               {m.footer_cta_description()}
             </p>
@@ -97,9 +97,9 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
           >
             {footerLinks.map((section) => (
               <div key={section.id} className="min-w-0">
-                <h2 className="text-xs font-semibold uppercase text-muted-foreground">
+                <p className="text-xs font-semibold uppercase text-muted-foreground">
                   {section.title}
-                </h2>
+                </p>
                 <ul className="mt-4 space-y-3">
                   {section.items?.map(
                     (item) =>

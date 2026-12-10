@@ -199,7 +199,7 @@ export function getSitemapUrls(): SitemapUrl[] {
   return [
     ...PUBLIC_INDEXABLE_STATIC_ROUTES,
     ...getSortedPosts(baseLocale).map((post) => ({
-      lastmod: post.date,
+      lastmod: post.updated ?? post.date,
       path: `${Routes.Blog}/${post.slug}`,
     })),
   ];

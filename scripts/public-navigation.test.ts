@@ -30,7 +30,7 @@ test('public navigation handoff comes from shared navbar and footer configs', ()
       ['templates', Routes.Templates],
       ['worksheets', Routes.Worksheets],
       ['create', Routes.Create],
-      ['student-preview', Routes.TemplateMatchUpDemo],
+      ['teachers', Routes.Teachers],
       ['pricing', Routes.Pricing],
       ['blog', Routes.Blog],
     ]
@@ -41,12 +41,9 @@ test('public navigation handoff comes from shared navbar and footer configs', ()
       section.items?.map((item) => item.id),
     ]),
     [
-      [
-        'product',
-        ['templates', 'worksheets', 'create', 'student-preview', 'pricing'],
-      ],
-      ['platform', ['activities', 'assignments']],
-      ['support', ['roadmap', 'articles', 'support', 'about', 'teachers']],
+      ['product', ['worksheets', 'teachers', 'pricing']],
+      ['platform', ['templates', 'create']],
+      ['support', ['roadmap', 'articles', 'support', 'about']],
       ['legal', ['privacy', 'cookies', 'terms']],
     ]
   );
@@ -59,10 +56,11 @@ test('public navigation handoff comes from shared navbar and footer configs', ()
   );
   assert.match(
     NAVBAR_CONFIG_SOURCE,
-    /Routes\.Templates[\s\S]*Routes\.Worksheets[\s\S]*Routes\.Create[\s\S]*Routes\.TemplateMatchUpDemo[\s\S]*Routes\.Pricing[\s\S]*Routes\.Blog/
+    /Routes\.Templates[\s\S]*Routes\.Worksheets[\s\S]*Routes\.Create[\s\S]*Routes\.Teachers[\s\S]*Routes\.Pricing[\s\S]*Routes\.Blog/
   );
   assert.match(
     FOOTER_CONFIG_SOURCE,
-    /Routes\.Templates[\s\S]*Routes\.Worksheets[\s\S]*Routes\.Create[\s\S]*Routes\.TemplateMatchUpDemo[\s\S]*Routes\.Pricing[\s\S]*Routes\.DashboardActivities[\s\S]*Routes\.DashboardAssignments[\s\S]*Routes\.Roadmap[\s\S]*Routes\.Blog[\s\S]*Routes\.Contact[\s\S]*Routes\.Teachers[\s\S]*Routes\.PrivacyPolicy[\s\S]*Routes\.CookiePolicy[\s\S]*Routes\.TermsOfService/
+    /Routes\.Worksheets[\s\S]*Routes\.Teachers[\s\S]*Routes\.Pricing[\s\S]*Routes\.Templates[\s\S]*Routes\.Create[\s\S]*Routes\.Roadmap[\s\S]*Routes\.Blog[\s\S]*Routes\.Contact[\s\S]*Routes\.PrivacyPolicy[\s\S]*Routes\.CookiePolicy[\s\S]*Routes\.TermsOfService/
   );
+  assert.doesNotMatch(FOOTER_CONFIG_SOURCE, /Routes\.Dashboard/);
 });

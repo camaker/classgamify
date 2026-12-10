@@ -162,7 +162,7 @@ test('public route registry and indexing helpers keep crawlable routes aligned',
   );
   assert.ok(
     (lastmodByLoc.get('https://example.test/spelling-game-generator') ?? '') >
-      (lastmodByLoc.get('https://example.test/contact') ?? ''),
+      (lastmodByLoc.get('https://example.test/privacy') ?? ''),
     'recently changed guides should have a later lastmod than untouched pages'
   );
 

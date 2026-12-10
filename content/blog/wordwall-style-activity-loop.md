@@ -2,6 +2,7 @@
 title: Designing a reusable classroom activity loop
 description: How ClassGamify separates reusable teacher content, game templates, assignment links, and result review.
 date: 2026-07-02
+updated: 2026-12-11
 category: Templates
 image: https://classgamify.com/og.png
 ---
@@ -72,3 +73,9 @@ after the class has moved on.
 
 The loop is not "make a fun activity." The loop is "teach, assign, observe,
 reteach." That is the product ClassGamify is being shaped around.
+
+## Try the loop with a real format
+
+Start from a [match up template](/templates/match-up) when the lesson is built
+on pairs, run a [classroom quiz game](/classroom-quiz-game) when it is built on
+questions, or compare all the [classroom game templates](/templates) first.

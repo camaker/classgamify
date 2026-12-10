@@ -2,6 +2,7 @@
 title: Assignment links for teachers who do not want another LMS
 description: Why public student links need snapshots, limits, timers, and safe answer reveal instead of a heavy course system.
 date: 2026-07-02
+updated: 2026-12-11
 category: Assignments
 image: https://classgamify.com/og.png
 ---
@@ -63,3 +64,9 @@ after scoring and only when the assignment settings allow it.
 
 That is the difference between a convenient public link and a link that leaks
 the homework.
+
+## See a student link
+
+Open the [sample student link](/play/demo-food) to try what a class receives.
+For paper practice, the [matching worksheet generator](/worksheets) uses the
+same lesson content.
