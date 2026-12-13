@@ -37,10 +37,6 @@ export function CopyAssignmentShareLinkButton({
 }) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogUrl, setDialogUrl] = useState('');
-  const buttonDescriptionIds = buildShareLinkButtonDescriptionIds(
-    descriptionId,
-    disabled ? disabledReasonId : undefined
-  );
 
   function buildExecutionPlan() {
     return buildAssignmentShareLinkCopyExecutionPlan({
@@ -88,7 +84,10 @@ export function CopyAssignmentShareLinkButton({
         size={size}
         className={className}
         disabled={disabled}
-        aria-describedby={buttonDescriptionIds}
+        aria-describedby={buildShareLinkButtonDescriptionIds(
+          descriptionId,
+          disabled ? disabledReasonId : undefined
+        )}
         onClick={copyShareLink}
       >
         <IconCopy aria-hidden="true" className="size-4" />
@@ -100,7 +99,10 @@ export function CopyAssignmentShareLinkButton({
         size={size}
         className={className}
         disabled={disabled}
-        aria-describedby={buttonDescriptionIds}
+        aria-describedby={buildShareLinkButtonDescriptionIds(
+          descriptionId,
+          disabled ? disabledReasonId : undefined
+        )}
         onClick={openShareDialog}
       >
         <IconQrcode aria-hidden="true" className="size-4" />

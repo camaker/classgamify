@@ -917,6 +917,9 @@ and `/blog` respectively instead of serving 404 pages.
 
 **File:** `specs/share-links.spec.ts` | **Priority:** P1
 
+The link format has a fast script-level gate via
+`pnpm exec tsx --test scripts/share-links.test.ts`.
+
 The bingo, board game, and spelling tools each open a share dialog with a copy
 button and a QR code. The words and settings sit after `#`, so the server never
 receives them, and `utm_source=friend` stays in the query. At 390x664 the
