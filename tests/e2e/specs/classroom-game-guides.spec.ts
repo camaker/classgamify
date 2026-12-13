@@ -230,10 +230,12 @@ test('English template directory links every card to its guide', async ({
     })
   ).toBeVisible();
 
+  // Other locales have no template guides. Their one link is the demo button,
+  // which opens the playable English guide instead of the blocked /play/demo.
   await page.goto('/es/templates');
-  await expect(
-    page.getByRole('main').locator('a[href^="/templates/"]')
-  ).toHaveCount(0);
+  const guideLinks = page.getByRole('main').locator('a[href^="/templates/"]');
+  await expect(guideLinks).toHaveCount(1);
+  await expect(guideLinks).toHaveAttribute('href', '/templates/match-up');
 });
 
 test('homepage explains the workflow, links examples, and answers FAQs', async ({
