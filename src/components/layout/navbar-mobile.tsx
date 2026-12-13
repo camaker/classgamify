@@ -35,12 +35,12 @@ export function NavbarMobile({ className, ...props }: NavbarMobileProps) {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const menuLinks = getNavbarLinks();
-  // Sync mount (avoid hydration mismatch) and close drawer on route change
+  // The session is only read after mount (avoids a hydration mismatch); the bar
+  // itself is in the server HTML, so the page below does not move down later.
   useEffect(() => {
     setMounted(true);
     setOpen(false);
   }, [pathname]);
-  if (!mounted) return null;
   return (
     <>
       <div
@@ -56,7 +56,7 @@ export function NavbarMobile({ className, ...props }: NavbarMobileProps) {
 
         <div className="flex items-center gap-4">
           {websiteConfig.auth?.enable &&
-            (isPending ? (
+            (!mounted || isPending ? (
               <Skeleton className="size-8 rounded-full" />
             ) : user ? (
               <UserButtonMobile user={user} />
