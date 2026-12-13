@@ -11,5 +11,12 @@ export function UmamiAnalytics() {
   const script = clientEnv.VITE_UMAMI_SCRIPT;
   if (!websiteId || !script) return null;
 
-  return <ClientScript src={script} defer dataAttributes={{ websiteId }} />;
+  return (
+    <ClientScript
+      src={script}
+      defer
+      // The hash of a shared tool link holds the words a teacher typed.
+      dataAttributes={{ excludeHash: 'true', websiteId }}
+    />
+  );
 }
