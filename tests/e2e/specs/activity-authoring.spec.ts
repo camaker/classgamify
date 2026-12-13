@@ -149,6 +149,18 @@ test.describe('activity authoring', () => {
     ).toBeVisible();
     await expect(page.getByText('Distribution status')).toHaveCount(0);
 
+    await page
+      .getByRole('button', { name: /^show qr code$/i })
+      .first()
+      .click();
+    const shareDialog = page.getByTestId('share-link-dialog');
+    await expect(shareDialog.getByTestId('share-link-qr')).toBeVisible();
+    await expect(shareDialog.getByRole('textbox')).toHaveValue(
+      /\/play\/[^/?]+\?utm_source=friend&utm_medium=copy$/
+    );
+    await page.keyboard.press('Escape');
+    await expect(shareDialog).toHaveCount(0);
+
     await page.getByRole('link', { name: /^open link$/i }).click();
     await expect(page).toHaveURL(/\/play\/[^/]+$/);
     await expect(

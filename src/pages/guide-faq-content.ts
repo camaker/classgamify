@@ -141,12 +141,12 @@ export const SPELLING_GUIDE_FAQS: GuideFaq[] = [
   {
     question: 'How do I make a spelling game from my word list?',
     answer:
-      'Paste one word per line into the box on this page and press the button to practice right away. To give it to students as a link with scores, create a fill blank or listening activity from the same list.',
+      'Paste one word per line into the box on this page and press the button to practice right away. Use Send to students for a practice link without scores. To give it to students as a link with scores, create a fill blank or listening activity from the same list.',
   },
   {
     question: 'Does the practice on this page save my words?',
     answer:
-      'No. The practice runs in your browser and nothing is stored or sent anywhere. To keep a word list and collect student results, save it as an activity with a teacher account.',
+      'No. The practice runs in your browser and nothing is stored or sent anywhere. If you share the practice, your words travel inside the link itself. To keep a word list and collect student results, save it as an activity with a teacher account.',
   },
   {
     question: 'Can students practice by listening and typing?',
@@ -318,7 +318,7 @@ export const BINGO_GENERATOR_FAQS: GuideFaq[] = [
   {
     question: 'Is the bingo card generator free?',
     answer:
-      'Yes. This page is free to use and does not save your word list. A ClassGamify account is only needed when you want to save an activity and collect student results.',
+      'Yes. This page is free to use and does not save your word list. A share link carries the words inside the link itself. A ClassGamify account is only needed when you want to save an activity and collect student results.',
   },
   {
     question: 'What can I use bingo cards for?',
@@ -356,7 +356,7 @@ export const BOARD_GAME_MAKER_FAQS: GuideFaq[] = [
   {
     question: 'Is the board game maker free?',
     answer:
-      'Yes. The printable board tool is free and does not save your prompts. A ClassGamify account is only needed when you want to save the same content as an online assignment and collect scores.',
+      'Yes. The printable board tool is free and does not save your prompts. A share link carries the prompts inside the link itself. A ClassGamify account is only needed when you want to save the same content as an online assignment and collect scores.',
   },
   {
     question: 'Can students play the same questions online?',

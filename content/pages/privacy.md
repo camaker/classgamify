@@ -32,6 +32,13 @@ ClassGamify.
   accepted alternatives, answer explanations, matching pairs, groups, listening
   scripts, worksheet settings, selected templates, assignment settings,
   assignment snapshots, and public share identifiers.
+- **Share links**: When you share bingo cards, a board game, or spelling
+  practice from the free tools, the words, title, and settings travel inside the
+  link after the `#` sign. Browsers do not send that part to our server, and we
+  do not save it. Anyone who has the link can read it and pass it on. Share links
+  also carry a tag that says they were sent by a person and whether they were
+  copied, sent with an app, or scanned. We count those tags, not who sent or
+  received the link.
 - **Student participation data**: When a student uses an assignment link, we may
   process the student name if the teacher chooses to collect it, an anonymous
   browser token for attempt limits, submitted answers, score, accuracy,
