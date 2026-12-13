@@ -79,7 +79,9 @@ test.describe('plan limits and upgrade path', () => {
     await notice.getByRole('link', { name: 'View plans' }).click();
     await expect(page).toHaveURL(/\/pricing\/?$/);
     await expect(
-      page.getByText("Up to 15 activities (archived ones don't count)")
+      page.getByText("Up to 15 activities (archived ones don't count)", {
+        exact: true,
+      })
     ).toBeVisible();
     await expect(
       page.getByText('Unlimited open assignment links')
