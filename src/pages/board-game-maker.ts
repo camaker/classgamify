@@ -2,31 +2,31 @@ export const BOARD_GAME_COLUMNS = [3, 4, 5] as const;
 
 export type BoardGameColumnCount = (typeof BOARD_GAME_COLUMNS)[number];
 
-export type BoardGameSpaceKind = 'finish' | 'space' | 'start';
+type BoardGameSpaceKind = 'finish' | 'space' | 'start';
 
-export type BoardGameSpace = {
+type BoardGameSpace = {
   index: number;
   kind: BoardGameSpaceKind;
   label: string;
 };
 
-export type BoardGameInvalid = {
+type BoardGameInvalid = {
   errors: string[];
   spaces: string[];
   status: 'invalid';
 };
 
-export type BoardGameReady = {
+type BoardGameReady = {
   columns: BoardGameColumnCount;
   spaces: BoardGameSpace[];
   status: 'ready';
   title: string;
 };
 
-export type BoardGameResult = BoardGameInvalid | BoardGameReady;
+type BoardGameResult = BoardGameInvalid | BoardGameReady;
 
 export const BOARD_GAME_MAX_SPACES = 30;
-export const BOARD_GAME_MIN_SPACES = 6;
+const BOARD_GAME_MIN_SPACES = 6;
 export const BOARD_GAME_TITLE_MAX_LENGTH = 80;
 
 /** One prompt per line. Commas stay inside a prompt. */

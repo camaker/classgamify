@@ -3,7 +3,7 @@
  * Nothing here is stored or sent anywhere; the page keeps state in memory.
  */
 export const SPELLING_MAX_WORDS = 20;
-export const SPELLING_MAX_WORD_LENGTH = 30;
+const SPELLING_MAX_WORD_LENGTH = 30;
 
 export const SPELLING_SAMPLE_WORDS = [
   'because',

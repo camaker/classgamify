@@ -33,7 +33,7 @@ export function getTemplateDemoInput(
   return { field, text: scaffold[field] ?? '' };
 }
 
-export type TemplateDemo =
+type TemplateDemo =
   | { content: ActivityContent; status: 'ready' }
   | { message: string; status: 'invalid' };
 

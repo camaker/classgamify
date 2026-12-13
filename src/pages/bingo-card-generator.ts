@@ -4,18 +4,18 @@ export const BINGO_CARD_COUNTS = [2, 4, 6, 8] as const;
 export type BingoGridSize = (typeof BINGO_GRID_SIZES)[number];
 export type BingoCardCount = (typeof BINGO_CARD_COUNTS)[number];
 
-export type BingoCard = {
+type BingoCard = {
   cells: string[];
   id: string;
 };
 
-export type BingoGeneratorInvalid = {
+type BingoGeneratorInvalid = {
   errors: string[];
   status: 'invalid';
   words: string[];
 };
 
-export type BingoGeneratorReady = {
+type BingoGeneratorReady = {
   cardCount: BingoCardCount;
   cards: BingoCard[];
   freeSpace: boolean;
@@ -24,10 +24,10 @@ export type BingoGeneratorReady = {
   words: string[];
 };
 
-export type BingoGeneratorResult = BingoGeneratorInvalid | BingoGeneratorReady;
+type BingoGeneratorResult = BingoGeneratorInvalid | BingoGeneratorReady;
 
-export const BINGO_MAX_WORD_LENGTH = 40;
-export const BINGO_MIN_WORDS = 6;
+const BINGO_MAX_WORD_LENGTH = 40;
+const BINGO_MIN_WORDS = 6;
 
 /** Split a pasted list on new lines, commas, or semicolons and drop repeats. */
 export function parseBingoWords(input: string): string[] {
