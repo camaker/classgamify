@@ -24,7 +24,7 @@ test('shared bingo cards open with the same words and layout', async ({
 }) => {
   await open(page, '/bingo-game-generator');
   await page
-    .getByLabel('Word list')
+    .getByRole('textbox', { name: 'Word list' })
     .fill('red\nblue\ngreen\npink\nblack\nwhite\ngrey\nbrown\ngold');
   await page.locator('select').nth(0).selectOption('3');
   await page.locator('select').nth(1).selectOption('2');
