@@ -11,7 +11,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { getLocale } from '@/lib/locale';
 import { Routes } from '@/lib/routes';
 import { seo } from '@/lib/seo';
-import { parseShareSourceSearch } from '@/lib/share-link';
+import { isSharedByFriend, keepSourceSearch } from '@/lib/share-link';
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -29,8 +29,8 @@ const description =
   'Free spelling game generator for teachers. Paste a word list and practice spelling in your browser right away, then save it as a student link with scores.';
 
 export const Route = createFileRoute('/spelling-game-generator')({
-  validateSearch: (search): { utm_source?: 'friend' } => ({
-    utm_source: parseShareSourceSearch(search.utm_source),
+  validateSearch: (search): { utm_source?: string } => ({
+    utm_source: keepSourceSearch(search.utm_source),
   }),
   loader: () => {
     if (getLocale() !== 'en') throw notFound();
@@ -60,7 +60,7 @@ export const Route = createFileRoute('/spelling-game-generator')({
 });
 
 function SpellingGameGeneratorPage() {
-  const shared = Route.useSearch().utm_source === 'friend';
+  const shared = isSharedByFriend(Route.useSearch().utm_source);
 
   return (
     <Container className="px-4 py-10 md:py-16">

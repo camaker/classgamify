@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createQrMatrix } from '../src/lib/qr-code';
-import { buildShareLink, parseShareSourceSearch } from '../src/lib/share-link';
+import {
+  buildShareLink,
+  isSharedByFriend,
+  keepSourceSearch,
+} from '../src/lib/share-link';
 import {
   buildSharedToolUrl,
   parseSharedToolHash,
@@ -32,8 +36,9 @@ describe('shared tool links', () => {
 
     assert.equal(shared.search, '?utm_source=friend&utm_medium=qr');
     assert.equal(shared.hash, new URL(url).hash);
-    assert.equal(parseShareSourceSearch('friend'), 'friend');
-    assert.equal(parseShareSourceSearch('other'), undefined);
+    assert.equal(isSharedByFriend(keepSourceSearch('friend')), true);
+    assert.equal(isSharedByFriend('chatgpt.com'), false);
+    assert.equal(keepSourceSearch('chatgpt.com'), 'chatgpt.com');
     assert.ok(createQrMatrix(shared.toString()));
   });
 

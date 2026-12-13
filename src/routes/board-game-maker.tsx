@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { getLocale } from '@/lib/locale';
 import { seo } from '@/lib/seo';
-import { parseShareSourceSearch } from '@/lib/share-link';
+import { isSharedByFriend, keepSourceSearch } from '@/lib/share-link';
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -32,8 +32,8 @@ const description =
   'Turn your review prompts into a printable board game. Add a title, paste one prompt per space, and print a board students play with one die. No account needed.';
 
 export const Route = createFileRoute('/board-game-maker')({
-  validateSearch: (search): { utm_source?: 'friend' } => ({
-    utm_source: parseShareSourceSearch(search.utm_source),
+  validateSearch: (search): { utm_source?: string } => ({
+    utm_source: keepSourceSearch(search.utm_source),
   }),
   loader: () => {
     if (getLocale() !== 'en') throw notFound();
@@ -63,7 +63,7 @@ export const Route = createFileRoute('/board-game-maker')({
 });
 
 function BoardGameMakerPage() {
-  const shared = Route.useSearch().utm_source === 'friend';
+  const shared = isSharedByFriend(Route.useSearch().utm_source);
 
   return (
     <Container className="px-4 py-10 md:py-16">

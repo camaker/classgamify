@@ -15,10 +15,17 @@ export function buildShareLink(url: string, medium: ShareLinkMedium) {
   return link.toString();
 }
 
-/** Keeps `friend` only, so other campaign tags never show the shared view. */
-export function parseShareSourceSearch(value: unknown) {
-  const source = Array.isArray(value) ? value[0] : value;
-  return source === SHARE_LINK_SOURCE ? SHARE_LINK_SOURCE : undefined;
+/**
+ * For a route's `validateSearch`. The router redirects away from any search
+ * value a validator turns into undefined, so every source passes unchanged:
+ * changing one would erase where the visit came from.
+ */
+export function keepSourceSearch(value: unknown) {
+  return value as string | undefined;
+}
+
+export function isSharedByFriend(source: string | undefined) {
+  return source === SHARE_LINK_SOURCE;
 }
 
 export function getShareLinkMedium(search: string): ShareLinkMedium | 'other' {
