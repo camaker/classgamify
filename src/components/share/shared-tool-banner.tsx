@@ -40,7 +40,7 @@ export function SharedToolBanner({
       <p className="mt-1 font-semibold text-xl">
         {broken ? 'Part of this link is missing' : title}
       </p>
-      <p className="mt-1 text-muted-foreground text-sm leading-6">
+      <p className="mt-1 min-h-12 text-muted-foreground text-sm leading-6 sm:min-h-6">
         {broken
           ? 'The list could not be opened. Ask the sender to share it again, or start with the example below.'
           : link?.status === 'ready'

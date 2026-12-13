@@ -36,7 +36,7 @@ test('shared bingo cards open with the same words and layout', async ({
   const friend = await browser.newPage({ viewport: PHONE });
   await open(friend, link);
   const banner = friend.getByTestId('shared-link-banner');
-  await expect(banner).toContainText('Made from 9 words');
+  await expect(banner).toContainText('9 words');
   await expect(banner.getByRole('button', { name: 'Print' })).toBeInViewport();
   expect(await friend.locator('[data-bingo-print]').innerText()).toBe(
     sentCards

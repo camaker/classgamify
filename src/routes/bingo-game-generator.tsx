@@ -81,7 +81,7 @@ function BingoGameGeneratorPage() {
               </button>
             }
             description={(count) =>
-              `Made from ${count} words. The grid and cards are already set.`
+              `${count} words. Grid and cards are already set.`
             }
             kind="bingo"
             title="Bingo cards, ready to print"
