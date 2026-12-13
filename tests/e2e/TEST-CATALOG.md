@@ -913,6 +913,20 @@ and `/blog` respectively instead of serving 404 pages.
 | 5k | Template pages finish localization and align card and button names | **File:** `specs/public-pages.spec.ts`. Open `/fr/templates`, `/pt-BR/templates`, and `/ar/templates`. Verify the body no longer contains the English fill-blank or open-box prompts, the footer Legal label is localized, each of the eight cards has a distinct start action, and every action label ends with the card name. |
 | 5l | Teacher page adds three practical classroom scenarios | **File:** `specs/public-pages.spec.ts`. Open `/teachers` and verify the "Put a classroom game to work" section covers review, new-vocabulary, and group-competition scenarios with the search phrases "classroom review games", "vocabulary games for the classroom", and "classroom team games"; verify the review scenario links to `/review-game-for-classroom`. |
 
+## 1b. Share Links
+
+**File:** `specs/share-links.spec.ts` | **Priority:** P1
+
+The bingo, board game, and spelling tools each open a share dialog with a copy
+button and a QR code. The words and settings sit after `#`, so the server never
+receives them, and `utm_source=friend` stays in the query. At 390x664 the
+recipient first sees what was shared and the button to use it. Shared bingo
+cards match the sender's cards exactly. Shared spelling practice keeps the word
+list, which holds every answer, behind a button. A cut link says that part of it
+is missing. Pages opened without the tag show no banner. The student link of a
+published assignment has the same dialog, covered by
+`specs/activity-authoring.spec.ts`.
+
 ## 1a. Generator Tools
 
 **File:** `specs/generator-tools.spec.ts` | **Priority:** P1

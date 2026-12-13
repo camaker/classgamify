@@ -47,6 +47,9 @@ test('bingo generator builds the requested number of cards', async ({
   page,
 }) => {
   await page.goto('/bingo-game-generator');
+  await page.waitForFunction(
+    () => document.documentElement.dataset.hydrated === 'true'
+  );
   await expect(page.locator('[data-bingo-print] article')).toHaveCount(4);
 
   await page.locator('select').nth(0).selectOption('3');
