@@ -62,7 +62,8 @@ function GoogleAnalyticsPageViews({
       });
 
     gtag('event', 'page_view', {
-      page_location: window.location.href,
+      // The hash of a shared tool link holds the words a teacher typed.
+      page_location: window.location.href.split('#')[0],
       page_path: href,
       page_title: document.title,
       send_to: measurementId,
