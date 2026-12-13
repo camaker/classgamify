@@ -5,10 +5,12 @@ import {
   GuideStepCard,
   RelatedGuides,
 } from '@/components/page/guide-sections';
+import { SharedToolBanner } from '@/components/share/shared-tool-banner';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { getLocale } from '@/lib/locale';
 import { seo } from '@/lib/seo';
+import { parseShareSourceSearch } from '@/lib/share-link';
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -17,7 +19,11 @@ import {
 } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import { BINGO_GENERATOR_FAQS } from '@/pages/guide-faq-content';
-import { IconArrowRight, IconLayoutGrid } from '@tabler/icons-react';
+import {
+  IconArrowRight,
+  IconLayoutGrid,
+  IconPrinter,
+} from '@tabler/icons-react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
 const path = '/bingo-game-generator';
@@ -26,6 +32,9 @@ const description =
   'Make printable bingo cards from your own word list. Choose a 3x3, 4x4, or 5x5 grid, generate up to 8 shuffled cards, and print them for class. No account needed.';
 
 export const Route = createFileRoute('/bingo-game-generator')({
+  validateSearch: (search): { utm_source?: 'friend' } => ({
+    utm_source: parseShareSourceSearch(search.utm_source),
+  }),
   loader: () => {
     if (getLocale() !== 'en') throw notFound();
     return null;
@@ -54,9 +63,30 @@ export const Route = createFileRoute('/bingo-game-generator')({
 });
 
 function BingoGameGeneratorPage() {
+  const shared = Route.useSearch().utm_source === 'friend';
+
   return (
     <Container className="px-4 py-10 md:py-16">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
+        {shared ? (
+          <SharedToolBanner
+            action={
+              <button
+                className={buttonVariants({ size: 'lg' })}
+                type="button"
+                onClick={() => window.print()}
+              >
+                <IconPrinter aria-hidden="true" className="size-4" />
+                Print
+              </button>
+            }
+            description={(count) =>
+              `Made from ${count} words. The grid and cards are already set.`
+            }
+            kind="bingo"
+            title="Bingo cards, ready to print"
+          />
+        ) : null}
         <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
           <a
             className="hover:text-foreground hover:underline"

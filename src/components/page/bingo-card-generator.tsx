@@ -5,10 +5,21 @@ import {
   type BingoCardCount,
   type BingoGridSize,
 } from '@/pages/bingo-card-generator';
+import { ShareLinkDialog } from '@/components/share/share-link-dialog';
 import { buttonVariants } from '@/components/ui/button';
+import { useSharedToolLink } from '@/hooks/use-shared-tool-link';
+import {
+  buildSharedToolUrl,
+  readSharedToolOption,
+} from '@/lib/shared-tool-link';
 import { cn } from '@/lib/utils';
-import { IconLayoutGrid, IconPrinter, IconRefresh } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
+import {
+  IconLayoutGrid,
+  IconPrinter,
+  IconRefresh,
+  IconShare,
+} from '@tabler/icons-react';
+import { useEffect, useMemo, useState } from 'react';
 
 const SAMPLE_WORDS = [
   'apple',
@@ -52,6 +63,23 @@ export function BingoCardGenerator() {
   const [cardCount, setCardCount] = useState<BingoCardCount>(4);
   const [freeSpace, setFreeSpace] = useState(true);
   const [seed, setSeed] = useState(20261208);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState('');
+  const sharedLink = useSharedToolLink();
+
+  useEffect(() => {
+    if (sharedLink?.status !== 'ready') return;
+    const { lines, settings } = sharedLink;
+    const sharedSeed = Number(settings.get('seed'));
+
+    setWordsText(lines.join('\n'));
+    setGridSize(readSharedToolOption(settings, 'grid', BINGO_GRID_SIZES) ?? 5);
+    setCardCount(
+      readSharedToolOption(settings, 'cards', BINGO_CARD_COUNTS) ?? 4
+    );
+    setFreeSpace(settings.get('free') !== '0');
+    if (Number.isSafeInteger(sharedSeed) && sharedSeed > 0) setSeed(sharedSeed);
+  }, [sharedLink]);
 
   const result = useMemo(
     () =>
@@ -66,6 +94,23 @@ export function BingoCardGenerator() {
   );
 
   const canPrint = result.status === 'ready';
+
+  const openShare = () => {
+    setShareUrl(
+      buildSharedToolUrl({
+        lines: result.words,
+        origin: window.location.origin,
+        path: window.location.pathname,
+        settings: {
+          grid: gridSize,
+          cards: cardCount,
+          free: freeSpace ? 1 : 0,
+          seed,
+        },
+      })
+    );
+    setShareOpen(true);
+  };
 
   return (
     <section aria-labelledby="bingo-generator-heading" className="space-y-6">
@@ -169,6 +214,18 @@ export function BingoCardGenerator() {
               <IconPrinter aria-hidden="true" className="size-4" />
               Print cards
             </button>
+            <button
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'w-full bg-background'
+              )}
+              disabled={!canPrint}
+              type="button"
+              onClick={openShare}
+            >
+              <IconShare aria-hidden="true" className="size-4" />
+              Share these cards
+            </button>
           </div>
           <p
             className="text-xs leading-5 text-muted-foreground"
@@ -237,6 +294,15 @@ export function BingoCardGenerator() {
           </div>
         </div>
       )}
+      <ShareLinkDialog
+        description="Anyone with the link opens the same words, grid, and cards, ready to print. No account needed."
+        kind="bingo"
+        notice="The words travel inside the link, so leave student names out of them."
+        onOpenChange={setShareOpen}
+        open={shareOpen}
+        title="Share these bingo cards"
+        url={shareUrl}
+      />
     </section>
   );
 }

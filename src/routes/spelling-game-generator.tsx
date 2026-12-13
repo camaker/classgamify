@@ -5,11 +5,13 @@ import {
   RelatedGuides,
 } from '@/components/page/guide-sections';
 import { SpellingPractice } from '@/components/page/spelling-practice';
+import { SharedToolBanner } from '@/components/share/shared-tool-banner';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { getLocale } from '@/lib/locale';
 import { Routes } from '@/lib/routes';
 import { seo } from '@/lib/seo';
+import { parseShareSourceSearch } from '@/lib/share-link';
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -27,6 +29,9 @@ const description =
   'Free spelling game generator for teachers. Paste a word list and practice spelling in your browser right away, then save it as a student link with scores.';
 
 export const Route = createFileRoute('/spelling-game-generator')({
+  validateSearch: (search): { utm_source?: 'friend' } => ({
+    utm_source: parseShareSourceSearch(search.utm_source),
+  }),
   loader: () => {
     if (getLocale() !== 'en') throw notFound();
     return null;
@@ -55,9 +60,33 @@ export const Route = createFileRoute('/spelling-game-generator')({
 });
 
 function SpellingGameGeneratorPage() {
+  const shared = Route.useSearch().utm_source === 'friend';
+
   return (
     <Container className="px-4 py-10 md:py-16">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
+        {shared ? (
+          <SharedToolBanner
+            action={
+              <button
+                className={buttonVariants({ size: 'lg' })}
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById('spelling-practice')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+              >
+                Start spelling
+              </button>
+            }
+            description={(count) =>
+              `${count} words. Type each one, then check your answers.`
+            }
+            kind="spelling"
+            title="Spelling practice for you"
+          />
+        ) : null}
         <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
           <a
             className="hover:text-foreground hover:underline"
@@ -86,7 +115,7 @@ function SpellingGameGeneratorPage() {
               practice runs in your browser and nothing is saved.
             </p>
           </div>
-          <SpellingPractice />
+          <SpellingPractice shared={shared} />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               className={cn(buttonVariants({ size: 'lg' }), 'w-fit rounded-lg')}

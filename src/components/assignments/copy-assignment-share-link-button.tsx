@@ -2,10 +2,12 @@ import {
   buildAssignmentShareLinkCopyExecutionPlan,
   type AssignmentShareLinkDisabledReasonCode,
 } from '@/assignments/share-link';
+import { ShareLinkDialog } from '@/components/share/share-link-dialog';
 import { Button } from '@/components/ui/button';
 import { copyTextToClipboard } from '@/lib/clipboard';
-import { IconCopy } from '@tabler/icons-react';
-import type { ComponentProps } from 'react';
+import { m } from '@/locale/paraglide/messages';
+import { IconCopy, IconQrcode } from '@tabler/icons-react';
+import { useState, type ComponentProps } from 'react';
 import { toast } from 'sonner';
 
 export function CopyAssignmentShareLinkButton({
@@ -33,14 +35,36 @@ export function CopyAssignmentShareLinkButton({
   size?: ComponentProps<typeof Button>['size'];
   variant?: ComponentProps<typeof Button>['variant'];
 }) {
-  async function copyShareLink() {
-    const executionPlan = buildAssignmentShareLinkCopyExecutionPlan({
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogUrl, setDialogUrl] = useState('');
+  const buttonDescriptionIds = buildShareLinkButtonDescriptionIds(
+    descriptionId,
+    disabled ? disabledReasonId : undefined
+  );
+
+  function buildExecutionPlan() {
+    return buildAssignmentShareLinkCopyExecutionPlan({
       disabled,
       disabledReasonCode,
       disabledMessage,
       shareSlug,
       shareUrl,
     });
+  }
+
+  function openShareDialog() {
+    const executionPlan = buildExecutionPlan();
+    if (executionPlan.type === 'blocked') {
+      toast.error(executionPlan.message);
+      return;
+    }
+
+    setDialogUrl(executionPlan.url);
+    setDialogOpen(true);
+  }
+
+  async function copyShareLink() {
+    const executionPlan = buildExecutionPlan();
     if (executionPlan.type === 'blocked') {
       toast.error(executionPlan.message);
       return;
@@ -51,25 +75,46 @@ export function CopyAssignmentShareLinkButton({
       toast.success(executionPlan.successMessage);
     } catch {
       toast.error(executionPlan.failureMessage);
+      // The dialog shows the full link, so it can still be copied by hand.
+      openShareDialog();
     }
   }
 
   return (
-    <Button
-      type="button"
-      variant={variant}
-      size={size}
-      className={className}
-      disabled={disabled}
-      aria-describedby={buildShareLinkButtonDescriptionIds(
-        descriptionId,
-        disabled ? disabledReasonId : undefined
-      )}
-      onClick={copyShareLink}
-    >
-      <IconCopy aria-hidden="true" className="size-4" />
-      {label}
-    </Button>
+    <>
+      <Button
+        type="button"
+        variant={variant}
+        size={size}
+        className={className}
+        disabled={disabled}
+        aria-describedby={buttonDescriptionIds}
+        onClick={copyShareLink}
+      >
+        <IconCopy aria-hidden="true" className="size-4" />
+        {label}
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        size={size}
+        className={className}
+        disabled={disabled}
+        aria-describedby={buttonDescriptionIds}
+        onClick={openShareDialog}
+      >
+        <IconQrcode aria-hidden="true" className="size-4" />
+        {m.share_dialog_student_cta()}
+      </Button>
+      <ShareLinkDialog
+        description={m.share_dialog_student_description()}
+        kind="assignment"
+        onOpenChange={setDialogOpen}
+        open={dialogOpen}
+        title={m.share_dialog_student_title()}
+        url={dialogUrl}
+      />
+    </>
   );
 }
 

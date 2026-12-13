@@ -5,10 +5,12 @@ import {
   GuideStepCard,
   RelatedGuides,
 } from '@/components/page/guide-sections';
+import { SharedToolBanner } from '@/components/share/shared-tool-banner';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { getLocale } from '@/lib/locale';
 import { seo } from '@/lib/seo';
+import { parseShareSourceSearch } from '@/lib/share-link';
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -17,7 +19,11 @@ import {
 } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import { BOARD_GAME_MAKER_FAQS } from '@/pages/guide-faq-content';
-import { IconArrowRight, IconLayoutDashboard } from '@tabler/icons-react';
+import {
+  IconArrowRight,
+  IconLayoutDashboard,
+  IconPrinter,
+} from '@tabler/icons-react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
 const path = '/board-game-maker';
@@ -26,6 +32,9 @@ const description =
   'Turn your review prompts into a printable board game. Add a title, paste one prompt per space, and print a board students play with one die. No account needed.';
 
 export const Route = createFileRoute('/board-game-maker')({
+  validateSearch: (search): { utm_source?: 'friend' } => ({
+    utm_source: parseShareSourceSearch(search.utm_source),
+  }),
   loader: () => {
     if (getLocale() !== 'en') throw notFound();
     return null;
@@ -54,9 +63,30 @@ export const Route = createFileRoute('/board-game-maker')({
 });
 
 function BoardGameMakerPage() {
+  const shared = Route.useSearch().utm_source === 'friend';
+
   return (
     <Container className="px-4 py-10 md:py-16">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
+        {shared ? (
+          <SharedToolBanner
+            action={
+              <button
+                className={buttonVariants({ size: 'lg' })}
+                type="button"
+                onClick={() => window.print()}
+              >
+                <IconPrinter aria-hidden="true" className="size-4" />
+                Print
+              </button>
+            }
+            description={(count) =>
+              `${count} spaces. The title and prompts are already set.`
+            }
+            kind="board"
+            title="A board game, ready to print"
+          />
+        ) : null}
         <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
           <a
             className="hover:text-foreground hover:underline"

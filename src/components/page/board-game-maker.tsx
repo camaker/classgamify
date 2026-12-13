@@ -1,12 +1,23 @@
 import {
   BOARD_GAME_COLUMNS,
+  BOARD_GAME_TITLE_MAX_LENGTH,
   buildBoardGame,
   type BoardGameColumnCount,
 } from '@/pages/board-game-maker';
+import { ShareLinkDialog } from '@/components/share/share-link-dialog';
 import { buttonVariants } from '@/components/ui/button';
+import { useSharedToolLink } from '@/hooks/use-shared-tool-link';
+import {
+  buildSharedToolUrl,
+  readSharedToolOption,
+} from '@/lib/shared-tool-link';
 import { cn } from '@/lib/utils';
-import { IconLayoutDashboard, IconPrinter } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
+import {
+  IconLayoutDashboard,
+  IconPrinter,
+  IconShare,
+} from '@tabler/icons-react';
+import { useEffect, useMemo, useState } from 'react';
 
 const SAMPLE_SPACES = [
   'Say a word that starts with the letter B.',
@@ -36,6 +47,22 @@ export function BoardGameMakerTool() {
   const [title, setTitle] = useState('Classroom review board');
   const [spacesText, setSpacesText] = useState(SAMPLE_SPACES);
   const [columns, setColumns] = useState<BoardGameColumnCount>(4);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareUrl, setShareUrl] = useState('');
+  const sharedLink = useSharedToolLink();
+
+  useEffect(() => {
+    if (sharedLink?.status !== 'ready') return;
+    const { lines, settings } = sharedLink;
+
+    setSpacesText(lines.join('\n'));
+    setColumns(
+      readSharedToolOption(settings, 'columns', BOARD_GAME_COLUMNS) ?? 4
+    );
+    setTitle(
+      (settings.get('title') ?? '').slice(0, BOARD_GAME_TITLE_MAX_LENGTH)
+    );
+  }, [sharedLink]);
 
   const result = useMemo(
     () => buildBoardGame({ columns, spacesText, title }),
@@ -43,6 +70,19 @@ export function BoardGameMakerTool() {
   );
 
   const canPrint = result.status === 'ready';
+
+  const openShare = () => {
+    if (result.status !== 'ready') return;
+    setShareUrl(
+      buildSharedToolUrl({
+        lines: result.spaces.map((space) => space.label),
+        origin: window.location.origin,
+        path: window.location.pathname,
+        settings: { columns, title: result.title },
+      })
+    );
+    setShareOpen(true);
+  };
 
   return (
     <section aria-labelledby="board-maker-heading" className="space-y-6">
@@ -119,6 +159,18 @@ export function BoardGameMakerTool() {
             <IconPrinter aria-hidden="true" className="size-4" />
             Print board
           </button>
+          <button
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'w-full bg-background'
+            )}
+            disabled={!canPrint}
+            type="button"
+            onClick={openShare}
+          >
+            <IconShare aria-hidden="true" className="size-4" />
+            Share this board
+          </button>
           <p
             className="text-xs leading-5 text-muted-foreground"
             aria-live="polite"
@@ -192,6 +244,15 @@ export function BoardGameMakerTool() {
           </div>
         </div>
       )}
+      <ShareLinkDialog
+        description="Anyone with the link opens the same title, prompts, and columns, ready to print. No account needed."
+        kind="board"
+        notice="The title and prompts travel inside the link, so leave student names out of them."
+        onOpenChange={setShareOpen}
+        open={shareOpen}
+        title="Share this board game"
+        url={shareUrl}
+      />
     </section>
   );
 }
