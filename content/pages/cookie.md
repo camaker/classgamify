@@ -1,7 +1,7 @@
 ---
 title: Cookie Policy
 description: How ClassGamify uses cookies, local storage, and similar technologies
-date: 2026-07-02
+date: 2026-12-15
 ---
 
 ## Overview
@@ -78,7 +78,7 @@ delete this state or reset anonymous assignment attempt tracking.
 
 We may use analytics tools to understand whether teachers and students can find,
 use, and complete product flows. Depending on configuration, analytics providers
-may include Cloudflare analytics, Microsoft Clarity, Umami, Google Analytics, or
+may include Cloudflare analytics, PVUV, Microsoft Clarity, Umami, Google Analytics, or
 Plausible.
 
 Analytics may process information such as page URLs, referrers, browser and
@@ -88,6 +88,14 @@ usability, conversion, and service experience.
 
 Where consent is required for analytics cookies or similar technologies, we
 will rely on consent or provide the controls required by applicable law.
+
+PVUV (pvuv.ai), which we use on every page to count page views and visitors,
+loads without a consent prompt. It sets first-party cookies whose names start
+with `_pv_` (a visitor identifier kept for up to about 13 months and a session
+identifier kept for one day) and may also keep the visitor identifier in local
+storage. For visitors whose browser time zone is in the EU, EEA, UK, or
+Switzerland, PVUV runs without cookies. Clearing cookies and site data resets
+these identifiers.
 
 ### Payment, Email, AI, Storage, and Support Services
 

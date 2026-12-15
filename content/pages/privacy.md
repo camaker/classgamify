@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: How ClassGamify collects, uses, stores, and protects personal information
-date: 2026-07-02
+date: 2026-12-15
 ---
 
 ## Overview
@@ -68,7 +68,7 @@ ClassGamify.
 - **Usage, analytics, and device data**: We may process page views, referrers,
   browser and device type, approximate region, IP address, request logs, error
   logs, product interactions, performance data, and similar technical data.
-  Analytics tools may include services such as Cloudflare analytics, Umami,
+  Analytics tools may include services such as Cloudflare analytics, PVUV, Umami,
   Microsoft Clarity, Google Analytics, or Plausible, depending on configuration.
 - **Cookies and local storage**: We use cookies, local storage, and similar
   technologies for authentication, language preference, theme preference,
@@ -117,7 +117,7 @@ ClassGamify, including:
   AI-assisted drafting, text generation, template remixing, distractor
   generation, listening scripts, worksheet extraction, source-material
   provenance, or related teacher-reviewed features when those tools are enabled
-- **Analytics providers** such as Microsoft Clarity, Umami, Google Analytics, or
+- **Analytics providers** such as PVUV (pvuv.ai), Microsoft Clarity, Umami, Google Analytics, or
   Plausible, when configured
 - **Payment providers** such as Creem or Stripe, when paid checkout is enabled
 - **Email and support providers** for transactional email, verification email,
@@ -165,6 +165,15 @@ and complete the product flows. Depending on the provider, analytics may collect
 page URLs, browser details, device details, interaction events, approximate
 location, and technical identifiers. We use this data to improve reliability,
 usability, and service experience, not to sell personal information.
+
+We use PVUV (pvuv.ai) on every page to count page views and visitors. It loads
+without waiting for a cookie or consent choice and records the page URL,
+referrer, browser, device and screen details, language, and approximate
+location. It sets first-party cookies whose names start with `_pv_` (a visitor
+identifier kept for up to about 13 months and a session identifier kept for one
+day) and may also keep the visitor identifier in local storage. For visitors
+whose browser time zone is in the EU, EEA, UK, or Switzerland, PVUV runs without
+cookies. Clearing cookies and site data resets these identifiers.
 
 ## Data Retention
 
