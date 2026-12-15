@@ -37,6 +37,7 @@ import { seo } from '@/lib/seo';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { trackPvuvEvent } from '@/lib/pvuv-event';
 
 function isStarterDemoShareId(shareId: string) {
   return (
@@ -259,6 +260,10 @@ function PlayPage() {
         setStudentName(successState.submittedStudentName);
       }
       setResult(successState.result);
+      trackPvuvEvent('student_submit', {
+        template: runtimeListView.templateType,
+        demo: starterDemo,
+      });
       setConfirmIncompleteSubmit(successState.confirmIncompleteSubmit);
       setSubmittedAttemptCount(successState.submittedAttemptCount);
       // The score card is the confirmation; bring it into view.
@@ -295,6 +300,12 @@ function PlayPage() {
     });
     if (updatePlan.type === 'ignored') return;
 
+    // The first answer is when a student has actually joined the game.
+    trackPvuvEvent(
+      'student_join',
+      { template: runtimeListView.templateType, demo: starterDemo },
+      { once: `student_join:${shareId}` }
+    );
     setConfirmIncompleteSubmit(updatePlan.confirmIncompleteSubmit);
     setAnswers((current) => {
       const currentUpdatePlan = buildStudentRunnerAnswerUpdatePlan({

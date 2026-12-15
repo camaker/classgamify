@@ -25,6 +25,7 @@ import { toastPlanLimitOrError } from '@/components/payment/plan-limit-toast';
 import { PlanLimitNotice } from '@/components/payment/plan-limit-notice';
 import { usePlanUsage } from '@/hooks/use-plan-usage';
 import { buildPlanLimitReachedMessage } from '@/payment/plan-usage-view';
+import { trackPvuvEvent } from '@/lib/pvuv-event';
 
 type ActivityPublishDialogActivity = {
   id: string;
@@ -106,6 +107,7 @@ export function ActivityPublishDialog({
 
     try {
       const result = await publishMutation.mutateAsync(executionPlan.input);
+      trackPvuvEvent('assignment_publish', { visibility: activity.visibility });
       toast.success(executionPlan.successMessage);
       onOpenChange(false);
       onPublished?.(result);

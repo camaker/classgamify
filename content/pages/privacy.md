@@ -175,6 +175,10 @@ day) and may also keep the visitor identifier in local storage. For visitors
 whose browser time zone is in the EU, EEA, UK, or Switzerland, PVUV runs without
 cookies. Clearing cookies and site data resets these identifiers.
 
+PVUV also counts a few actions: creating an activity, publishing an assignment,
+and a student's first answer and submission. These events carry only categories
+such as the activity template, never names or answers.
+
 ## Data Retention
 
 We keep personal information only as long as reasonably needed for the purposes

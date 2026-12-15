@@ -65,6 +65,7 @@ import { toastPlanLimitOrError } from '@/components/payment/plan-limit-toast';
 import { PlanLimitNotice } from '@/components/payment/plan-limit-notice';
 import { usePlanUsage } from '@/hooks/use-plan-usage';
 import { buildPlanLimitReachedMessage } from '@/payment/plan-usage-view';
+import { trackPvuvEvent } from '@/lib/pvuv-event';
 
 type ActivityCreateFormProps = {
   activityId?: string;
@@ -242,6 +243,7 @@ export function ActivityCreateForm({
       }
 
       const activity = await createMutation.mutateAsync(executionPlan.input);
+      trackPvuvEvent('activity_create', { template: values.templateType });
       toast.success(executionPlan.successMessage);
       navigate({
         to: Routes.DashboardActivities,
