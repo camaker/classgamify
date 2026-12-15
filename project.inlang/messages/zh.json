@@ -2480,6 +2480,8 @@
   "pricing_decision_worksheets_title": "适合作业发布",
   "pricing_description": "用于创建游戏化课堂活动、发布作业链接和追踪学生结果的方案。",
   "pricing_eyebrow": "ClassGamify 方案",
+  "pricing_faq_cost_answer": "ClassGamify 可以免费开始：免费版 $0，包含全部模板、最多 {activities} 个活动和 {openAssignments} 个开放作业链接。Teacher Pro 每位老师 {monthly}/月或 {yearly}/年，Early Supporter 一次性 {lifetime}。学校只为创建活动的老师付费，学生通过链接参与，不需要付费账号。多位老师或整所学校使用，请联系我们按教师席位报价。",
+  "pricing_faq_cost_question": "学校用的游戏化教学软件要多少钱？",
   "pricing_faq_description": "关于模板、作业链接、学生结果和学校使用的问题。",
   "pricing_faq_free_answer": "全部模板、最多 {activities} 个活动（已归档的不计）、最多同时开放 {openAssignments} 个作业链接，以及每月 {aiDrafts} 次 AI 草稿。学生作答、结果、CSV 导出和打印都不受限制，也无需信用卡。",
   "pricing_faq_free_question": "免费版包含什么？",

@@ -2418,6 +2418,8 @@
   "pricing_decision_worksheets_title": "For assignments",
   "pricing_description": "Pricing for creating game-based classroom activities, publishing assignment links, and tracking student results.",
   "pricing_eyebrow": "خطط ClassGamify",
+  "pricing_faq_cost_answer": "يمكنك البدء مع ClassGamify مجانًا: الخطة المجانية تكلفتها 0 $ وتشمل كل القوالب وحتى {activities} نشاطًا و{openAssignments} روابط واجبات مفتوحة. تكلفة Teacher Pro هي {monthly} شهريًا أو {yearly} سنويًا لكل معلم، وEarly Supporter دفعة واحدة بقيمة {lifetime}. تدفع المدرسة فقط مقابل المعلمين الذين ينشئون الأنشطة، لأن الطلاب يلعبون عبر رابط ولا يحتاجون أبدًا إلى حساب مدفوع. لعدة معلمين أو مدرسة كاملة، تواصل معنا للحصول على عرض سعر لمقاعد المعلمين.",
+  "pricing_faq_cost_question": "كم تكلفة برامج التلعيب للمدارس؟",
   "pricing_faq_description": "أسئلة حول القوالب وروابط الواجبات ونتائج الطلاب والاستخدام في المدارس.",
   "pricing_faq_free_answer": "جميع القوالب، وحتى {activities} من الأنشطة (لا تُحتسب المؤرشفة)، وحتى {openAssignments} من روابط الواجبات المفتوحة في الوقت نفسه، و{aiDrafts} مسودات بالذكاء الاصطناعي شهريًا. ولا حدود لمحاولات الطلاب والنتائج وتصدير CSV والطباعة، ولا حاجة إلى بطاقة ائتمان.",
   "pricing_faq_free_question": "ماذا تتضمن الخطة المجانية؟",

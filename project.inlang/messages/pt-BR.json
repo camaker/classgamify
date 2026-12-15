@@ -2418,6 +2418,8 @@
   "pricing_decision_worksheets_title": "For assignments",
   "pricing_description": "Pricing for creating game-based classroom activities, publishing assignment links, and tracking student results.",
   "pricing_eyebrow": "Planos do ClassGamify",
+  "pricing_faq_cost_answer": "O ClassGamify começa de graça: o plano gratuito custa US$ 0 e inclui todos os modelos, até {activities} atividades e {openAssignments} links de tarefa abertos. O Teacher Pro custa {monthly} por mês ou {yearly} por ano por professor, e o Early Supporter é um pagamento único de {lifetime}. A escola paga só pelos professores que criam atividades: os alunos jogam por um link e nunca precisam de conta paga. Para vários professores ou uma escola inteira, fale com a gente para um orçamento por vaga de professor.",
+  "pricing_faq_cost_question": "Quanto custa um software de gamificação para escolas?",
   "pricing_faq_description": "Perguntas sobre modelos, links de tarefas, resultados dos alunos e uso em escolas.",
   "pricing_faq_free_answer": "Todos os modelos, até {activities} atividades (as arquivadas não contam), até {openAssignments} links de tarefas abertos ao mesmo tempo e {aiDrafts} rascunhos com IA por mês. Tentativas dos alunos, resultados, exportação em CSV e impressão nunca têm limite, e não é preciso cartão de crédito.",
   "pricing_faq_free_question": "O que o plano gratuito inclui?",

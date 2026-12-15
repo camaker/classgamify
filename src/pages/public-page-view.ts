@@ -11,6 +11,8 @@ import type {
   ActivityTemplateType,
   AssignmentSeed,
 } from '@/activities/types';
+import { websiteConfig } from '@/config/website';
+import { formatPrice } from '@/lib/formatter';
 import { getPlanLimitCopyParams } from '@/payment/plan-entitlements';
 
 type PublicPageRouteAction = {
@@ -274,6 +276,7 @@ type PricingPageViewModel = {
 export type PricingValueCardId = 'ai' | 'assignments' | 'templates';
 
 type PricingFaqItemId =
+  | 'cost'
   | 'free'
   | 'pro'
   | 'schools'
@@ -979,6 +982,27 @@ export function buildPricingPageViewModel(): PricingPageViewModel {
   };
 }
 
+/**
+ * Prices quoted in the pricing FAQ come from the plan config, so the answer to
+ * "how much does it cost" can never drift from the plan cards.
+ */
+export function getPricingCostCopyParams() {
+  const plans = websiteConfig.payment?.price?.plans ?? {};
+  const priceOf = (planId: 'lifetime' | 'pro', interval?: 'month' | 'year') => {
+    const price = plans[planId]?.prices.find((candidate) =>
+      interval ? candidate.interval === interval : true
+    );
+    return price ? formatPrice(price.amount, price.currency) : '';
+  };
+  return {
+    activities: getPlanLimitCopyParams().activities,
+    lifetime: priceOf('lifetime'),
+    monthly: priceOf('pro', 'month'),
+    openAssignments: getPlanLimitCopyParams().openAssignments,
+    yearly: priceOf('pro', 'year'),
+  };
+}
+
 export function buildPricingFaqItems(): PricingFaqItemView[] {
   return [
     buildPricingFaqItemView({
@@ -990,6 +1014,11 @@ export function buildPricingFaqItems(): PricingFaqItemView[] {
       answer: m.pricing_faq_pro_answer(getPlanLimitCopyParams()),
       id: 'pro',
       question: m.pricing_faq_pro_question(),
+    }),
+    buildPricingFaqItemView({
+      answer: m.pricing_faq_cost_answer(getPricingCostCopyParams()),
+      id: 'cost',
+      question: m.pricing_faq_cost_question(),
     }),
     buildPricingFaqItemView({
       answer: m.pricing_faq_templates_answer(),

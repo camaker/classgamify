@@ -35056,6 +35056,7 @@ assert.deepEqual(
   [
     ['free', 'What does the free plan include?'],
     ['pro', 'What does Teacher Pro include?'],
+    ['cost', 'How much does gamification software for schools cost?'],
     ['templates', 'Why does the catalog start with eight templates?'],
     ['student-accounts', 'Do students need accounts?'],
     ['schools', 'Can schools or tutoring teams use it?'],
@@ -35077,6 +35078,14 @@ assert.deepEqual(buildPricingFaqItems(), [
       'What does Teacher Pro include?: Teacher Pro removes the limits on activities and open assignment links and includes 300 AI drafts a month, billed monthly or yearly. Early Supporter is a one-time payment for the same access. If a paid plan ends, nothing is deleted, and the free limits apply only to new work.',
     id: 'pro',
     question: 'What does Teacher Pro include?',
+  },
+  {
+    answer:
+      'ClassGamify is free to start: the free plan costs $0 and includes every template, up to 15 activities and 3 open assignment links. Teacher Pro costs $6.99 a month or $49 a year per teacher, and Early Supporter is a one-time $79. Schools pay only for teachers who create activities, because students play from a link and never need a paid account. For several teachers or a whole school, contact us for a quote on teacher seats.',
+    ariaLabel:
+      'How much does gamification software for schools cost?: ClassGamify is free to start: the free plan costs $0 and includes every template, up to 15 activities and 3 open assignment links. Teacher Pro costs $6.99 a month or $49 a year per teacher, and Early Supporter is a one-time $79. Schools pay only for teachers who create activities, because students play from a link and never need a paid account. For several teachers or a whole school, contact us for a quote on teacher seats.',
+    id: 'cost',
+    question: 'How much does gamification software for schools cost?',
   },
   {
     answer:

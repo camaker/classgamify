@@ -2480,6 +2480,8 @@
   "pricing_decision_worksheets_title": "For assignments",
   "pricing_description": "Pricing for creating game-based classroom activities, publishing assignment links, and tracking student results.",
   "pricing_eyebrow": "ClassGamify plans",
+  "pricing_faq_cost_answer": "ClassGamify is free to start: the free plan costs $0 and includes every template, up to {activities} activities and {openAssignments} open assignment links. Teacher Pro costs {monthly} a month or {yearly} a year per teacher, and Early Supporter is a one-time {lifetime}. Schools pay only for teachers who create activities, because students play from a link and never need a paid account. For several teachers or a whole school, contact us for a quote on teacher seats.",
+  "pricing_faq_cost_question": "How much does gamification software for schools cost?",
   "pricing_faq_description": "Questions about activity templates, assignment links, student results, and school use.",
   "pricing_faq_free_answer": "Every template, up to {activities} activities (archived ones don't count), up to {openAssignments} open assignment links at a time, and {aiDrafts} AI drafts a month. Student attempts, results, CSV export, and printing are never limited, and no credit card is needed.",
   "pricing_faq_free_question": "What does the free plan include?",

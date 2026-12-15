@@ -2418,6 +2418,8 @@
   "pricing_decision_worksheets_title": "For assignments",
   "pricing_description": "Pricing for creating game-based classroom activities, publishing assignment links, and tracking student results.",
   "pricing_eyebrow": "ClassGamifyのプラン",
+  "pricing_faq_cost_answer": "ClassGamify は無料で始められます。無料プランは $0 で、すべてのテンプレート、最大 {activities} 件のアクティビティ、{openAssignments} 件の公開中の課題リンクが使えます。Teacher Pro は教師 1 人あたり月 {monthly} または年 {yearly}、Early Supporter は 1 回限りの {lifetime} です。学校が支払うのはアクティビティを作る教師の分だけで、生徒はリンクから参加するため有料アカウントは不要です。複数の教師や学校全体での利用は、教師席の見積もりをお問い合わせください。",
+  "pricing_faq_cost_question": "学校向けのゲーミフィケーションソフトはいくらかかりますか？",
   "pricing_faq_description": "テンプレート、課題リンク、生徒の結果、学校での利用についての質問です。",
   "pricing_faq_free_answer": "すべてのテンプレート、アクティビティ {activities} 件まで（アーカイブ分は数えません）、同時に公開できる課題リンク {openAssignments} 件まで、AI 下書き 月 {aiDrafts} 回が含まれます。生徒の取り組み、結果、CSV エクスポート、印刷に制限はなく、クレジットカードも不要です。",
   "pricing_faq_free_question": "無料プランには何が含まれますか？",
