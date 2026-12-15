@@ -10,6 +10,7 @@ import { Analytics } from '@/components/analytics/analytics';
 import { HydrationMarker } from '@/components/shared/hydration-marker';
 import { CrispChat } from '@/components/chatbox/crisp-chat';
 import { GoogleOneTapPrompt } from '@/components/auth/google-one-tap-prompt';
+import { PvuvAnalytics } from '@/components/analytics/pvuv-analytics';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
@@ -182,6 +183,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     >
       <head>
         <HeadContent />
+        <PvuvAnalytics />
       </head>
       <body>
         <ThemeProvider>
