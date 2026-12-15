@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { getLocale } from '@/lib/locale';
+import { getLocale, type Locale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { getPathWithLocale } from '@/lib/urls';
 import { m } from '@/locale/paraglide/messages';
@@ -37,7 +37,9 @@ type TemplateDirectoryCardProps = {
 export function TemplateDirectoryCard({
   template,
 }: TemplateDirectoryCardProps) {
-  const guide = getLocale() === 'en' ? getTemplateGuide(template) : null;
+  const locale = getLocale();
+  const guide =
+    locale === 'en' ? getTemplateGuide(template) : getTryExampleLink(template);
   const TemplateIcon = templateVisuals[template.template].icon;
 
   return (
@@ -90,6 +92,7 @@ export function TemplateDirectoryCard({
           {guide ? (
             <a
               href={guide.href}
+              hrefLang={locale === 'en' ? undefined : 'en'}
               className="flex min-h-10 items-center justify-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
               {guide.label}
@@ -156,6 +159,35 @@ function getTemplateGuide(template: TemplatesPageCardView) {
   return { href: TEMPLATE_GUIDE_PATHS[template.template], label };
 }
 
+/**
+ * The playable template guides only exist in English, so other locales link
+ * to the English guide (no locale prefix) and mark it "(EN)". Opening it plays
+ * the example inline without signing in.
+ */
+const TRY_EXAMPLE_LABELS: Record<
+  Exclude<Locale, 'en'>,
+  (name: string) => string
+> = {
+  es: (name) => `Probar ${name} (EN)`,
+  fr: (name) => `Essayer ${name} (EN)`,
+  de: (name) => `${name} ausprobieren (EN)`,
+  it: (name) => `Prova ${name} (EN)`,
+  'pt-BR': (name) => `Experimentar ${name} (EN)`,
+  ja: (name) => `${name}を試す（EN）`,
+  ko: (name) => `${name} 체험하기 (EN)`,
+  zh: (name) => `试玩${name}（EN）`,
+  ar: (name) => `جرّب ${name} (EN)`,
+};
+
+function getTryExampleLink(template: TemplatesPageCardView) {
+  const locale = getLocale();
+  if (locale === 'en') return null;
+  return {
+    href: TEMPLATE_GUIDE_PATHS[template.template],
+    label: TRY_EXAMPLE_LABELS[locale](template.name),
+  };
+}
+
 function TemplateExamplePreview({
   template,
 }: {
@@ -217,6 +249,18 @@ function TemplateExamplePreview({
           <span className="text-xs text-muted-foreground">
             {example.subject}
           </span>
+        </div>
+      ) : null}
+      {template.template === 'listening' && options?.length ? (
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {options.map((option) => (
+            <span
+              key={option}
+              className="rounded-md bg-background px-2 py-1 text-xs"
+            >
+              {option}
+            </span>
+          ))}
         </div>
       ) : null}
       {template.template === 'group-sort' ? (
