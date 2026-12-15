@@ -18,7 +18,7 @@ import { seo } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 import { IconDeviceGamepad2, IconSparkles } from '@tabler/icons-react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 export const Route = createFileRoute('/create')({
   validateSearch: (
@@ -45,6 +45,39 @@ export const Route = createFileRoute('/create')({
 });
 
 function CreatePage() {
+  const editor = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+
+    // A keyboard can shrink only the visual viewport. Leave manual scroll
+    // and keyboard dismissal alone, even while the field retains focus.
+    const viewport = window.visualViewport;
+    let previousHeight = viewport?.height ?? window.innerHeight;
+    function revealField() {
+      const height = viewport?.height ?? window.innerHeight;
+      const shrinking = height < previousHeight;
+      previousHeight = height;
+      const field = document.activeElement;
+      if (
+        !shrinking ||
+        !field?.matches('input, textarea') ||
+        !editor.current?.contains(field)
+      )
+        return;
+
+      const rect = field.getBoundingClientRect();
+      const top = viewport?.offsetTop ?? 0;
+      if (rect.bottom > top + height && rect.height < height) {
+        window.scrollBy({
+          top: rect.top - top - (height - rect.height) / 2,
+          behavior: 'instant',
+        });
+      }
+    }
+    const target = viewport ?? window;
+    target.addEventListener('resize', revealField);
+    return () => target.removeEventListener('resize', revealField);
+  }, []);
   const { source, template } = Route.useSearch();
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const [sessionReady, setSessionReady] = useState(false);
@@ -131,7 +164,10 @@ function CreatePage() {
           </div>
         </section>
 
-        <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_25rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
+        <div
+          ref={editor}
+          className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_25rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]"
+        >
           <ActivityCreateForm initialValues={pageView.initialValues} />
           <aside className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto xl:pr-1">
             <section className="space-y-3" aria-label={pageView.previewLabel}>

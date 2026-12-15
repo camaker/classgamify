@@ -896,6 +896,11 @@ browser console errors or page errors.
 
 The guest `/create` flow should explain above the editor that work entered before
 sign-in is not restored after login, with direct register and sign-in actions.
+In `specs/create-keyboard.spec.ts`, focus the title on a phone and shrink
+the layout or only the visual viewport. The title stays visible and focused.
+Manual scrolling and keyboard dismissal preserve the user's scroll position.
+Desktop resizing leaves the page in place. No activity is submitted.
+
 Legacy crawl paths `/(pages)/about`, `/(pages)/contact/contact`, the literal
 `/blog/$slug`, and `/blog/%24slug` should redirect to `/about`, `/contact`,
 and `/blog` respectively instead of serving 404 pages.
