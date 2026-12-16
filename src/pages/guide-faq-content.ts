@@ -370,3 +370,37 @@ export const BOARD_GAME_MAKER_FAQS: GuideFaq[] = [
       'Yes. Put the same prompts into the open the box template for whole-class turns, the quiz template for individual answers, or group sort when the content is a set of categories.',
   },
 ];
+
+export const SPELLING_WORKSHEET_FAQS: GuideFaq[] = [
+  {
+    question: 'What is a spelling worksheet generator?',
+    answer:
+      'A spelling worksheet generator turns your weekly word list into a printable page of exercises. You paste the words once and the tool builds missing letter, unscramble, matching, and look-cover-write activities from the same list, with an answer key.',
+  },
+  {
+    question: 'How do I make a spelling worksheet from my word list?',
+    answer:
+      'Paste one word per line, choose the exercises you want, and press Print worksheet. Add a clue after a dash, such as "night - the time when it is dark", if you want students to match each word to its meaning.',
+  },
+  {
+    question: 'Can I print the worksheet and the answer key?',
+    answer:
+      'Yes. The worksheet prints on its own, and the answer key starts on a new page so you can keep it separate. Use Shuffle the order to print a second version with the words in a different order.',
+  },
+  {
+    question: 'Do I need an account to use it?',
+    answer:
+      'No. The generator runs in your browser, does not ask you to sign up, and does not save your word list. A ClassGamify account is only needed if you want to turn the list into an online activity with student scores.',
+  },
+  {
+    question: 'Which grades is it for?',
+    answer:
+      'It works best from kindergarten to grade 5 and for English learners. Younger students do well with five to eight short words and the matching exercise; older students can handle twelve words with clues and the unscramble section.',
+  },
+  {
+    question:
+      'What is the difference between a spelling worksheet and a spelling game?',
+    answer:
+      'A spelling worksheet is done on paper, at a desk or at home, and you mark it yourself. A spelling game runs on a screen, checks each answer straight away, and can report scores. Many teachers print the worksheet for homework and use the spelling game generator for practice in class.',
+  },
+];

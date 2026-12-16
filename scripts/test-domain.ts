@@ -13162,6 +13162,7 @@ assert.deepEqual(
     'classroom-matching-game',
     'review-game-for-classroom',
     'spelling-game-generator',
+    'spelling-worksheet-generator',
     'bingo-game-generator',
     'board-game-maker',
     'juegos-para-clase',

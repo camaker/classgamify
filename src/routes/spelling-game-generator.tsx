@@ -198,7 +198,14 @@ function SpellingGameGeneratorPage() {
             >
               classroom quiz game
             </a>
-            , for a printable version try the{' '}
+            , for a printable page of exercises use the{' '}
+            <a
+              className="font-medium text-primary underline-offset-4 hover:underline"
+              href="/spelling-worksheet-generator"
+            >
+              spelling worksheet generator
+            </a>
+            , for a matching sheet try the{' '}
             <a
               className="font-medium text-primary underline-offset-4 hover:underline"
               href="/worksheets"

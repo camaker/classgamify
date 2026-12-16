@@ -15,6 +15,7 @@ type PublicIndexableRouteId =
   | 'classroom-matching-game'
   | 'review-game-for-classroom'
   | 'spelling-game-generator'
+  | 'spelling-worksheet-generator'
   | 'juegos-para-clase'
   | 'contact'
   | 'cookie'
@@ -78,7 +79,12 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     path: Routes.Root,
     lastmod: '2026-12-11',
   },
-  { id: 'templates', path: Routes.Templates, lastmod: '2026-12-11' },
+  {
+    id: 'templates',
+    path: Routes.Templates,
+    lastmod: '2026-12-11',
+    localeLastmod: { en: '2026-12-16' },
+  },
   {
     // The only public /play demo: it is server-rendered, linked from the
     // homepage and quiz guide, and indexed in every locale.
@@ -107,7 +113,13 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
   {
     id: 'spelling-game-generator',
     path: '/spelling-game-generator',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-16',
+    localized: false,
+  },
+  {
+    id: 'spelling-worksheet-generator',
+    path: '/spelling-worksheet-generator',
+    lastmod: '2026-12-16',
     localized: false,
   },
   {
@@ -150,6 +162,7 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     path: Routes.Worksheets,
     indexableLocales: ['en', 'zh', 'es'],
     lastmod: '2026-12-11',
+    localeLastmod: { en: '2026-12-16' },
   },
   {
     id: 'pricing',

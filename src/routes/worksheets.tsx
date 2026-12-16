@@ -203,6 +203,14 @@ function WorksheetsPage() {
                 >
                   spelling game generator
                 </a>
+                . For a printable spelling list with missing letter and
+                unscramble exercises, use the{' '}
+                <a
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  href="/spelling-worksheet-generator"
+                >
+                  spelling worksheet generator
+                </a>
                 .
               </p>
             </section>

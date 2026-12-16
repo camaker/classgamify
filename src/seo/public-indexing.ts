@@ -102,6 +102,12 @@ const LLMS_TXT_PAGES = [
   },
   {
     description:
+      'Paste a spelling list and print missing letter, unscramble, and matching exercises with an answer key.',
+    path: '/spelling-worksheet-generator',
+    title: 'Spelling worksheet generator',
+  },
+  {
+    description:
       'Make printable bingo cards from your own word list, with several shuffled cards at once.',
     path: '/bingo-game-generator',
     title: 'Bingo game generator',

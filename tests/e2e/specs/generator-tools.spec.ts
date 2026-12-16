@@ -11,6 +11,11 @@ const tools = [
     path: '/board-game-maker',
     title: /Board Game Maker/,
   },
+  {
+    h1: 'Spelling worksheet generator for your weekly word list',
+    path: '/spelling-worksheet-generator',
+    title: /Spelling Worksheet Generator/,
+  },
 ] as const;
 
 for (const tool of tools) {
@@ -97,4 +102,18 @@ test('the new generator pages are listed in the sitemap', async ({
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/bingo-game-generator</loc>');
   expect(sitemap).toContain('/board-game-maker</loc>');
+});
+
+test('spelling worksheet generator builds a printable page from the list', async ({
+  page,
+}) => {
+  await page.goto('/spelling-worksheet-generator');
+  await page.getByLabel('Spelling words').fill('cat\ndog\nfish\nbird');
+  const sheet = page.locator('[data-spelling-print]');
+  await expect(sheet.getByText('Fill in the missing letters')).toBeVisible();
+  await expect(sheet.getByText('Unscramble the letters')).toBeVisible();
+  await expect(sheet.getByText('CAT')).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Print worksheet' })
+  ).toBeEnabled();
 });

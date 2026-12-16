@@ -115,7 +115,15 @@ function TemplatesPage() {
             >
               matching quiz generator
             </a>
-            : students take it online, or you print it.
+            : students take it online, or you print it. For a weekly spelling
+            list on paper, the{' '}
+            <a
+              className="font-medium text-primary underline-offset-4 hover:underline"
+              href="/spelling-worksheet-generator"
+            >
+              spelling worksheet generator
+            </a>{' '}
+            prints missing letter, unscramble, and matching exercises.
           </p>
         ) : null}
 

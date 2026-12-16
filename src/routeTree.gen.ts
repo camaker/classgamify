@@ -26,6 +26,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SpellingGameGeneratorRouteImport } from './routes/spelling-game-generator'
+import { Route as SpellingWorksheetGeneratorRouteImport } from './routes/spelling-worksheet-generator'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as WorksheetsRouteImport } from './routes/worksheets'
 import { Route as legalsCookieRouteImport } from './routes/(legals)/cookie'
@@ -157,6 +158,12 @@ const SpellingGameGeneratorRoute = SpellingGameGeneratorRouteImport.update({
   path: '/spelling-game-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpellingWorksheetGeneratorRoute =
+  SpellingWorksheetGeneratorRouteImport.update({
+    id: '/spelling-worksheet-generator',
+    path: '/spelling-worksheet-generator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TemplatesRoute = TemplatesRouteImport.update({
   id: '/templates',
   path: '/templates',
@@ -404,6 +411,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spelling-game-generator': typeof SpellingGameGeneratorRoute
+  '/spelling-worksheet-generator': typeof SpellingWorksheetGeneratorRoute
   '/templates': typeof TemplatesRoute
   '/worksheets': typeof WorksheetsRoute
   '/cookie': typeof legalsCookieRoute
@@ -465,6 +473,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spelling-game-generator': typeof SpellingGameGeneratorRoute
+  '/spelling-worksheet-generator': typeof SpellingWorksheetGeneratorRoute
   '/templates': typeof TemplatesRoute
   '/worksheets': typeof WorksheetsRoute
   '/cookie': typeof legalsCookieRoute
@@ -530,6 +539,7 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/spelling-game-generator': typeof SpellingGameGeneratorRoute
+  '/spelling-worksheet-generator': typeof SpellingWorksheetGeneratorRoute
   '/templates': typeof TemplatesRoute
   '/worksheets': typeof WorksheetsRoute
   '/(legals)/cookie': typeof legalsCookieRoute
@@ -596,6 +606,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sitemap.xml'
     | '/spelling-game-generator'
+    | '/spelling-worksheet-generator'
     | '/templates'
     | '/worksheets'
     | '/cookie'
@@ -657,6 +668,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/spelling-game-generator'
+    | '/spelling-worksheet-generator'
     | '/templates'
     | '/worksheets'
     | '/cookie'
@@ -721,6 +733,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/sitemap.xml'
     | '/spelling-game-generator'
+    | '/spelling-worksheet-generator'
     | '/templates'
     | '/worksheets'
     | '/(legals)/cookie'
@@ -786,6 +799,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpellingGameGeneratorRoute: typeof SpellingGameGeneratorRoute
+  SpellingWorksheetGeneratorRoute: typeof SpellingWorksheetGeneratorRoute
   TemplatesRoute: typeof TemplatesRoute
   WorksheetsRoute: typeof WorksheetsRoute
   legalsCookieRoute: typeof legalsCookieRoute
@@ -932,6 +946,13 @@ declare module '@tanstack/react-router' {
       path: '/spelling-game-generator'
       fullPath: '/spelling-game-generator'
       preLoaderRoute: typeof SpellingGameGeneratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelling-worksheet-generator': {
+      id: '/spelling-worksheet-generator'
+      path: '/spelling-worksheet-generator'
+      fullPath: '/spelling-worksheet-generator'
+      preLoaderRoute: typeof SpellingWorksheetGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/templates': {
@@ -1364,6 +1385,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpellingGameGeneratorRoute: SpellingGameGeneratorRoute,
+  SpellingWorksheetGeneratorRoute: SpellingWorksheetGeneratorRoute,
   TemplatesRoute: TemplatesRoute,
   WorksheetsRoute: WorksheetsRoute,
   legalsCookieRoute: legalsCookieRoute,
