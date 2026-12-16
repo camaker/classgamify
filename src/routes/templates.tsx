@@ -106,6 +106,19 @@ function TemplatesPage() {
 
         <PrintableToolLinks />
 
+        {getLocale() === 'en' ? (
+          <p className="text-sm leading-6 text-muted-foreground">
+            Want the same pairs as a scored quiz or a paper worksheet? Use the{' '}
+            <a
+              className="font-medium text-primary underline-offset-4 hover:underline"
+              href="/worksheets"
+            >
+              matching quiz generator
+            </a>
+            : students take it online, or you print it.
+          </p>
+        ) : null}
+
         <div className="rounded-lg border bg-card p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>

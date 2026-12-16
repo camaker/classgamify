@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils';
 import {
   getTemplateDetailGuide,
   type TemplateDetailGuide,
+  type TemplateDetailGuideType,
 } from '@/pages/template-guide-content';
 import { TEMPLATE_GUIDE_PATHS } from '@/pages/template-guide-paths';
 import {
@@ -395,8 +396,72 @@ function TemplateGuidePage() {
               </li>
             ))}
           </ul>
+          <nav aria-labelledby="template-guides-heading" className="space-y-2">
+            <h3
+              id="template-guides-heading"
+              className="text-base font-semibold"
+            >
+              More classroom game guides
+            </h3>
+            <ul className="flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <li>
+                <a
+                  className="text-primary underline-offset-4 hover:underline"
+                  href={Routes.Templates}
+                >
+                  All classroom game templates
+                </a>
+              </li>
+              <li>
+                <a
+                  className="text-primary underline-offset-4 hover:underline"
+                  href={TEMPLATE_TOOL_LINKS[guide.type].href}
+                >
+                  {TEMPLATE_TOOL_LINKS[guide.type].label}
+                </a>
+              </li>
+              <li>
+                <a
+                  className="text-primary underline-offset-4 hover:underline"
+                  href="/teachers"
+                >
+                  ClassGamify for teachers
+                </a>
+              </li>
+              <li>
+                <a
+                  className="text-primary underline-offset-4 hover:underline"
+                  href="/pricing"
+                >
+                  Free plan and pricing
+                </a>
+              </li>
+            </ul>
+          </nav>
         </section>
       </div>
     </Container>
   );
 }
+
+/** Tool page each template guide links to from its bottom guide list. */
+const TEMPLATE_TOOL_LINKS: Record<
+  TemplateDetailGuideType,
+  { href: string; label: string }
+> = {
+  'fill-blank': {
+    href: '/spelling-game-generator',
+    label: 'Spelling game generator',
+  },
+  'group-sort': { href: '/worksheets', label: 'Matching worksheet generator' },
+  'line-match': { href: '/worksheets', label: 'Matching quiz generator' },
+  listening: { href: '/worksheets', label: 'Listening worksheet maker' },
+  'match-up': {
+    href: '/classroom-matching-game',
+    label: 'Classroom matching game maker',
+  },
+  'open-box': {
+    href: '/review-game-for-classroom',
+    label: 'Review game for the classroom',
+  },
+};

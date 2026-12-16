@@ -253,6 +253,13 @@ function ClassroomMatchingGamePage() {
                 >
                   review game for the classroom
                 </a>
+                . Need a scored quiz or a paper copy? Use the{' '}
+                <a
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                  href="/worksheets"
+                >
+                  matching quiz generator
+                </a>
                 .
               </p>
             </div>

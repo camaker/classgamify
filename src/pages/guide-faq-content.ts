@@ -187,14 +187,14 @@ export const WORKSHEETS_GUIDE_FAQS: GuideFaq[] = [
       'Open the line match template, replace the example pairs with your own, save it, and publish a student link. You can also print the same assignment as a paper worksheet.',
   },
   {
-    question: 'Can students complete the worksheet online?',
+    question: 'Can students take the matching quiz online?',
     answer:
-      'Yes. Students open the link in a browser, connect each prompt to its match, and submit. The attempt is scored and appears in your results.',
+      'Yes. Students open the link in a browser, connect each prompt to its match, and submit. The quiz is scored automatically and the attempt appears in your results.',
   },
   {
-    question: 'Can I print the worksheet?',
+    question: 'Can I print the matching quiz as a worksheet?',
     answer:
-      'Yes. Each assignment can be printed as a worksheet for students who work on paper.',
+      'Yes. Each assignment can be printed as a matching worksheet for students who work on paper, using the same pairs as the online quiz.',
   },
   {
     question: 'What other worksheets can I make?',
@@ -202,7 +202,7 @@ export const WORKSHEETS_GUIDE_FAQS: GuideFaq[] = [
       'Fill in the blanks for grammar and spelling, group sorting for categories, and listening prompts for dictation. They all use the same editor and the same student link.',
   },
   {
-    question: 'Do students need an account?',
+    question: 'Do students need an account to take the matching quiz?',
     answer:
       'No. Students open the link and type their name if you collect names. Only the teacher needs an account.',
   },
@@ -210,6 +210,12 @@ export const WORKSHEETS_GUIDE_FAQS: GuideFaq[] = [
     question: 'How do I see how students did?',
     answer:
       'The assignment results list every attempt with the score and item-level answers, and you can download them as a CSV file.',
+  },
+  {
+    question:
+      'What is the difference between a matching quiz and a matching worksheet?',
+    answer:
+      'They use the same list of pairs. A matching quiz is answered online and scored automatically; a matching worksheet is the printed version students complete on paper.',
   },
 ];
 

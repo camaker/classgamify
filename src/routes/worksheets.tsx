@@ -206,6 +206,35 @@ function WorksheetsPage() {
                 .
               </p>
             </section>
+            <section
+              aria-labelledby="worksheets-quiz-heading"
+              className="grid gap-3 rounded-lg border bg-card p-5"
+            >
+              <h2
+                id="worksheets-quiz-heading"
+                className="text-xl font-semibold"
+              >
+                Matching quiz vs matching worksheet
+              </h2>
+              <p className="text-sm leading-7 text-muted-foreground">
+                A matching quiz and a matching worksheet start from the same
+                list of pairs. The difference is how students answer. As an
+                online matching quiz, students open one link on any device,
+                connect each prompt to its match, and submit; the attempt is
+                scored automatically and the missed pairs show up in your
+                results. As a printable matching worksheet, you print the same
+                assignment and students draw lines or write letters on paper,
+                which suits classes without devices, homework folders, or a
+                quiet starter at the beginning of a lesson.
+              </p>
+              <p className="text-sm leading-7 text-muted-foreground">
+                You do not have to choose in advance. Write the pairs once in
+                the line match template, publish the link for the online quiz,
+                and print it for anyone who works on paper. Eight to twelve
+                pairs per quiz keeps the board readable on a phone and fits one
+                printed page.
+              </p>
+            </section>
             <GuideFaqSection
               faqs={WORKSHEETS_GUIDE_FAQS}
               headingId="worksheets-faq"
