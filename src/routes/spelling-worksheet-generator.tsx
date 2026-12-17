@@ -58,20 +58,32 @@ export const Route = createFileRoute('/spelling-worksheet-generator')({
 
 function SpellingWorksheetGeneratorPage() {
   return (
-    <Container className="px-4 py-10 md:py-16">
+    <Container className="px-4 py-4 md:py-6">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
-        <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-          <a
-            className="hover:text-foreground hover:underline"
-            href="/templates"
+        {/* First screen: heading and the working tool. */}
+        <div className="space-y-3 [--tool-top:12.5rem]">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-muted-foreground text-sm"
           >
-            Activity templates
-          </a>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span className="text-foreground">Spelling worksheet generator</span>
-        </nav>
+            <a
+              className="hover:text-foreground hover:underline"
+              href="/templates"
+            >
+              Activity templates
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            <span className="text-foreground">
+              Spelling worksheet generator
+            </span>
+          </nav>
+          <h1 className="text-balance font-bold text-2xl leading-tight tracking-tight md:text-4xl">
+            Spelling worksheet generator for your weekly word list
+          </h1>
+          <SpellingWorksheetGenerator />
+        </div>
 
         <section className="space-y-8 border-b pb-14">
           <div className="space-y-4">
@@ -79,9 +91,6 @@ function SpellingWorksheetGeneratorPage() {
               <IconFileText className="size-3.5" />
               Free and printable, no account needed
             </Badge>
-            <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-5xl">
-              Spelling worksheet generator for your weekly word list
-            </h1>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
               This free spelling worksheet generator turns the words you are
               teaching this week into a printable page: fill in the missing
@@ -89,7 +98,6 @@ function SpellingWorksheetGeneratorPage() {
               answer key prints on its own page, and nothing you paste is saved.
             </p>
           </div>
-          <SpellingWorksheetGenerator />
         </section>
 
         <section

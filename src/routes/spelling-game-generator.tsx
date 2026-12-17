@@ -63,42 +63,57 @@ function SpellingGameGeneratorPage() {
   const shared = isSharedByFriend(Route.useSearch().utm_source);
 
   return (
-    <Container className="px-4 py-10 md:py-16">
+    <Container className="px-4 py-4 md:py-6">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
-        {shared ? (
-          <SharedToolBanner
-            action={
-              <button
-                className={buttonVariants({ size: 'lg' })}
-                type="button"
-                onClick={() =>
-                  document
-                    .getElementById('spelling-practice')
-                    ?.scrollIntoView({ behavior: 'smooth' })
-                }
-              >
-                Start spelling
-              </button>
-            }
-            description={(count) =>
-              `${count} words. Type each one, then check your answers.`
-            }
-            kind="spelling"
-            title="Spelling practice for you"
-          />
-        ) : null}
-        <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-          <a
-            className="hover:text-foreground hover:underline"
-            href="/templates"
+        {/* First screen: heading and the working tool. */}
+        <div
+          className={cn(
+            'space-y-3',
+            shared ? '[--tool-top:19rem]' : '[--tool-top:12.5rem]'
+          )}
+        >
+          {shared ? (
+            <SharedToolBanner
+              action={
+                <button
+                  className={buttonVariants({ size: 'lg' })}
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById('spelling-practice')
+                      ?.scrollIntoView({ behavior: 'smooth' })
+                  }
+                >
+                  Start spelling
+                </button>
+              }
+              description={(count) =>
+                `${count} words. Type each one, then check your answers.`
+              }
+              kind="spelling"
+              title="Spelling practice for you"
+            />
+          ) : null}
+          <nav
+            aria-label="Breadcrumb"
+            className="text-muted-foreground text-sm"
           >
-            Activity templates
-          </a>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span className="text-foreground">Spelling game generator</span>
-        </nav>
+            <a
+              className="hover:text-foreground hover:underline"
+              href="/templates"
+            >
+              Activity templates
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            <span className="text-foreground">Spelling game generator</span>
+          </nav>
+          <h1 className="text-balance font-bold text-2xl leading-tight tracking-tight md:text-4xl">
+            Spelling game generator for your word list
+          </h1>
+          <SpellingPractice shared={shared} />
+        </div>
 
         <section className="space-y-8 border-b pb-14">
           <div className="space-y-4">
@@ -106,16 +121,12 @@ function SpellingGameGeneratorPage() {
               <IconAbc className="size-3.5" />
               Free tool, no account needed
             </Badge>
-            <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-5xl">
-              Spelling game generator for your word list
-            </h1>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-              Paste your spelling words below and practice right away. Each word
-              shows its first letter and its length, and you type the rest. The
+              Paste your spelling words and practice right away. Each word shows
+              its first letter and its length, and you type the rest. The
               practice runs in your browser and nothing is saved.
             </p>
           </div>
-          <SpellingPractice shared={shared} />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               className={cn(buttonVariants({ size: 'lg' }), 'w-fit rounded-lg')}

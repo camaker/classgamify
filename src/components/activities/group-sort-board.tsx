@@ -123,7 +123,7 @@ export function GroupSortBoard({
         {placePrompt && runnerView.selectedItem ? (
           <div
             data-testid="group-sort-place-bar"
-            className="sticky top-2 z-20 mb-4 grid gap-2 rounded-xl border bg-background/95 p-3 shadow-md backdrop-blur lg:hidden"
+            className="sticky top-2 z-20 mb-3 grid gap-2 rounded-xl border bg-background/95 p-3 shadow-md backdrop-blur lg:hidden"
           >
             <p className="font-medium text-sm">{placePrompt}</p>
             <div className="flex flex-wrap gap-2">
@@ -164,15 +164,15 @@ export function GroupSortBoard({
             </button>
           </div>
         ) : null}
-        <div className="grid gap-5 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
+        <div className="grid gap-3 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)] lg:gap-5">
           <div
             className={cn(
-              'grid content-start gap-3 rounded-xl transition-shadow',
+              'grid grid-cols-2 content-start gap-2 rounded-xl transition-shadow md:gap-3 lg:grid-cols-1',
               pendingPrompt &&
                 'ring-2 ring-primary/50 ring-offset-4 ring-offset-background'
             )}
           >
-            <div className="flex min-h-9 items-center justify-between gap-2">
+            <div className="col-span-full flex min-h-8 items-center justify-between gap-2">
               <div
                 className={cn(RUNNER_BOARD_LABEL, 'flex items-center gap-2')}
               >
@@ -222,13 +222,13 @@ export function GroupSortBoard({
                 )
               )
             ) : (
-              <div className="rounded-xl border-2 border-dashed p-4 text-base text-muted-foreground">
+              <div className="col-span-full rounded-xl border-2 border-dashed p-3 text-base text-muted-foreground">
                 {copy.emptyItemsLabel}
               </div>
             )}
           </div>
 
-          <div className="grid content-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 content-start gap-2 md:gap-4 xl:grid-cols-3">
             {runnerView.groupViews.map(
               ({
                 action,
@@ -263,7 +263,7 @@ export function GroupSortBoard({
                     {!placedItemViews.length ? (
                       <span
                         aria-hidden="true"
-                        className="block min-h-10 rounded-lg border-2 border-dashed border-border/80"
+                        className="block min-h-6 rounded-lg md:min-h-10 border-2 border-dashed border-border/80"
                       />
                     ) : null}
                   </button>
@@ -330,7 +330,7 @@ function GroupSortItemButton({
       disabled={disabled}
       className={cn(
         RUNNER_TILE,
-        compact && 'min-h-12 py-2',
+        compact && 'min-h-11 py-1.5',
         selected && RUNNER_TILE_SELECTED,
         reviewStatusClassName
       )}
@@ -341,12 +341,12 @@ function GroupSortItemButton({
         {selected ? (
           <IconCheck
             aria-hidden="true"
-            className="mt-1 size-5 shrink-0 text-primary"
+            className="mt-0.5 size-5 shrink-0 text-primary"
           />
         ) : (
           <IconCircle
             aria-hidden="true"
-            className="mt-1 size-5 shrink-0 text-muted-foreground"
+            className="mt-0.5 size-5 shrink-0 text-muted-foreground"
           />
         )}
       </div>

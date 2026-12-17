@@ -22,13 +22,19 @@ import {
 import { Link } from '@tanstack/react-router';
 
 type StudentRunnerHeaderCardProps = {
-  headingLevel?: 'h1' | 'h2';
+  /** Page heading of the public demo; the activity title becomes an `h2`. */
+  demoHeading?: string;
   templateLabel: string;
   view: StudentRunnerHeaderView;
 };
 
+/**
+ * Title, key rules, and teacher instructions above the board. It stays short
+ * so the whole board fits in the first screen; everything else a student can
+ * look up lives in `StudentRunnerDetails` under the board.
+ */
 export function StudentRunnerHeaderCard({
-  headingLevel = 'h1',
+  demoHeading,
   templateLabel,
   view,
 }: StudentRunnerHeaderCardProps) {
@@ -36,44 +42,69 @@ export function StudentRunnerHeaderCard({
     view.ruleSummaryView.items,
     view.ruleSummaryView.summary
   );
-  const Heading = headingLevel;
 
   return (
-    <header className="grid gap-5">
-      <div className="grid gap-2">
-        <p className="font-semibold text-primary text-sm">{templateLabel}</p>
-        <Heading className="text-balance font-bold text-3xl tracking-tight md:text-4xl">
-          {view.title}
-        </Heading>
-        <p className="max-w-2xl text-base text-muted-foreground leading-7">
-          {m.student_play_intro()}
-        </p>
+    <header className="grid gap-2">
+      <h1 className="text-balance font-bold text-xl leading-tight tracking-tight md:text-3xl">
+        {demoHeading ?? view.title}
+      </h1>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        {demoHeading ? <h2 className="font-semibold">{view.title}</h2> : null}
+        <p className="font-semibold text-primary">{templateLabel}</p>
+        <ul
+          aria-label={view.ruleSummaryView.title}
+          className="flex flex-wrap gap-x-3 gap-y-1"
+        >
+          {keyRules.map((rule) => (
+            <KeyRuleChip key={rule.id} rule={rule} />
+          ))}
+        </ul>
       </div>
-
-      <ul
-        aria-label={view.ruleSummaryView.title}
-        className="flex flex-wrap gap-2"
-      >
-        {keyRules.map((rule) => (
-          <KeyRuleChip key={rule.id} rule={rule} />
-        ))}
-      </ul>
 
       {view.instructions ? (
         <section
           aria-label={view.instructions.label}
-          className="flex gap-3 rounded-lg border border-info/40 bg-info/10 p-4"
+          className="flex max-h-24 gap-2 overflow-y-auto rounded-lg border border-info/40 bg-info/10 px-3 py-2"
         >
           <IconClipboardText
             aria-hidden="true"
-            className="mt-0.5 size-5 shrink-0 text-info"
+            className="mt-0.5 size-4 shrink-0 text-info"
           />
-          <div className="grid gap-1">
-            <p className="font-semibold text-sm">{view.instructions.label}</p>
-            <p className="text-base leading-7">{view.instructions.value}</p>
-          </div>
+          <p className="text-sm leading-6">
+            <span className="font-semibold">{view.instructions.label}</span>{' '}
+            {view.instructions.value}
+          </p>
         </section>
       ) : null}
+    </header>
+  );
+}
+
+/** Everything about the assignment that can wait until after the board. */
+export function StudentRunnerDetails({
+  demoEyebrow,
+  demoIntro,
+  view,
+}: {
+  demoEyebrow?: string;
+  demoIntro?: string;
+  view: StudentRunnerHeaderView;
+}) {
+  return (
+    <div className="grid gap-5">
+      <div className="grid gap-2">
+        {demoEyebrow ? (
+          <p className="font-semibold text-primary text-sm">{demoEyebrow}</p>
+        ) : null}
+        {demoIntro ? (
+          <p className="max-w-3xl text-base text-muted-foreground leading-7">
+            {demoIntro}
+          </p>
+        ) : null}
+        <p className="max-w-2xl text-base text-muted-foreground leading-7">
+          {m.student_play_intro()}
+        </p>
+      </div>
 
       <details className="group rounded-lg border bg-background">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-medium text-sm [&::-webkit-details-marker]:hidden">
@@ -89,7 +120,7 @@ export function StudentRunnerHeaderCard({
       </details>
 
       <StudentRunnerTeacherActionLink action={view.teacherAction} />
-    </header>
+    </div>
   );
 }
 
@@ -127,9 +158,9 @@ function KeyRuleChip({ rule }: { rule: PublicAssignmentRuleSummaryItem }) {
   return (
     <li
       aria-label={rule.ariaLabel}
-      className="inline-flex items-center gap-1.5 rounded-full border bg-background px-3 py-1.5 font-medium text-sm"
+      className="inline-flex items-center gap-1 text-muted-foreground"
     >
-      <RuleIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+      <RuleIcon aria-hidden="true" className="size-4" />
       {text}
     </li>
   );

@@ -66,39 +66,54 @@ function BoardGameMakerPage() {
   const shared = isSharedByFriend(Route.useSearch().utm_source);
 
   return (
-    <Container className="px-4 py-10 md:py-16">
+    <Container className="px-4 py-4 md:py-6">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
-        {shared ? (
-          <SharedToolBanner
-            action={
-              <button
-                className={buttonVariants({ size: 'lg' })}
-                type="button"
-                onClick={() => window.print()}
-              >
-                <IconPrinter aria-hidden="true" className="size-4" />
-                Print
-              </button>
-            }
-            description={(count) =>
-              `${count} spaces. The title and prompts are already set.`
-            }
-            kind="board"
-            title="A board game, ready to print"
-          />
-        ) : null}
-        <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-          <a
-            className="hover:text-foreground hover:underline"
-            href="/templates"
+        {/* First screen: heading and the working tool. */}
+        <div
+          className={cn(
+            'space-y-3',
+            shared ? '[--tool-top:19rem]' : '[--tool-top:12.5rem]'
+          )}
+        >
+          {shared ? (
+            <SharedToolBanner
+              action={
+                <button
+                  className={buttonVariants({ size: 'lg' })}
+                  type="button"
+                  onClick={() => window.print()}
+                >
+                  <IconPrinter aria-hidden="true" className="size-4" />
+                  Print
+                </button>
+              }
+              description={(count) =>
+                `${count} spaces. The title and prompts are already set.`
+              }
+              kind="board"
+              title="A board game, ready to print"
+            />
+          ) : null}
+          <nav
+            aria-label="Breadcrumb"
+            className="text-muted-foreground text-sm"
           >
-            Activity templates
-          </a>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span className="text-foreground">Board game maker</span>
-        </nav>
+            <a
+              className="hover:text-foreground hover:underline"
+              href="/templates"
+            >
+              Activity templates
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            <span className="text-foreground">Board game maker</span>
+          </nav>
+          <h1 className="text-balance font-bold text-2xl leading-tight tracking-tight md:text-4xl">
+            Board game maker for classroom review
+          </h1>
+          <BoardGameMakerTool />
+        </div>
 
         <section className="space-y-8 border-b pb-14">
           <div className="space-y-4">
@@ -106,9 +121,6 @@ function BoardGameMakerPage() {
               <IconLayoutDashboard className="size-3.5" />
               Free printable tool, no account needed
             </Badge>
-            <h1 className="max-w-3xl text-balance font-bold text-4xl tracking-tight md:text-5xl">
-              Board game maker for classroom review
-            </h1>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
               Give the board a title, paste one prompt into each space, and
               print a game students can play with one die and a counter. The
@@ -116,7 +128,6 @@ function BoardGameMakerPage() {
               editable.
             </p>
           </div>
-          <BoardGameMakerTool />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               className={cn(buttonVariants({ size: 'lg' }), 'w-fit rounded-lg')}

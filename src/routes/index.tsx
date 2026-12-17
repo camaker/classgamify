@@ -70,22 +70,36 @@ function HomePage() {
   const guide = buildHomeGuideView();
 
   return (
-    <Container className="px-4 pt-7 pb-16 md:pt-10">
+    <Container className="px-4 pt-4 pb-16 md:pt-10">
       <div className="mx-auto max-w-7xl space-y-16">
-        <section className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12">
-          <div className="min-w-0 space-y-5 lg:pt-10">
+        <section className="grid gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12 lg:gap-y-5">
+          {/* Phones read heading, playable question, then the rest of the copy, so
+              the whole game is on the first screen. */}
+          <div className="min-w-0 space-y-3 lg:space-y-5 lg:pt-10">
             <Badge variant="outline" className="rounded-md border-primary/30">
               <IconSparkles className="size-3.5" />
               {pageView.hero.badgeLabel}
             </Badge>
-            <div className="space-y-3">
-              <h1 className="max-w-2xl text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]">
-                {pageView.hero.title}
-              </h1>
-              <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-                {pageView.hero.description}
-              </p>
-            </div>
+            <h1 className="max-w-2xl text-2xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl xl:text-[3.5rem] xl:leading-[1.08]">
+              {pageView.hero.title}
+            </h1>
+          </div>
+
+          <section
+            aria-label={m.home_hero_preview_label()}
+            className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            data-first-screen-game
+          >
+            <p className="mb-2 text-sm font-semibold text-primary">
+              {m.home_hero_preview_label()}
+            </p>
+            <HomeHeroGame />
+          </section>
+
+          <div className="min-w-0 space-y-5">
+            <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+              {pageView.hero.description}
+            </p>
             <div className="space-y-3">
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -125,13 +139,6 @@ function HomePage() {
               </div>
             </div>
           </div>
-
-          <section aria-label={m.home_hero_preview_label()} className="min-w-0">
-            <p className="mb-3 text-sm font-semibold text-primary">
-              {m.home_hero_preview_label()}
-            </p>
-            <HomeHeroGame />
-          </section>
         </section>
 
         <section

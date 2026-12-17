@@ -65,7 +65,7 @@ test('shared spelling practice hides the answers from students', async ({
   page,
 }) => {
   await open(page, '/spelling-game-generator');
-  await page.getByRole('textbox').first().fill('planet\ncomet');
+  await page.getByLabel(/Your word list/).fill('planet\ncomet');
   const link = await getSharedLink(page, 'Send to students');
 
   await page.setViewportSize(PHONE);

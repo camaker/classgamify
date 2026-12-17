@@ -95,78 +95,29 @@ export function SpellingPractice({ shared = false }: { shared?: boolean }) {
 
   return (
     <div
-      className="grid scroll-mt-24 gap-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="grid scroll-mt-24 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start"
       id="spelling-practice"
     >
-      {editorHidden ? (
-        <Button
-          type="button"
-          variant="ghost"
-          className="w-fit"
-          onClick={() => setEditorHidden(false)}
-        >
-          <IconPencil className="size-4" aria-hidden="true" />
-          Show and change the word list
-        </Button>
-      ) : (
-        <div className="grid gap-2">
-          <label className="font-semibold text-sm" htmlFor={textId}>
-            Your word list (one word per line, up to {SPELLING_MAX_WORDS})
-          </label>
-          <Textarea
-            id={textId}
-            rows={5}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              disabled={parsedCount === 0}
-              onClick={() => reset(parseSpellingWords(text))}
-            >
-              Make spelling practice
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={words.length < 2}
-              onClick={() => reset(shuffleWords(words))}
-            >
-              <IconRefresh className="size-4" aria-hidden="true" />
-              Shuffle
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={parsedCount === 0}
-              onClick={openShare}
-            >
-              <IconShare className="size-4" aria-hidden="true" />
-              Send to students
-            </Button>
-          </div>
-        </div>
-      )}
-
       {shared && !sharedLink ? (
         // Not the example words: a student could start typing into them.
-        <p className="min-h-40 text-muted-foreground text-sm">
+        <p className="min-h-40 rounded-xl border bg-card p-4 text-muted-foreground text-sm">
           Opening the list...
         </p>
       ) : words.length === 0 ? (
-        <p className="text-muted-foreground text-sm">
+        <p className="rounded-xl border bg-card p-4 text-muted-foreground text-sm">
           Add at least one word to start.
         </p>
       ) : (
+        // Words and buttons share the first screen; a long list scrolls inside.
         <form
-          className="grid gap-3"
+          className="flex max-h-[max(24rem,calc(100svh-var(--tool-top,12rem)))] min-w-0 flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm md:p-4"
+          data-first-screen-game
           onSubmit={(event) => {
             event.preventDefault();
             setChecked(true);
           }}
         >
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <ol className="grid min-h-0 grid-cols-2 gap-2 overflow-y-auto overscroll-contain md:gap-3">
             {words.map((word, index) => {
               const answer = answers[word] ?? '';
               const isCorrect = isSpellingCorrect(word, answer);
@@ -174,14 +125,14 @@ export function SpellingPractice({ shared = false }: { shared?: boolean }) {
               return (
                 <li
                   className={cn(
-                    'grid gap-2 rounded-lg border bg-background p-3',
+                    'grid content-start gap-1 rounded-lg border bg-background p-2 md:gap-2 md:p-3',
                     checked &&
                       (isCorrect ? 'border-primary' : 'border-destructive')
                   )}
                   key={word}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-base tracking-widest">
+                    <span className="min-w-0 break-all font-mono text-sm tracking-wider md:text-base md:tracking-widest">
                       {buildSpellingHint(word)}
                     </span>
                     {speechSupported ? (
@@ -243,6 +194,58 @@ export function SpellingPractice({ shared = false }: { shared?: boolean }) {
           </div>
         </form>
       )}
+
+      {editorHidden ? (
+        <Button
+          type="button"
+          variant="ghost"
+          className="w-fit"
+          onClick={() => setEditorHidden(false)}
+        >
+          <IconPencil className="size-4" aria-hidden="true" />
+          Show and change the word list
+        </Button>
+      ) : (
+        <div className="grid gap-2 rounded-xl border bg-card p-4">
+          <label className="font-semibold text-sm" htmlFor={textId}>
+            Your word list (one word per line, up to {SPELLING_MAX_WORDS})
+          </label>
+          <Textarea
+            id={textId}
+            rows={5}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              disabled={parsedCount === 0}
+              onClick={() => reset(parseSpellingWords(text))}
+            >
+              Make spelling practice
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={words.length < 2}
+              onClick={() => reset(shuffleWords(words))}
+            >
+              <IconRefresh className="size-4" aria-hidden="true" />
+              Shuffle
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={parsedCount === 0}
+              onClick={openShare}
+            >
+              <IconShare className="size-4" aria-hidden="true" />
+              Send to students
+            </Button>
+          </div>
+        </div>
+      )}
+
       <ShareLinkDialog
         description="Students open the link and spell your words right away. The word list stays hidden. No account needed, and no scores are collected."
         kind="spelling"

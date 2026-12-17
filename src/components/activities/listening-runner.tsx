@@ -150,8 +150,8 @@ export function ListeningRunner({
 
   return (
     <div className={RUNNER_BOARD_FRAME}>
-      <div className="grid gap-5 lg:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)]">
-        <div className="grid content-start gap-3">
+      <div className="grid gap-3 lg:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] lg:gap-5">
+        <div className="grid grid-cols-3 content-start gap-2 lg:grid-cols-1 lg:gap-3">
           {navigationView.itemViews.map((itemView) => {
             const {
               answered,
@@ -195,7 +195,7 @@ export function ListeningRunner({
 
         <div
           className={cn(
-            'grid content-start gap-5 rounded-xl border-2 p-5',
+            'grid content-start gap-3 rounded-xl border-2 p-3 md:gap-4 md:p-5',
             navigationView.activePanelStatusClassName
           )}
         >
@@ -206,7 +206,7 @@ export function ListeningRunner({
           <Button
             type="button"
             size="lg"
-            className="h-16 w-full text-lg sm:w-fit sm:px-8"
+            className="h-14 w-full text-lg sm:w-fit sm:px-8"
             aria-describedby={`${playDescriptionId} ${describedBy}`}
             disabled={!speechSupported}
             onClick={playPrompt}
@@ -250,13 +250,13 @@ export function ListeningRunner({
           ) : null}
 
           {activePromptView?.transcriptText ? (
-            <p className="rounded-lg bg-muted/50 p-4 font-semibold text-lg leading-8">
+            <p className="rounded-lg bg-muted/50 p-3 font-semibold text-lg leading-7">
               {activePromptView.transcriptText}
             </p>
           ) : null}
 
           {runnerView.activeChoiceViews.length ? (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               {runnerView.activeChoiceViews.map((choiceView) => {
                 return (
                   <button

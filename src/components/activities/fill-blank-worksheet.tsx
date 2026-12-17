@@ -60,7 +60,7 @@ export function FillBlankWorksheet({
           <div
             key={item.id}
             className={cn(
-              'grid gap-3 px-5 py-5 first:rounded-t-2xl last:rounded-b-2xl md:px-8',
+              'grid gap-1 px-4 py-3 first:rounded-t-2xl last:rounded-b-2xl md:gap-2 md:px-8 md:py-4',
               itemView.reviewStatusClassName
             )}
           >
@@ -127,14 +127,14 @@ function InlineBlankPrompt({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 font-medium text-xl leading-10">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-lg leading-9 md:text-xl md:leading-10">
       <span>{promptView.before}</span>
       <Input
         value={answer}
         disabled={disabled}
         onChange={(event) => onAnswerChange(event.target.value)}
         placeholder={inlinePlaceholder}
-        className="h-11 w-44 min-w-0 rounded-none border-x-0 border-t-0 border-b-2 border-primary/60 bg-primary/5 px-2 text-center font-semibold text-lg shadow-none focus-visible:border-primary focus-visible:ring-0 md:text-lg"
+        className="h-11 w-36 min-w-0 md:w-44 rounded-none border-x-0 border-t-0 border-b-2 border-primary/60 bg-primary/5 px-2 text-center font-semibold text-lg shadow-none focus-visible:border-primary focus-visible:ring-0 md:text-lg"
       />
       <span>{promptView.after}</span>
     </div>

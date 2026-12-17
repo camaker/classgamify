@@ -78,8 +78,61 @@ export function TemplateLiveDemo({
   const correct = evaluation?.answers.filter((answer) => answer.correct).length;
 
   return (
-    <div className="grid gap-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6">
-      <div className="grid gap-2">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      {demo.status === 'invalid' ? (
+        <p
+          className="rounded-xl border p-4 text-destructive text-sm"
+          role="alert"
+        >
+          {demo.message}
+        </p>
+      ) : (
+        // Board and buttons share the first screen; a long set scrolls inside.
+        <div
+          className="flex max-h-[max(24rem,calc(100svh-var(--tool-top,12rem)))] min-w-0 flex-col gap-3"
+          data-first-screen-game
+        >
+          <div className="-mx-2 min-h-0 overflow-y-auto overscroll-contain px-2 pb-1">
+            <StudentRuntimeItemList
+              key={round}
+              promptAsParagraph
+              answers={answers}
+              disabled={checked}
+              items={stripRuntimeAnswers(
+                getRuntimeItems(templateType, demo.content)
+              )}
+              language={demo.content.language}
+              revealAnswer={checked}
+              reviewItems={reviewItems}
+              templateType={templateType}
+              onAnswerChanges={(changes) =>
+                setAnswers((current) =>
+                  applyStudentAnswerChanges({ answers: current, changes })
+                )
+              }
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              disabled={checked}
+              onClick={() => setChecked(true)}
+            >
+              Check answers
+            </Button>
+            <Button type="button" variant="ghost" onClick={() => restart()}>
+              Start over
+            </Button>
+            {evaluation ? (
+              <output className="font-semibold text-sm">
+                {correct} of {evaluation.answers.length} correct
+              </output>
+            ) : null}
+          </div>
+        </div>
+      )}
+
+      <div className="grid gap-2 rounded-xl border bg-card p-4">
         <label className="font-semibold text-sm" htmlFor={textId}>
           Your rows
         </label>
@@ -100,50 +153,6 @@ export function TemplateLiveDemo({
           Play with my rows
         </Button>
       </div>
-
-      {demo.status === 'invalid' ? (
-        <p className="text-destructive text-sm" role="alert">
-          {demo.message}
-        </p>
-      ) : (
-        <div className="grid gap-4">
-          <StudentRuntimeItemList
-            key={round}
-            promptAsParagraph
-            answers={answers}
-            disabled={checked}
-            items={stripRuntimeAnswers(
-              getRuntimeItems(templateType, demo.content)
-            )}
-            language={demo.content.language}
-            revealAnswer={checked}
-            reviewItems={reviewItems}
-            templateType={templateType}
-            onAnswerChanges={(changes) =>
-              setAnswers((current) =>
-                applyStudentAnswerChanges({ answers: current, changes })
-              )
-            }
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              disabled={checked}
-              onClick={() => setChecked(true)}
-            >
-              Check answers
-            </Button>
-            <Button type="button" variant="ghost" onClick={() => restart()}>
-              Start over
-            </Button>
-            {evaluation ? (
-              <output className="font-semibold text-sm">
-                {correct} of {evaluation.answers.length} correct
-              </output>
-            ) : null}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

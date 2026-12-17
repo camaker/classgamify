@@ -66,39 +66,54 @@ function BingoGameGeneratorPage() {
   const shared = isSharedByFriend(Route.useSearch().utm_source);
 
   return (
-    <Container className="px-4 py-10 md:py-16">
+    <Container className="px-4 py-4 md:py-6">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
-        {shared ? (
-          <SharedToolBanner
-            action={
-              <button
-                className={buttonVariants({ size: 'lg' })}
-                type="button"
-                onClick={() => window.print()}
-              >
-                <IconPrinter aria-hidden="true" className="size-4" />
-                Print
-              </button>
-            }
-            description={(count) =>
-              `${count} words. Grid and cards are already set.`
-            }
-            kind="bingo"
-            title="Bingo cards, ready to print"
-          />
-        ) : null}
-        <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-          <a
-            className="hover:text-foreground hover:underline"
-            href="/templates"
+        {/* First screen: heading and the working tool. */}
+        <div
+          className={cn(
+            'space-y-3',
+            shared ? '[--tool-top:19rem]' : '[--tool-top:12.5rem]'
+          )}
+        >
+          {shared ? (
+            <SharedToolBanner
+              action={
+                <button
+                  className={buttonVariants({ size: 'lg' })}
+                  type="button"
+                  onClick={() => window.print()}
+                >
+                  <IconPrinter aria-hidden="true" className="size-4" />
+                  Print
+                </button>
+              }
+              description={(count) =>
+                `${count} words. Grid and cards are already set.`
+              }
+              kind="bingo"
+              title="Bingo cards, ready to print"
+            />
+          ) : null}
+          <nav
+            aria-label="Breadcrumb"
+            className="text-muted-foreground text-sm"
           >
-            Activity templates
-          </a>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span className="text-foreground">Bingo game generator</span>
-        </nav>
+            <a
+              className="hover:text-foreground hover:underline"
+              href="/templates"
+            >
+              Activity templates
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            <span className="text-foreground">Bingo game generator</span>
+          </nav>
+          <h1 className="text-balance font-bold text-2xl leading-tight tracking-tight md:text-4xl">
+            Bingo game generator for your word list
+          </h1>
+          <BingoCardGenerator />
+        </div>
 
         <section className="space-y-8 border-b pb-14">
           <div className="space-y-4">
@@ -106,16 +121,12 @@ function BingoGameGeneratorPage() {
               <IconLayoutGrid className="size-3.5" />
               Free printable tool, no account needed
             </Badge>
-            <h1 className="max-w-3xl text-balance font-bold text-4xl tracking-tight md:text-5xl">
-              Bingo game generator for your word list
-            </h1>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-              Paste your words below, choose a grid, and print a set of shuffled
-              bingo cards. Each card uses the same list in a different order, so
-              a class can play from one word bank. Nothing is saved.
+              Paste your words, choose a grid, and print a set of shuffled bingo
+              cards. Each card uses the same list in a different order, so a
+              class can play from one word bank. Nothing is saved.
             </p>
           </div>
-          <BingoCardGenerator />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               className={cn(buttonVariants({ size: 'lg' }), 'w-fit rounded-lg')}

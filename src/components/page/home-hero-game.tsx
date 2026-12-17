@@ -35,7 +35,7 @@ export function HomeHeroGame() {
   ).length;
 
   return (
-    <div className="grid gap-3 rounded-3xl border bg-muted/60 p-3 shadow-sm md:p-4">
+    <div className="grid gap-2 rounded-3xl border bg-muted/60 p-2.5 shadow-sm md:gap-3 md:p-4">
       <div className="flex items-center justify-between gap-3 px-1 text-sm">
         <span className="truncate font-semibold">{preview.activity.title}</span>
         <span className="shrink-0 font-semibold text-muted-foreground tabular-nums">

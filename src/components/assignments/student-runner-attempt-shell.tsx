@@ -7,10 +7,15 @@ import type { StudentAttemptReviewSummaryView } from '@/assignments/student-subm
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { IconAlarm, IconConfetti, IconRepeat } from '@tabler/icons-react';
+import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 
 type StudentRunnerAttemptShellProps = {
   children: ReactNode;
+  /** Reference information that follows the board. */
+  details: ReactNode;
+  /** Title block that shares the first screen with the board. */
+  header: ReactNode;
   controlView: StudentRunnerControlView;
   identityView: StudentRunnerIdentityView;
   onStartAnotherAttempt: () => void;
@@ -23,6 +28,8 @@ type StudentRunnerAttemptShellProps = {
 export function StudentRunnerAttemptShell({
   children,
   controlView,
+  details,
+  header,
   identityView,
   onStartAnotherAttempt,
   onStudentNameChange,
@@ -30,31 +37,75 @@ export function StudentRunnerAttemptShell({
   studentName,
   studentNameError,
 }: StudentRunnerAttemptShellProps) {
+  // The submit bar is fixed over the bottom of the screen and grows by a line
+  // or two when it shows a hint, so the board leaves exactly that much room.
+  const visibleHintCount = controlView.submitHintViews.filter(
+    (hintView) => hintView.id !== 'unanswered'
+  ).length;
+  const playing = !resultPanelView.show;
+
   return (
     <section
       aria-label={controlView.attemptRegionLabel}
       aria-describedby="student-runner-attempt-region-description"
-      className="mt-8 grid gap-6"
+      className="grid gap-8"
     >
       <p id="student-runner-attempt-region-description" className="sr-only">
         {controlView.attemptRegionDescription}
       </p>
 
-      <StudentRunnerResultPanel
-        onStartAnotherAttempt={onStartAnotherAttempt}
-        view={resultPanelView}
-      />
+      {/* While playing, title + name + board never grow past the first screen:
+          a long question set scrolls inside the board, not the page. After
+          submitting, the review list takes its natural height. */}
+      <div
+        className={cn(
+          'flex flex-col gap-3',
+          playing &&
+            (visibleHintCount === 0
+              ? 'max-h-[max(26rem,calc(100svh-9.5rem))]'
+              : 'max-h-[max(26rem,calc(100svh-12.5rem))]')
+        )}
+        data-first-screen-game={playing ? true : undefined}
+      >
+        {header}
 
-      <StudentRunnerIdentityPanel
-        identityView={identityView}
-        onStudentNameChange={onStudentNameChange}
-        studentName={studentName}
-        studentNameError={studentNameError}
-      />
+        <StudentRunnerResultPanel
+          onStartAnotherAttempt={onStartAnotherAttempt}
+          view={resultPanelView}
+        />
 
-      <StudentRunnerTimeExpiredNotice controlView={controlView} />
+        {identityView.mode === 'student-name' ? (
+          <StudentRunnerIdentityPanel
+            identityView={identityView}
+            onStudentNameChange={onStudentNameChange}
+            studentName={studentName}
+            studentNameError={studentNameError}
+          />
+        ) : null}
 
-      {children}
+        <StudentRunnerTimeExpiredNotice controlView={controlView} />
+
+        {/* The negative margin leaves room for tile rings and shadows. */}
+        <div
+          className={cn(
+            '-mx-2 px-2 pb-1',
+            playing && 'min-h-0 overflow-y-auto overscroll-contain'
+          )}
+        >
+          {children}
+        </div>
+      </div>
+
+      {identityView.mode === 'student-name' ? null : (
+        <StudentRunnerIdentityPanel
+          identityView={identityView}
+          onStudentNameChange={onStudentNameChange}
+          studentName={studentName}
+          studentNameError={studentNameError}
+        />
+      )}
+
+      {details}
     </section>
   );
 }
@@ -69,7 +120,7 @@ function StudentRunnerTimeExpiredNotice({
   return (
     <section
       aria-label={controlView.timeExpiredNoticeLabel}
-      className="flex items-center gap-3 rounded-lg border border-warning/50 bg-warning/10 p-4 font-medium text-base text-warning-text"
+      className="flex items-center gap-3 rounded-lg border border-warning/50 bg-warning/10 px-3 py-2 font-medium text-sm text-warning-text"
     >
       <IconAlarm aria-hidden="true" className="size-5 shrink-0" />
       {controlView.timeExpiredMessage}
@@ -97,12 +148,12 @@ function StudentRunnerIdentityPanel({
       <section
         aria-describedby={studentNameDescriptionId}
         aria-label={identityView.ariaLabel}
-        className="grid max-w-md gap-2"
+        className="grid max-w-xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1"
       >
         <label
           htmlFor="student-name"
           id={studentNameLabelId}
-          className="font-semibold text-base"
+          className="font-semibold text-sm md:text-base"
         >
           {identityView.label}
         </label>
@@ -120,13 +171,13 @@ function StudentRunnerIdentityPanel({
           onChange={(event) => onStudentNameChange(event.target.value)}
           placeholder={identityView.placeholder}
           autoComplete="name"
-          className="h-12 scroll-mt-24 bg-background text-base md:text-base"
+          className="h-10 scroll-mt-24 bg-background text-base md:text-base"
         />
         {studentNameError ? (
           <p
             id={studentNameErrorId}
             role="alert"
-            className="font-medium text-error-text text-sm"
+            className="col-span-full font-medium text-error-text text-sm"
           >
             {studentNameError}
           </p>
@@ -136,7 +187,7 @@ function StudentRunnerIdentityPanel({
         <label
           htmlFor="student-name"
           id={studentNameDescriptionId}
-          className="text-muted-foreground text-sm"
+          className="col-span-full text-muted-foreground text-xs"
         >
           {identityView.description}
         </label>

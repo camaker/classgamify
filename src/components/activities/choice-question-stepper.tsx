@@ -19,6 +19,8 @@ const ANSWER_TILE_COLORS = [
 ] as const;
 const ANSWER_TILE_LETTERS = 'ABCDEFGHIJKL';
 const AUTO_ADVANCE_DELAY_MS = 450;
+/** Longest answer that still reads well in a half-width tile on a phone. */
+const SHORT_CHOICE_LENGTH = 12;
 
 type ChoiceQuestionStepperProps = {
   autoAdvance?: boolean;
@@ -106,7 +108,7 @@ export function ChoiceQuestionStepper({
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-2 md:gap-3">
       <ChoiceQuestionCard
         cardView={cardView}
         disabled={disabled}
@@ -191,6 +193,9 @@ function ChoiceQuestionCard({
 }) {
   const PromptTag = promptAsParagraph ? 'p' : 'h2';
   // In review, only the student's own answer keeps its color.
+  const shortChoices = cardView.choiceViews.every(
+    (choiceView) => choiceView.choice.length <= SHORT_CHOICE_LENGTH
+  );
   const dimUnselected =
     reviewMode ||
     cardView.choiceViews.some((choiceView) => choiceView.selected);
@@ -198,19 +203,24 @@ function ChoiceQuestionCard({
   return (
     <article
       aria-label={cardView.positionLabel}
-      className="grid gap-6 rounded-2xl border bg-background p-5 shadow-sm md:p-8"
+      className="grid gap-4 rounded-2xl border bg-background p-4 shadow-sm md:gap-5 md:p-6"
     >
-      <div className="grid gap-2">
+      <div className="grid gap-1">
         <p className="font-semibold text-muted-foreground text-sm">
           {m.student_play_question_position({ current: position, total })}
         </p>
-        <PromptTag className="text-balance font-bold text-2xl leading-snug md:text-3xl">
+        <PromptTag className="text-balance font-bold text-xl leading-snug md:text-3xl">
           {cardView.prompt}
         </PromptTag>
       </div>
 
       {cardView.showChoices ? (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div
+          className={cn(
+            'grid gap-3 sm:grid-cols-2',
+            shortChoices && 'grid-cols-2'
+          )}
+        >
           {cardView.choiceViews.map((choiceView, choiceIndex) => (
             <button
               key={choiceView.id}
@@ -218,7 +228,7 @@ function ChoiceQuestionCard({
               disabled={disabled}
               aria-pressed={choiceView.selected}
               className={cn(
-                'flex min-h-16 items-center gap-3 rounded-xl px-4 py-3 text-left font-semibold text-lg text-play-foreground',
+                'flex min-h-14 items-center gap-2 rounded-xl px-3 py-2.5 text-left font-semibold text-base text-play-foreground sm:gap-3 sm:px-4 md:min-h-16 md:text-lg',
                 'shadow-[0_4px_0_rgb(0_0_0/0.18)] transition-[transform,box-shadow,opacity]',
                 'hover:brightness-110 active:translate-y-0.5 active:shadow-none',
                 'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60',
@@ -261,6 +271,7 @@ function ChoiceQuestionCard({
 
       {revealAnswer && cardView.reviewItem ? (
         <PublicAnswerFeedback
+          className="mt-0"
           correctLabel={cardView.correctAnswerLabel}
           reviewItem={cardView.reviewItem}
         />

@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   RUNNER_BOARD_FRAME,
   RUNNER_BOARD_HELP,
+  RUNNER_PAIR_TILE,
   RUNNER_TARGET_READY,
   RUNNER_TILE,
   RUNNER_TILE_ANSWERED,
@@ -90,8 +91,8 @@ export function LineMatchBoard({
     <div className={RUNNER_BOARD_FRAME}>
       <p className={RUNNER_BOARD_HELP}>{copy.helpText}</p>
 
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)]">
-        <div className="grid content-start gap-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] md:gap-4">
+        <div className="grid content-start gap-1.5 md:gap-3">
           {runnerView.promptItemViews.map((itemView) => {
             const { answer, item, reviewItem, reviewStatusClassName } =
               itemView;
@@ -103,28 +104,29 @@ export function LineMatchBoard({
                 disabled={disabled}
                 className={cn(
                   RUNNER_TILE,
+                  RUNNER_PAIR_TILE,
                   answer && RUNNER_TILE_ANSWERED,
                   itemView.selected && RUNNER_TILE_SELECTED,
                   reviewStatusClassName
                 )}
                 onClick={() => handleRunnerAction(itemView.action)}
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-2">
                   <span>{itemView.promptLabel}</span>
                   {answer ? (
                     <IconLink
                       aria-hidden="true"
-                      className="mt-1 size-5 shrink-0 text-primary"
+                      className="mt-0.5 hidden size-5 shrink-0 md:block text-primary"
                     />
                   ) : (
                     <IconCircle
                       aria-hidden="true"
-                      className="mt-1 size-5 shrink-0 text-muted-foreground"
+                      className="mt-0.5 hidden size-5 shrink-0 md:block text-muted-foreground"
                     />
                   )}
                 </div>
                 {answer ? (
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-muted-foreground text-sm">
+                  <div className="mt-1 flex flex-wrap items-center gap-1 text-muted-foreground text-sm">
                     <IconLineDashed aria-hidden="true" className="size-4" />
                     <span className="rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary">
                       {answer}
@@ -146,7 +148,7 @@ export function LineMatchBoard({
           <div className="h-full w-px border-l-2 border-dashed" />
         </div>
 
-        <div className="grid content-start gap-3">
+        <div className="grid content-start gap-1.5 md:gap-3">
           {runnerView.choiceViews.map(
             ({ action, choice, id, selected, usedByItemId }) => (
               <button
@@ -155,6 +157,7 @@ export function LineMatchBoard({
                 disabled={!selectedItemId || disabled}
                 className={cn(
                   RUNNER_TILE,
+                  RUNNER_PAIR_TILE,
                   selectedItemId && !disabled && RUNNER_TARGET_READY,
                   usedByItemId && 'text-muted-foreground',
                   selected && RUNNER_TILE_SELECTED

@@ -106,8 +106,8 @@ export function OpenBoxRunner({
         <p className={RUNNER_BOARD_HELP}>{copy.helpText}</p>
       ) : null}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)]">
-        <div className="grid grid-cols-3 content-start gap-3 sm:grid-cols-4 lg:grid-cols-2">
+      <div className="grid gap-3 lg:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] lg:gap-5">
+        <div className="grid grid-cols-3 content-start gap-2 p-1 sm:grid-cols-4 sm:gap-3 lg:grid-cols-2">
           {navigationView.itemViews.map((itemView, boxIndex) => {
             const {
               answered,
@@ -123,7 +123,7 @@ export function OpenBoxRunner({
                 type="button"
                 aria-current={selected ? 'step' : undefined}
                 className={cn(
-                  'flex aspect-square min-h-16 flex-col items-center justify-center gap-1 rounded-xl p-2 font-semibold text-base text-play-foreground',
+                  'flex aspect-[8/5] min-h-16 flex-col lg:aspect-[4/3] items-center justify-center gap-1 rounded-xl p-2 font-semibold text-base text-play-foreground',
                   'shadow-[0_4px_0_rgb(0_0_0/0.18)] transition-[transform,box-shadow,opacity] active:translate-y-0.5 active:shadow-none',
                   'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/60',
                   OPEN_BOX_COLORS[boxIndex % OPEN_BOX_COLORS.length],
@@ -148,7 +148,7 @@ export function OpenBoxRunner({
 
         <div
           className={cn(
-            'grid content-start gap-5 rounded-xl border-2 p-5',
+            'grid content-start gap-3 rounded-xl border-2 p-3 md:gap-4 md:p-5',
             navigationView.activePanelStatusClassName
           )}
         >

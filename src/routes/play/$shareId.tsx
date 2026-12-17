@@ -26,7 +26,10 @@ import { normalizeAssignmentShareSlug } from '@/assignments/share-slug';
 import { StudentRuntimeItemList } from '@/components/activities/student-runtime-item-list';
 import { StudentRunnerAttemptShell } from '@/components/assignments/student-runner-attempt-shell';
 import { StudentRunnerFrame } from '@/components/assignments/student-runner-frame';
-import { StudentRunnerHeaderCard } from '@/components/assignments/student-runner-header-card';
+import {
+  StudentRunnerDetails,
+  StudentRunnerHeaderCard,
+} from '@/components/assignments/student-runner-header-card';
 import { StudentRunnerLoadingPanel } from '@/components/assignments/student-runner-loading-panel';
 import { StudentRunnerMissingPanel } from '@/components/assignments/student-runner-missing-panel';
 import { StudentRunnerSubmitControls } from '@/components/assignments/student-runner-submit-controls';
@@ -340,27 +343,22 @@ function PlayPage() {
 
   return (
     <StudentRunnerFrame>
-      {starterDemo ? (
-        <section className="mb-8 grid gap-3">
-          <p className="font-semibold text-primary text-sm">
-            {m.student_demo_eyebrow()}
-          </p>
-          <h1 className="max-w-3xl text-balance font-bold text-3xl tracking-tight md:text-4xl">
-            {m.student_demo_heading()}
-          </h1>
-          <p className="max-w-3xl text-base text-muted-foreground leading-7">
-            {m.student_demo_intro()}
-          </p>
-        </section>
-      ) : null}
-      <StudentRunnerHeaderCard
-        headingLevel={starterDemo ? 'h2' : 'h1'}
-        templateLabel={controlView.runnerTitle}
-        view={runnerRouteState.headerView}
-      />
-
       <StudentRunnerAttemptShell
         controlView={controlView}
+        details={
+          <StudentRunnerDetails
+            demoEyebrow={starterDemo ? m.student_demo_eyebrow() : undefined}
+            demoIntro={starterDemo ? m.student_demo_intro() : undefined}
+            view={runnerRouteState.headerView}
+          />
+        }
+        header={
+          <StudentRunnerHeaderCard
+            demoHeading={starterDemo ? m.student_demo_heading() : undefined}
+            templateLabel={controlView.runnerTitle}
+            view={runnerRouteState.headerView}
+          />
+        }
         identityView={runnerRouteState.identityView}
         onStartAnotherAttempt={startAnotherAttempt}
         onStudentNameChange={(nextStudentName: string) => {

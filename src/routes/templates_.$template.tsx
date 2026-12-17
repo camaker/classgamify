@@ -167,20 +167,43 @@ function TemplateGuidePage() {
     guide.exampleColumnLabels ?? exampleColumnLabels[guide.exampleShape];
 
   return (
-    <Container className="px-4 py-10 md:py-16">
+    <Container className="px-4 py-4 md:py-6">
       <div className="mx-auto max-w-6xl space-y-16 pb-16">
-        <nav aria-label="Breadcrumb" className="text-muted-foreground text-sm">
-          <a
-            className="hover:text-foreground hover:underline"
-            href={Routes.Templates}
+        {/* First screen: heading and the playable example. */}
+        <div className="space-y-3 [--tool-top:17rem] md:[--tool-top:14rem]">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-muted-foreground text-sm"
           >
-            {TEMPLATES_BREADCRUMB_LABEL}
-          </a>
-          <span aria-hidden="true" className="mx-2">
-            /
-          </span>
-          <span className="text-foreground">{guide.breadcrumbLabel}</span>
-        </nav>
+            <a
+              className="hover:text-foreground hover:underline"
+              href={Routes.Templates}
+            >
+              {TEMPLATES_BREADCRUMB_LABEL}
+            </a>
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+            <span className="text-foreground">{guide.breadcrumbLabel}</span>
+          </nav>
+          <h1 className="text-balance font-bold text-2xl leading-tight tracking-tight md:text-4xl">
+            {guide.h1}
+          </h1>
+          <section
+            aria-labelledby="try-it-heading"
+            className="scroll-mt-24 space-y-3"
+            id="try-it"
+          >
+            <h2 id="try-it-heading" className="font-semibold text-primary">
+              Try the {guide.breadcrumbLabel.toLowerCase()} activity now
+            </h2>
+            <TemplateLiveDemo key={guide.type} templateType={guide.type} />
+            <p className="max-w-3xl text-muted-foreground text-sm leading-6">
+              Edit the rows, play the activity, and check your answers. Nothing
+              is saved or sent, and no account is needed.
+            </p>
+          </section>
+        </div>
 
         <section className="grid gap-10 border-b pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.85fr)] lg:items-center">
           <div className="space-y-6">
@@ -189,9 +212,6 @@ function TemplateGuidePage() {
               Free classroom game template
             </Badge>
             <div className="space-y-4">
-              <h1 className="max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-5xl">
-                {guide.h1}
-              </h1>
               <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
                 {guide.intro}
               </p>
@@ -276,23 +296,6 @@ function TemplateGuidePage() {
               Replace it with content from your own lesson in the editor.
             </p>
           </aside>
-        </section>
-
-        <section
-          aria-labelledby="try-it-heading"
-          className="scroll-mt-24 space-y-5"
-          id="try-it"
-        >
-          <div className="max-w-3xl space-y-2">
-            <h2 id="try-it-heading" className="text-3xl font-semibold">
-              Try the {guide.breadcrumbLabel.toLowerCase()} activity now
-            </h2>
-            <p className="leading-7 text-muted-foreground">
-              Edit the rows, play the activity, and check your answers. Nothing
-              is saved or sent, and no account is needed.
-            </p>
-          </div>
-          <TemplateLiveDemo key={guide.type} templateType={guide.type} />
         </section>
 
         <section aria-labelledby="template-uses-heading" className="space-y-7">

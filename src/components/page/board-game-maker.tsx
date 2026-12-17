@@ -12,11 +12,7 @@ import {
   readSharedToolOption,
 } from '@/lib/shared-tool-link';
 import { cn } from '@/lib/utils';
-import {
-  IconLayoutDashboard,
-  IconPrinter,
-  IconShare,
-} from '@tabler/icons-react';
+import { IconPrinter, IconShare } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 
 const SAMPLE_SPACES = [
@@ -87,24 +83,117 @@ export function BoardGameMakerTool() {
   return (
     <section aria-labelledby="board-maker-heading" className="space-y-6">
       <style>{PRINT_STYLES}</style>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="board-maker-heading" className="text-2xl font-semibold">
-            Build a printable board game
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            Put one prompt on each space. Print the board and play with one die
-            and a counter per group.
-          </p>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        {/* The board and its buttons share the first screen. */}
+        <div
+          className="flex max-h-[max(24rem,calc(100svh-var(--tool-top,12rem)))] min-w-0 flex-col gap-3 rounded-xl border bg-card p-3 shadow-sm md:p-4"
+          data-first-screen-game
+        >
+          {result.status === 'invalid' ? (
+            <div
+              className="rounded-lg border border-warning/50 bg-warning/10 p-4 text-sm"
+              role="status"
+            >
+              <p className="font-medium">Add a few more spaces.</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+                {result.errors.map((error) => (
+                  <li key={error}>{error}</li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div className="contents">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <h3 className="font-semibold text-lg">Printable board</h3>
+                <p className="hidden text-muted-foreground text-sm sm:block">
+                  Print one copy per group. A4 or Letter works.
+                </p>
+              </div>
+              <div className="min-h-0 overflow-auto overscroll-contain">
+                <div
+                  className="rounded-xl border bg-background p-2 sm:p-4 print:p-4"
+                  data-board-game-print
+                >
+                  <header className="border-b pb-2 print:pb-3">
+                    <h4 className="font-bold text-base sm:text-xl print:text-xl">
+                      {result.title}
+                    </h4>
+                    <p className="text-muted-foreground text-xs sm:text-sm print:mt-1 print:text-sm">
+                      Roll one die, move, and answer the prompt on your space.
+                    </p>
+                  </header>
+                  <div
+                    className="mt-2 grid gap-1 sm:gap-2 print:mt-4 print:gap-2"
+                    style={{
+                      gridTemplateColumns: `repeat(${result.columns}, minmax(0, 1fr))`,
+                    }}
+                  >
+                    {result.spaces.map((space) => (
+                      <div
+                        className={cn(
+                          'board-space flex min-h-20 min-w-0 flex-col gap-1 rounded-lg border bg-card p-1.5 sm:min-h-24 sm:p-3 print:min-h-28 print:gap-2 print:p-3',
+                          space.kind === 'start' &&
+                            'border-success/60 bg-success/5',
+                          space.kind === 'finish' &&
+                            'border-warning/60 bg-warning/5'
+                        )}
+                        key={space.index}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-x-2">
+                          <span className="font-semibold text-muted-foreground text-xs">
+                            {space.index}
+                          </span>
+                          {space.kind !== 'space' ? (
+                            <span className="font-bold text-[10px] uppercase tracking-wide">
+                              {space.kind}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="break-words text-[11px] leading-[1.3] sm:text-sm sm:leading-5 print:text-sm print:leading-5">
+                          {space.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              className={cn(buttonVariants(), 'w-full')}
+              disabled={!canPrint}
+              type="button"
+              onClick={() => window.print()}
+            >
+              <IconPrinter aria-hidden="true" className="size-4" />
+              Print board
+            </button>
+            <button
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'w-full bg-background'
+              )}
+              disabled={!canPrint}
+              type="button"
+              onClick={openShare}
+            >
+              <IconShare aria-hidden="true" className="size-4" />
+              Share this board
+            </button>
+          </div>
         </div>
-        <IconLayoutDashboard
-          aria-hidden="true"
-          className="size-8 text-primary/70"
-        />
-      </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="space-y-4 rounded-lg border bg-card p-5">
+        <div className="space-y-3 rounded-xl border bg-card p-4">
+          <div>
+            <h2 id="board-maker-heading" className="text-lg font-semibold">
+              Build a printable board game
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              Put one prompt on each space. Print the board and play with one
+              die and a counter per group.
+            </p>
+          </div>
           <label className="grid gap-2 text-sm font-medium">
             Board title
             <input
@@ -116,7 +205,7 @@ export function BoardGameMakerTool() {
           <label className="grid gap-2 text-sm font-medium">
             Spaces, one prompt per line
             <textarea
-              className="min-h-64 rounded-md border bg-background px-3 py-2 font-normal text-sm leading-6"
+              className="min-h-32 rounded-md border bg-background px-3 py-2 font-normal text-sm leading-6"
               value={spacesText}
               onChange={(event) => setSpacesText(event.target.value)}
             />
@@ -125,9 +214,6 @@ export function BoardGameMakerTool() {
             Six to 30 spaces. The first space is START and the last is FINISH.
             Use short prompts so they stay readable on the printed board.
           </p>
-        </div>
-
-        <div className="space-y-4 rounded-lg border bg-card p-5">
           <label className="grid gap-2 text-sm font-medium">
             Columns
             <select
@@ -149,28 +235,6 @@ export function BoardGameMakerTool() {
             Roll one die, move that many spaces, and answer the prompt. The
             first player to FINISH wins.
           </div>
-
-          <button
-            className={cn(buttonVariants(), 'w-full')}
-            disabled={!canPrint}
-            type="button"
-            onClick={() => window.print()}
-          >
-            <IconPrinter aria-hidden="true" className="size-4" />
-            Print board
-          </button>
-          <button
-            className={cn(
-              buttonVariants({ variant: 'outline' }),
-              'w-full bg-background'
-            )}
-            disabled={!canPrint}
-            type="button"
-            onClick={openShare}
-          >
-            <IconShare aria-hidden="true" className="size-4" />
-            Share this board
-          </button>
           <p
             className="text-xs leading-5 text-muted-foreground"
             aria-live="polite"
@@ -182,68 +246,6 @@ export function BoardGameMakerTool() {
         </div>
       </div>
 
-      {result.status === 'invalid' ? (
-        <div
-          className="rounded-lg border border-warning/50 bg-warning/10 p-4 text-sm"
-          role="status"
-        >
-          <p className="font-medium">Add a few more spaces.</p>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-            {result.errors.map((error) => (
-              <li key={error}>{error}</li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-xl font-semibold">Printable board</h3>
-            <p className="text-sm text-muted-foreground">
-              Print one copy per group. A4 or Letter works.
-            </p>
-          </div>
-          <div
-            className="rounded-xl border bg-background p-4"
-            data-board-game-print
-          >
-            <header className="border-b pb-3">
-              <h4 className="font-bold text-xl">{result.title}</h4>
-              <p className="mt-1 text-muted-foreground text-sm">
-                Roll one die, move, and answer the prompt on your space.
-              </p>
-            </header>
-            <div
-              className="mt-4 grid gap-2"
-              style={{
-                gridTemplateColumns: `repeat(${result.columns}, minmax(0, 1fr))`,
-              }}
-            >
-              {result.spaces.map((space) => (
-                <div
-                  className={cn(
-                    'board-space flex min-h-28 flex-col gap-2 rounded-lg border bg-card p-3',
-                    space.kind === 'start' && 'border-success/60 bg-success/5',
-                    space.kind === 'finish' && 'border-warning/60 bg-warning/5'
-                  )}
-                  key={space.index}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-muted-foreground text-xs">
-                      {space.index}
-                    </span>
-                    {space.kind !== 'space' ? (
-                      <span className="font-bold text-[10px] uppercase tracking-wide">
-                        {space.kind}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="text-sm leading-5">{space.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
       <ShareLinkDialog
         description="Anyone with the link opens the same title, prompts, and columns, ready to print. No account needed."
         kind="board"

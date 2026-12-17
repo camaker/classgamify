@@ -61,7 +61,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'line-match') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <LineMatchBoard
             answers={answers}
             disabled={disabled}
@@ -78,7 +78,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'matching-pairs') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <MatchingPairsBoard
             answers={answers}
             disabled={disabled}
@@ -95,7 +95,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'group-sort') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <GroupSortBoard
             answers={answers}
             disabled={disabled}
@@ -112,7 +112,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'fill-blank') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <FillBlankWorksheet
             answers={answers}
             disabled={disabled}
@@ -129,7 +129,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'open-box') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <OpenBoxRunner
             promptAsParagraph={promptAsParagraph}
             answers={answers}
@@ -147,7 +147,7 @@ export function StudentRuntimeItemList({
   if (listView.surface === 'listening') {
     return (
       <StudentRuntimeInteractionRegion listView={listView}>
-        <div className="mt-4">
+        <div>
           <ListeningRunner
             answers={answers}
             disabled={disabled}
