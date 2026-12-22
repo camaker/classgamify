@@ -393,6 +393,11 @@ export const SPELLING_WORKSHEET_FAQS: GuideFaq[] = [
       'No. The generator runs in your browser, does not ask you to sign up, and does not save your word list. A ClassGamify account is only needed if you want to turn the list into an online activity with student scores.',
   },
   {
+    question: 'Are there ready-made spelling lists by grade?',
+    answer:
+      'Yes. The grade and topic menu loads a starter list for kindergarten to grade 5, from short a words and sh, ch and th up to silent letters, adding -ing, and commonly misspelled words. Print it as it is or edit the words before printing.',
+  },
+  {
     question: 'Which grades is it for?',
     answer:
       'It works best from kindergarten to grade 5 and for English learners. Younger students do well with five to eight short words and the matching exercise; older students can handle twelve words with clues and the unscramble section.',

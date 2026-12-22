@@ -102,18 +102,37 @@ test('the new generator pages are listed in the sitemap', async ({
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain('/bingo-game-generator</loc>');
   expect(sitemap).toContain('/board-game-maker</loc>');
+  expect(sitemap).toContain('/spelling-worksheet-generator</loc>');
 });
 
 test('spelling worksheet generator builds a printable page from the list', async ({
   page,
 }) => {
   await page.goto('/spelling-worksheet-generator');
+  await page.waitForFunction(
+    () => document.documentElement.dataset.hydrated === 'true'
+  );
   await page.getByLabel('Spelling words').fill('cat\ndog\nfish\nbird');
   const sheet = page.locator('[data-spelling-print]');
-  await expect(sheet.getByText('Fill in the missing letters')).toBeVisible();
-  await expect(sheet.getByText('Unscramble the letters')).toBeVisible();
-  await expect(sheet.getByText('CAT')).toBeVisible();
+  await expect(
+    sheet.getByRole('heading', { name: /Fill in the missing letters/ })
+  ).toBeVisible();
+  await expect(
+    sheet.getByRole('heading', { name: /Unscramble the letters/ })
+  ).toBeVisible();
+  await expect(sheet).toContainText(/[A-D]\. CAT/);
   await expect(
     page.getByRole('button', { name: 'Print worksheet' })
   ).toBeEnabled();
+
+  await page
+    .getByLabel('Grade and topic preset')
+    .selectOption({ label: 'Grade 3: Silent letters' });
+  await expect(page.getByLabel('Spelling words')).toHaveValue(/^knee - /);
+  await expect(
+    sheet.getByRole('heading', { name: 'Spelling words: silent letters' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Example spelling word lists by grade' })
+  ).toBeVisible();
 });

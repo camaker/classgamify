@@ -947,7 +947,8 @@ introduction pages. The generator logic has a fast script-level gate via
 |---|---|---|
 | 1 | Bingo game generator makes printable cards | Open `/bingo-game-generator`; verify the H1, Title, FAQPage and BreadcrumbList JSON-LD, self canonical, no robots meta, and links to `/teachers` and `/templates`. Change the grid to 3x3 and cards to 2; verify two cards render with a FREE centre. Press Shuffle cards and verify the cards stay generated and Print cards is enabled. Verify `/fr/bingo-game-generator` returns 404. |
 | 2 | Board game maker makes a start-to-finish board | Open `/board-game-maker`; verify the H1, Title, FAQPage and BreadcrumbList JSON-LD, self canonical, no robots meta, and links to `/teachers` and `/templates`. Verify the default board has 12 spaces, the first says START and the last FINISH, change columns to 5 and the title to a unit review, and verify the printed board updates. Verify `/fr/board-game-maker` returns 404. |
-| 3 | Generator pages enter the sitemap | Request `/sitemap.xml` and verify `/bingo-game-generator` and `/board-game-maker` are listed. |
+| 4 | Spelling worksheet generator builds a printable page with grade presets | Open `/spelling-worksheet-generator`; paste four words and verify the missing letters, unscramble, and capital letter match sections and an enabled Print worksheet button. Choose "Grade 3: Silent letters" in the grade and topic preset menu and verify the word list and worksheet title change. Verify the "Example spelling word lists by grade" section is visible. Helpers are gated by `pnpm exec tsx --test scripts/spelling-worksheet.test.ts`. |
+| 3 | Generator pages enter the sitemap | Request `/sitemap.xml` and verify `/bingo-game-generator`, `/board-game-maker`, and `/spelling-worksheet-generator` are listed. |
 
 ## 2. Authentication And Protected Routes
 

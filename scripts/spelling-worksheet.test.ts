@@ -5,6 +5,7 @@ import {
   buildSpellingWorksheet,
   parseSpellingWorksheetList,
   SPELLING_WORKSHEET_MAX_WORDS,
+  SPELLING_WORKSHEET_PRESETS,
   SPELLING_WORKSHEET_SAMPLE,
   scrambleWord,
 } from '@/pages/spelling-worksheet';
@@ -112,4 +113,13 @@ test('buildSpellingWorksheet matches upper case spellings when clues are missing
 test('buildSpellingWorksheet asks for more words when the list is too short', () => {
   const result = buildSpellingWorksheet({ seed: 1, text: 'cat\n\n' });
   assert.equal(result.status, 'invalid');
+});
+
+test('every grade preset builds a ready worksheet with unique ids', () => {
+  const ids = new Set(SPELLING_WORKSHEET_PRESETS.map((preset) => preset.id));
+  assert.equal(ids.size, SPELLING_WORKSHEET_PRESETS.length);
+  for (const preset of SPELLING_WORKSHEET_PRESETS) {
+    const result = buildSpellingWorksheet({ seed: 1, text: preset.words });
+    assert.equal(result.status, 'ready', preset.id);
+  }
 });

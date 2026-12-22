@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import {
   buildSpellingWorksheet,
   SPELLING_WORKSHEET_MAX_WORDS,
+  SPELLING_WORKSHEET_PRESETS,
   SPELLING_WORKSHEET_SAMPLE,
   SPELLING_WORKSHEET_SECTION_LABELS,
   SPELLING_WORKSHEET_SECTIONS,
@@ -37,6 +38,8 @@ const SECTION_DIRECTIONS: Record<SpellingWorksheetSection, string> = {
 export function SpellingWorksheetGenerator() {
   const textId = useId();
   const titleId = useId();
+  const presetId = useId();
+  const [preset, setPreset] = useState('g2-igh');
   const [text, setText] = useState(SPELLING_WORKSHEET_SAMPLE);
   const [title, setTitle] = useState('Spelling words: the igh sound');
   const [seed, setSeed] = useState(20261216);
@@ -52,6 +55,14 @@ export function SpellingWorksheetGenerator() {
     [seed, text]
   );
   const canPrint = result.status === 'ready' && sections.length > 0;
+
+  const applyPreset = (id: string) => {
+    setPreset(id);
+    const match = SPELLING_WORKSHEET_PRESETS.find((item) => item.id === id);
+    if (!match) return;
+    setText(match.words);
+    setTitle(match.title);
+  };
 
   const toggleSection = (section: SpellingWorksheetSection) => {
     setSections((current) =>
@@ -190,6 +201,24 @@ export function SpellingWorksheetGenerator() {
             </p>
           </div>
           <div className="grid gap-2">
+            <label className="text-sm font-medium" htmlFor={presetId}>
+              Grade and topic preset
+            </label>
+            <select
+              className="h-10 rounded-md border bg-background px-3 text-sm"
+              id={presetId}
+              value={preset}
+              onChange={(event) => applyPreset(event.target.value)}
+            >
+              {SPELLING_WORKSHEET_PRESETS.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.grade}: {item.label}
+                </option>
+              ))}
+              <option value="custom">My own word list</option>
+            </select>
+          </div>
+          <div className="grid gap-2">
             <label className="text-sm font-medium" htmlFor={titleId}>
               Worksheet title
             </label>
@@ -209,7 +238,10 @@ export function SpellingWorksheetGenerator() {
               className="min-h-32 rounded-md border bg-background px-3 py-2 font-normal text-sm leading-6"
               id={textId}
               value={text}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => {
+                setText(event.target.value);
+                setPreset('custom');
+              }}
             />
           </div>
           <p className="text-xs leading-5 text-muted-foreground">

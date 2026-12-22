@@ -39,6 +39,103 @@ export const SPELLING_WORKSHEET_SAMPLE = [
   'fright - a sudden feeling of fear',
 ].join('\n');
 
+export type SpellingWorksheetPreset = {
+  grade: string;
+  id: string;
+  label: string;
+  title: string;
+  words: string;
+};
+
+/**
+ * Starter lists by grade band and spelling pattern. They load into the
+ * generator so a teacher can print straight away or edit the words first.
+ */
+export const SPELLING_WORKSHEET_PRESETS: SpellingWorksheetPreset[] = [
+  {
+    grade: 'Kindergarten',
+    id: 'k-short-a',
+    label: 'Short a words',
+    title: 'Spelling words: short a',
+    words: ['cat', 'hat', 'map', 'bag', 'fan', 'jam'].join('\n'),
+  },
+  {
+    grade: 'Grade 1',
+    id: 'g1-digraphs',
+    label: 'sh, ch and th',
+    title: 'Spelling words: sh, ch and th',
+    words: [
+      'ship',
+      'shop',
+      'chin',
+      'chop',
+      'that',
+      'with',
+      'fish',
+      'much',
+    ].join('\n'),
+  },
+  {
+    grade: 'Grade 2',
+    id: 'g2-igh',
+    label: 'The igh sound',
+    title: 'Spelling words: the igh sound',
+    words: SPELLING_WORKSHEET_SAMPLE,
+  },
+  {
+    grade: 'Grade 3',
+    id: 'g3-silent',
+    label: 'Silent letters',
+    title: 'Spelling words: silent letters',
+    words: [
+      'knee - the joint in the middle of your leg',
+      'knife - a tool for cutting',
+      'write - put words on paper',
+      'wrong - not correct',
+      'lamb - a young sheep',
+      'thumb - the short thick finger',
+      'climb - go up using hands and feet',
+      'listen - pay attention to a sound',
+    ].join('\n'),
+  },
+  {
+    grade: 'Grade 4',
+    id: 'g4-suffix',
+    label: 'Adding -ing',
+    title: 'Spelling words: adding -ing',
+    words: [
+      'hoping',
+      'making',
+      'riding',
+      'running',
+      'swimming',
+      'stopping',
+      'playing',
+      'reading',
+      'writing',
+      'shopping',
+    ].join('\n'),
+  },
+  {
+    grade: 'Grade 5',
+    id: 'g5-tricky',
+    label: 'Commonly misspelled words',
+    title: 'Spelling words: tricky words',
+    words: [
+      'because',
+      'friend',
+      'believe',
+      'separate',
+      'necessary',
+      'definitely',
+      'environment',
+      'government',
+      'library',
+      'February',
+    ].join('\n'),
+  },
+];
+
 export type SpellingWorksheetEntry = {
   clue?: string;
   word: string;
