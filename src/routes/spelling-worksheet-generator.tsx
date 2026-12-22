@@ -18,6 +18,10 @@ import {
 } from '@/lib/structured-data';
 import { cn } from '@/lib/utils';
 import { SPELLING_WORKSHEET_FAQS } from '@/pages/guide-faq-content';
+import {
+  parseSpellingWorksheetList,
+  SPELLING_WORKSHEET_PRESETS,
+} from '@/pages/spelling-worksheet';
 import { IconArrowRight, IconFileText } from '@tabler/icons-react';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
@@ -97,6 +101,38 @@ function SpellingWorksheetGeneratorPage() {
               letters, unscramble the letters, and draw a line to match. The
               answer key prints on its own page, and nothing you paste is saved.
             </p>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="spelling-worksheet-lists-heading"
+          className="space-y-7"
+        >
+          <div className="max-w-3xl space-y-3">
+            <h2
+              id="spelling-worksheet-lists-heading"
+              className="text-3xl font-semibold"
+            >
+              Example spelling word lists by grade
+            </h2>
+            <p className="leading-7 text-muted-foreground">
+              Each list below is a preset in the spelling worksheet generator
+              above. Pick it from the grade and topic menu to print it as it is,
+              or load it and swap in the words your class is learning.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SPELLING_WORKSHEET_PRESETS.map((preset) => (
+              <div className="space-y-2 rounded-xl border p-5" key={preset.id}>
+                <p className="text-muted-foreground text-sm">{preset.grade}</p>
+                <h3 className="font-semibold text-lg">{preset.label}</h3>
+                <p className="leading-7 text-muted-foreground">
+                  {parseSpellingWorksheetList(preset.words)
+                    .map((entry) => entry.word)
+                    .join(', ')}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
