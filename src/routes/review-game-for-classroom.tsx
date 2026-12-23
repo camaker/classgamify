@@ -74,7 +74,7 @@ const FORMATS = [
     detail:
       'Categories, parts of speech, or types. Students place each item in the right group.',
     href: '/templates/group-sort',
-    name: 'Group sort',
+    name: 'Group sort game',
   },
   {
     detail:

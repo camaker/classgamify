@@ -127,6 +127,19 @@ function TemplatesPage() {
           </p>
         ) : null}
 
+        {getLocale() === 'es' ? (
+          <p className="text-sm leading-6 text-muted-foreground">
+            ¿No sabes qué formato elegir? La guía de{' '}
+            <a
+              className="font-medium text-primary underline-offset-4 hover:underline"
+              href="/es/juegos-para-clase"
+            >
+              juegos para clase
+            </a>{' '}
+            explica cuándo usar cada uno y cómo compartirlo con tu grupo.
+          </p>
+        ) : null}
+
         <div className="rounded-lg border bg-card p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>

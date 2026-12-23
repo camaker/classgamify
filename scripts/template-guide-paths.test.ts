@@ -4,6 +4,7 @@ import { ACTIVITY_TEMPLATE_TYPES } from '@/activities/types';
 import { overwriteGetLocale } from '@/locale/paraglide/runtime';
 import { getTemplateDetailGuide } from '@/pages/template-guide-content';
 import { TEMPLATE_GUIDE_PATHS } from '@/pages/template-guide-paths';
+import { buildTemplateDemo } from '@/pages/template-live-demo';
 import {
   linkChangesLocale,
   PUBLIC_INDEXABLE_STATIC_ROUTES,
@@ -32,6 +33,17 @@ test('every template has a guide path and every /templates guide has copy', () =
     assert.equal(path, `/templates/${type}`);
     assert.ok(getTemplateDetailGuide(type), `${type} guide copy is missing`);
   }
+});
+
+test('every copyable guide example plays in the page editor', () => {
+  for (const templateType of ACTIVITY_TEMPLATE_TYPES) {
+    const sets = getTemplateDetailGuide(templateType)?.sampleSets?.sets ?? [];
+    for (const set of sets) {
+      const demo = buildTemplateDemo({ templateType, text: set.rows });
+      assert.equal(demo.status, 'ready', `${templateType}: ${set.title}`);
+    }
+  }
+  assert.ok(getTemplateDetailGuide('group-sort')?.sampleSets?.sets.length);
 });
 
 test('only blog links that leave the current locale reload the document', () => {

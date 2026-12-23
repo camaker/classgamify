@@ -33,6 +33,14 @@ export type TemplateDetailGuide = {
   studentSteps: string[];
   /** Optional pointer to a page that carries the ranking weight for this topic. */
   supportLink?: { href: string; label: string; lead: string };
+  /** Extra ready-to-copy sets, written in the format the page editor accepts. */
+  sampleSets?: {
+    intro: string;
+    sets: { rows: string; title: string }[];
+    title: string;
+  };
+  /** Numbered teacher steps for making the activity from scratch. */
+  makeSteps?: { steps: string[]; title: string };
   teacherTips: string[];
   type: TemplateDetailGuideType;
   useCases: { detail: string; title: string }[];
@@ -194,12 +202,12 @@ const TEMPLATE_DETAIL_GUIDES: Record<
   'group-sort': {
     type: 'group-sort',
     breadcrumbLabel: 'Group sort',
-    seoTitle: 'Group Sort Game Template: Sorting Activity for Class',
+    seoTitle: 'Group Sort Game Maker: Free Sorting Activity for Class',
     description:
-      'An editable group sort template: students place each item into the right category. See a real food, drink, and container example and share it as a student link.',
-    h1: 'Group sort template for classification practice',
+      'Make a group sort game: type your groups and items, play it on this page, then share a student link. Free to try, with ready-made class examples to copy.',
+    h1: 'Group sort game maker for your class',
     intro:
-      'Group sort asks students to put each item into the category where it belongs. It is a simple way to check whether students understand the idea behind a category, not just a single answer. You define the groups and the items in each one.',
+      'A group sort is a classroom game where students put each word or item into the category where it belongs. You name the groups and list the items, and the page mixes them into one board to sort. It shows whether students understand the idea behind a category, not just a single answer.',
     exampleShape: 'groups',
     exampleCaption: 'Example groups and items from the food-words starter',
     studentSteps: [
@@ -207,6 +215,39 @@ const TEMPLATE_DETAIL_GUIDES: Record<
       'They tap an item, then tap the group it belongs to.',
       'They submit when they finish, and you can review which items landed in the wrong group.',
     ],
+    makeSteps: {
+      title: 'How to make a group sort game',
+      steps: [
+        'Name two to four groups, such as noun, verb, and adjective.',
+        'In the "Your rows" box, write one group per line: the group name, a vertical bar, then its items separated by commas.',
+        'Select "Play with my rows" and sort the board yourself to check that every item fits only one group.',
+        'Open the editor, add the same groups, and save the activity with a free teacher account.',
+        'Publish the student link, or print the assignment for students who work on paper.',
+      ],
+    },
+    sampleSets: {
+      title: 'Group sort examples you can copy',
+      intro:
+        'Copy a set, paste it into the "Your rows" box at the top of this page, and select "Play with my rows".',
+      sets: [
+        {
+          title: 'Grammar: parts of speech',
+          rows: 'Noun | teacher, river, pencil, music\nVerb | carry, listen, build, whisper\nAdjective | tall, noisy, gentle, empty',
+        },
+        {
+          title: 'Science: states of matter',
+          rows: 'Solid | ice, wood, brick, coin\nLiquid | milk, rain, juice, vinegar\nGas | steam, oxygen, helium',
+        },
+        {
+          title: 'Science: animal groups',
+          rows: 'Mammal | dolphin, bat, horse\nBird | penguin, eagle, ostrich\nReptile | lizard, turtle, crocodile',
+        },
+        {
+          title: 'Math: odd and even numbers',
+          rows: 'Odd | 7, 13, 21, 35\nEven | 4, 18, 26, 50',
+        },
+      ],
+    },
     useCases: [
       {
         title: 'Science categories',
@@ -231,6 +272,16 @@ const TEMPLATE_DETAIL_GUIDES: Record<
     ],
     faqs: [
       {
+        question: 'What is a group sort game?',
+        answer:
+          'It is a sorting game with one mixed set of items and two or more named groups. Students decide which group each item belongs to, and the game checks every placement.',
+      },
+      {
+        question: 'How do you play group sort?',
+        answer:
+          'Tap an item, then tap the group it belongs to. Repeat until every item has a group, then check the answers. On this page you can start over or play again with your own rows.',
+      },
+      {
         question: 'How many groups can a sorting activity have?',
         answer:
           'You choose the groups in the editor. Two to four groups with a few items each work well for a short class activity.',
@@ -241,7 +292,7 @@ const TEMPLATE_DETAIL_GUIDES: Record<
           'Students tap or click an item and then the group it belongs to, which also works on touch screens.',
       },
       {
-        question: 'Is the group sort template free to use?',
+        question: 'Is the group sort game maker free?',
         answer:
           'Yes. The free plan includes every template, with limits on saved activities and open assignment links. Open the editable example, replace it with your own content, and publish a student link.',
       },
@@ -420,6 +471,16 @@ const TEMPLATE_DETAIL_GUIDES: Record<
       'Open the box puts each prompt behind a numbered box. Students open the boxes in any order and answer one prompt at a time. It suits whole-class review, speaking warm-ups, and exit tickets where you want short typed answers instead of multiple choice.',
     exampleShape: 'questions',
     exampleCaption: 'Example prompts with a model answer',
+    makeSteps: {
+      title: 'Open the box game maker: how to make one',
+      steps: [
+        'Write one prompt per box, such as a review question or a speaking task with a short answer.',
+        'In the "Your rows" box, put each prompt on its own line: the prompt, a vertical bar, then the answer.',
+        'Select "Play with my rows" and open a few boxes to check how the prompts read.',
+        'Open the editor, add the same prompts, and save the activity with a free teacher account.',
+        'Publish the student link, or open it on a projector and let the class choose the boxes.',
+      ],
+    },
     studentSteps: [
       'Students open the assignment link and type their name if you collect names.',
       'They tap a box to open its prompt, then type an answer.',
@@ -459,7 +520,7 @@ const TEMPLATE_DETAIL_GUIDES: Record<
           'Each prompt has a model answer for scoring. Capital letters and punctuation are ignored, but other differences are marked wrong, so add accepted alternatives separated by a slash. Review the typed responses in the results and talk through close variants with your class.',
       },
       {
-        question: 'Is the open the box template free to use?',
+        question: 'Is the open the box game maker free?',
         answer:
           'Yes. The free plan includes every template, with limits on saved activities and open assignment links. Open the editable example, replace it with your own content, and publish a student link.',
       },

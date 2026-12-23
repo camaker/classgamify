@@ -164,7 +164,7 @@ function WorksheetsPage() {
               className="grid gap-4 rounded-lg border bg-card p-5"
             >
               <h2 id="worksheets-how-heading" className="text-xl font-semibold">
-                How to make a matching worksheet
+                How to make a matching quiz or worksheet
               </h2>
               <ol className="list-inside list-decimal space-y-2 text-sm leading-7 text-muted-foreground">
                 <li>
@@ -185,7 +185,7 @@ function WorksheetsPage() {
                 search={{ source: 'worksheets', template: 'line-match' }}
                 className={cn(buttonVariants(), 'w-fit rounded-lg')}
               >
-                Make a matching worksheet
+                Make a matching quiz
                 <IconArrowRight className="size-4" />
               </Link>
               <p className="text-sm leading-6 text-muted-foreground">

@@ -298,6 +298,51 @@ function TemplateGuidePage() {
           </aside>
         </section>
 
+        {guide.makeSteps ? (
+          <section aria-labelledby="template-make-heading">
+            <h2 id="template-make-heading" className="text-3xl font-semibold">
+              {guide.makeSteps.title}
+            </h2>
+            <ol className="mt-5 max-w-3xl list-outside list-decimal space-y-2 pl-5 leading-7 text-muted-foreground">
+              {guide.makeSteps.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
+        {guide.sampleSets ? (
+          <section
+            aria-labelledby="template-samples-heading"
+            className="space-y-6"
+          >
+            <div className="max-w-3xl space-y-2">
+              <h2
+                id="template-samples-heading"
+                className="text-3xl font-semibold"
+              >
+                {guide.sampleSets.title}
+              </h2>
+              <p className="text-sm leading-6 text-muted-foreground">
+                {guide.sampleSets.intro}
+              </p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {guide.sampleSets.sets.map((set) => (
+                <div
+                  className="min-w-0 rounded-lg border bg-card p-5"
+                  key={set.title}
+                >
+                  <h3 className="text-lg font-semibold">{set.title}</h3>
+                  <pre className="mt-3 select-all whitespace-pre-wrap break-words font-sans text-sm leading-7 text-muted-foreground">
+                    {set.rows}
+                  </pre>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section aria-labelledby="template-uses-heading" className="space-y-7">
           <h2 id="template-uses-heading" className="text-3xl font-semibold">
             Ways teachers use the {guide.breadcrumbLabel.toLowerCase()} template

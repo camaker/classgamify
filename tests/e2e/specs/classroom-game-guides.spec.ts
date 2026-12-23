@@ -107,7 +107,7 @@ const templateGuides = [
   {
     path: '/templates/group-sort',
     template: 'group-sort',
-    heading: 'Group sort template for classification practice',
+    heading: 'Group sort game maker for your class',
     example: 'Container',
   },
   {
@@ -230,12 +230,31 @@ test('English template directory links every card to its guide', async ({
     })
   ).toBeVisible();
 
-  // Other locales have no template guides. Their one link is the demo button,
-  // which opens the playable English guide instead of the blocked /play/demo.
+  // Other locales link each card to the playable English guide, and the demo
+  // button opens the match-up guide instead of the blocked /play/demo.
   await page.goto('/es/templates');
   const guideLinks = page.getByRole('main').locator('a[href^="/templates/"]');
-  await expect(guideLinks).toHaveCount(1);
-  await expect(guideLinks).toHaveAttribute('href', '/templates/match-up');
+  await expect(guideLinks).toHaveCount(templateGuides.length + 1);
+  await expect(guideLinks.first()).toHaveAttribute(
+    'href',
+    '/templates/match-up'
+  );
+  await expect(
+    page.getByRole('main').locator('a[href="/es/juegos-para-clase"]')
+  ).toHaveCount(1);
+});
+
+test('footer links language versions so crawlers can reach them', async ({
+  page,
+}) => {
+  await page.goto('/worksheets');
+  const footer = page.locator('footer');
+  // Same page where the translation is indexable, home page otherwise.
+  await expect(footer.locator('a[href="/es/worksheets"]')).toHaveCount(1);
+  await expect(footer.locator('a[href="/ar/worksheets"]')).toHaveCount(0);
+  await footer.locator('a[href="/ar/"]').click();
+  await expect(page).toHaveURL(/\/ar\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
 });
 
 test('homepage explains the workflow, links examples, and answers FAQs', async ({
@@ -346,6 +365,27 @@ test('spelling generator checks typed answers in the browser', async ({
     });
   }).toPass({ timeout: 15_000 });
   await expect(page.getByText('Answer: bread')).toBeVisible();
+});
+
+test('group sort guide examples play in the editor on the same page', async ({
+  page,
+}) => {
+  await page.goto('/templates/group-sort');
+  await expect(
+    page.getByRole('heading', { name: 'How to make a group sort game' })
+  ).toBeVisible();
+  const sample = await page
+    .locator('section[aria-labelledby="template-samples-heading"] pre')
+    .first()
+    .innerText();
+  // The runner is interactive only after hydration, so retry the whole step.
+  await expect(async () => {
+    await page.getByLabel('Your rows').fill(sample);
+    await page.getByRole('button', { name: 'Play with my rows' }).click();
+    await expect(
+      page.locator('[data-first-screen-game]').getByText('whisper').first()
+    ).toBeVisible({ timeout: 1000 });
+  }).toPass();
 });
 
 test('sitemap carries lastmod and llms.txt lists the guides', async ({

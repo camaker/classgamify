@@ -207,7 +207,7 @@ function BoardGameMakerPage() {
               className="font-medium text-primary underline-offset-4 hover:underline"
               href="/templates/group-sort"
             >
-              group sort template
+              group sort game maker
             </a>{' '}
             when the content is a set of categories. The{' '}
             <a
