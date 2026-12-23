@@ -2,6 +2,7 @@ import { linkChangesLocale } from '@/seo/public-routes';
 import { ACTIVITY_TEMPLATE_TYPES } from '@/activities/types';
 import { m } from '@/locale/paraglide/messages';
 import Container from '@/components/layout/container';
+import { FooterLocaleLinks } from '@/components/layout/footer-locale-links';
 import { Logo } from '@/components/shared/logo';
 import { buttonVariants } from '@/components/ui/button';
 import { getFooterLinks } from '@/config/footer-config';
@@ -115,7 +116,9 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <FooterLocaleLinks pathname={pathname} />
+
+        <div className="mt-6 flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
           <span>
             &copy; {new Date().getFullYear()} {websiteConfig.metadata?.name}.{' '}
             {m.footer_rights_reserved()}

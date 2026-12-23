@@ -107,7 +107,7 @@ const templateGuides = [
   {
     path: '/templates/group-sort',
     template: 'group-sort',
-    heading: 'Group sort template for classification practice',
+    heading: 'Group sort game maker for your class',
     example: 'Container',
   },
   {
@@ -346,6 +346,27 @@ test('spelling generator checks typed answers in the browser', async ({
     });
   }).toPass({ timeout: 15_000 });
   await expect(page.getByText('Answer: bread')).toBeVisible();
+});
+
+test('group sort guide examples play in the editor on the same page', async ({
+  page,
+}) => {
+  await page.goto('/templates/group-sort');
+  await expect(
+    page.getByRole('heading', { name: 'How to make a group sort game' })
+  ).toBeVisible();
+  const sample = await page
+    .locator('section[aria-labelledby="template-samples-heading"] pre')
+    .first()
+    .innerText();
+  // The runner is interactive only after hydration, so retry the whole step.
+  await expect(async () => {
+    await page.getByLabel('Your rows').fill(sample);
+    await page.getByRole('button', { name: 'Play with my rows' }).click();
+    await expect(
+      page.locator('[data-first-screen-game]').getByText('whisper').first()
+    ).toBeVisible({ timeout: 1000 });
+  }).toPass();
 });
 
 test('sitemap carries lastmod and llms.txt lists the guides', async ({

@@ -78,6 +78,7 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     id: 'home',
     path: Routes.Root,
     lastmod: '2026-12-11',
+    localeLastmod: { ko: '2026-12-23' },
   },
   {
     id: 'templates',
@@ -154,7 +155,10 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
   ).map((template) => ({
     id: `template-${template}` as const,
     path: `${Routes.Templates}/${template}` as const,
-    lastmod: '2026-11-26',
+    lastmod:
+      template === 'group-sort' || template === 'open-box'
+        ? '2026-12-23'
+        : '2026-11-26',
     localized: false as const,
   })),
   {
@@ -162,7 +166,7 @@ export const PUBLIC_INDEXABLE_STATIC_ROUTES = [
     path: Routes.Worksheets,
     indexableLocales: ['en', 'zh', 'es'],
     lastmod: '2026-12-11',
-    localeLastmod: { en: '2026-12-16' },
+    localeLastmod: { en: '2026-12-23' },
   },
   {
     id: 'pricing',

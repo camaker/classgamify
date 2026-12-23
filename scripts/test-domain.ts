@@ -35768,10 +35768,10 @@ assert.deepEqual(worksheetsPageView, {
     title: 'How a worksheet reaches students',
   },
   hero: {
-    badgeLabel: 'Worksheet generator',
+    badgeLabel: 'Quiz and worksheet maker',
     description:
-      'Make a matching worksheet from your own word pairs. Students complete it online on any device, or you print it for paper, and you see every score. Fill-in-the-blank, sorting, and listening worksheets work the same way.',
-    title: 'Matching worksheet generator: one pair list, online or on paper',
+      'Make a matching quiz from your own word pairs. Students take it online on any device with automatic scoring, or you print the same pairs as a matching worksheet. Fill-in-the-blank, sorting, and listening worksheets work the same way.',
+    title: 'Matching quiz generator: play it online or print it as a worksheet',
   },
   heroActions: [
     {

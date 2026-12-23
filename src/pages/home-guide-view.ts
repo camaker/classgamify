@@ -3,7 +3,7 @@ import type {
   ActivityTemplateContentRequirement,
   ActivityTemplateType,
 } from '@/activities/types';
-import { getLocale } from '@/lib/locale';
+import { getLocale, type Locale } from '@/lib/locale';
 import { Routes } from '@/lib/routes';
 import { m } from '@/locale/paraglide/messages';
 import { TEMPLATE_GUIDE_PATHS } from '@/pages/template-guide-paths';
@@ -34,7 +34,7 @@ type HomeGuideMoreLink = {
     | typeof Routes.Worksheets;
 };
 
-type HomeGuideEnglishLink = {
+type HomeGuidePageLink = {
   href: string;
   label: string;
 };
@@ -53,8 +53,8 @@ type HomeGuideView = {
     title: string;
   };
   more: {
-    /** English-only guide pages; empty in other locales. */
-    guides: HomeGuideEnglishLink[];
+    /** Guide pages written for one locale; empty where none exist. */
+    guides: HomeGuidePageLink[];
     links: HomeGuideMoreLink[];
     title: string;
   };
@@ -77,15 +77,18 @@ function joinTemplateNames(names: string[]) {
   return names.join(m.activity_library_template_list_separator());
 }
 
-const HOME_ENGLISH_GUIDE_LINKS: HomeGuideEnglishLink[] = [
-  { href: '/classroom-quiz-game', label: 'Classroom quiz game' },
-  { href: '/classroom-matching-game', label: 'Matching game maker' },
-  {
-    href: '/review-game-for-classroom',
-    label: 'Review game for the classroom',
-  },
-  { href: '/spelling-game-generator', label: 'Spelling game generator' },
-];
+const HOME_GUIDE_LINKS: Partial<Record<Locale, HomeGuidePageLink[]>> = {
+  en: [
+    { href: '/classroom-quiz-game', label: 'Classroom quiz game' },
+    { href: '/classroom-matching-game', label: 'Matching game maker' },
+    {
+      href: '/review-game-for-classroom',
+      label: 'Review game for the classroom',
+    },
+    { href: '/spelling-game-generator', label: 'Spelling game generator' },
+  ],
+  es: [{ href: '/es/juegos-para-clase', label: 'Juegos para clase' }],
+};
 
 export function getTemplateNamesByRequirement(
   requirement: ActivityTemplateContentRequirement
@@ -177,7 +180,7 @@ export function buildHomeGuideView(): HomeGuideView {
       title: m.home_guide_more_title(),
       // Each guide gets its own anchor text so the home page does not repeat
       // one phrase for several targets.
-      guides: isEnglish ? HOME_ENGLISH_GUIDE_LINKS : [],
+      guides: HOME_GUIDE_LINKS[getLocale()] ?? [],
       links: [
         { label: m.home_guide_more_teachers(), to: Routes.Teachers },
         { label: m.home_guide_more_worksheets(), to: Routes.Worksheets },
