@@ -230,12 +230,31 @@ test('English template directory links every card to its guide', async ({
     })
   ).toBeVisible();
 
-  // Other locales have no template guides. Their one link is the demo button,
-  // which opens the playable English guide instead of the blocked /play/demo.
+  // Other locales link each card to the playable English guide, and the demo
+  // button opens the match-up guide instead of the blocked /play/demo.
   await page.goto('/es/templates');
   const guideLinks = page.getByRole('main').locator('a[href^="/templates/"]');
-  await expect(guideLinks).toHaveCount(1);
-  await expect(guideLinks).toHaveAttribute('href', '/templates/match-up');
+  await expect(guideLinks).toHaveCount(templateGuides.length + 1);
+  await expect(guideLinks.first()).toHaveAttribute(
+    'href',
+    '/templates/match-up'
+  );
+  await expect(
+    page.getByRole('main').locator('a[href="/es/juegos-para-clase"]')
+  ).toHaveCount(1);
+});
+
+test('footer links language versions so crawlers can reach them', async ({
+  page,
+}) => {
+  await page.goto('/worksheets');
+  const footer = page.locator('footer');
+  // Same page where the translation is indexable, home page otherwise.
+  await expect(footer.locator('a[href="/es/worksheets"]')).toHaveCount(1);
+  await expect(footer.locator('a[href="/ar/worksheets"]')).toHaveCount(0);
+  await footer.locator('a[href="/ar/"]').click();
+  await expect(page).toHaveURL(/\/ar\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
 });
 
 test('homepage explains the workflow, links examples, and answers FAQs', async ({

@@ -219,7 +219,7 @@ const TEMPLATE_DETAIL_GUIDES: Record<
       title: 'How to make a group sort game',
       steps: [
         'Name two to four groups, such as noun, verb, and adjective.',
-        'In the box beside the game, write one group per line: the group name, a vertical bar, then its items separated by commas.',
+        'In the "Your rows" box, write one group per line: the group name, a vertical bar, then its items separated by commas.',
         'Select "Play with my rows" and sort the board yourself to check that every item fits only one group.',
         'Open the editor, add the same groups, and save the activity with a free teacher account.',
         'Publish the student link, or print the assignment for students who work on paper.',
@@ -228,7 +228,7 @@ const TEMPLATE_DETAIL_GUIDES: Record<
     sampleSets: {
       title: 'Group sort examples you can copy',
       intro:
-        'Copy a set, paste it into the box beside the game at the top of this page, and select "Play with my rows".',
+        'Copy a set, paste it into the "Your rows" box at the top of this page, and select "Play with my rows".',
       sets: [
         {
           title: 'Grammar: parts of speech',
@@ -475,7 +475,7 @@ const TEMPLATE_DETAIL_GUIDES: Record<
       title: 'Open the box game maker: how to make one',
       steps: [
         'Write one prompt per box, such as a review question or a speaking task with a short answer.',
-        'In the box beside the game, put each prompt on its own line: the prompt, a vertical bar, then the answer.',
+        'In the "Your rows" box, put each prompt on its own line: the prompt, a vertical bar, then the answer.',
         'Select "Play with my rows" and open a few boxes to check how the prompts read.',
         'Open the editor, add the same prompts, and save the activity with a free teacher account.',
         'Publish the student link, or open it on a projector and let the class choose the boxes.',
