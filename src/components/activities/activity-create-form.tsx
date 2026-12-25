@@ -97,7 +97,7 @@ export function ActivityCreateForm({
     () => initialValues ?? getActivityEditorDefaultInput(),
     [initialValues]
   );
-  const [draftSourceText, setDraftSourceText] = useState(
+  const [draftSourceText, setDraftSourceText] = useState(() =>
     buildActivityEditorDraftSourceText(defaultValues)
   );
   const [draftItemCount, setDraftItemCount] = useState<number>(
