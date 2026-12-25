@@ -59,6 +59,7 @@ import { getPathWithLocale } from '@/lib/urls';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from '@tanstack/react-router';
 import {
+  memo,
   type ReactNode,
   startTransition,
   useCallback,
@@ -83,7 +84,7 @@ type ActivityCreateFormProps = {
   mode?: 'create' | 'edit';
 };
 
-export function ActivityCreateForm({
+function ActivityCreateFormView({
   activityId,
   initialValues,
   mode = 'create',
@@ -395,6 +396,9 @@ export function ActivityCreateForm({
     </Card>
   );
 }
+
+/** Memoized: session updates re-render the page around it, not this tree. */
+export const ActivityCreateForm = memo(ActivityCreateFormView);
 
 function ActivityEditorSection({
   children,

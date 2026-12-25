@@ -30,6 +30,7 @@ import {
   IconUsers,
 } from '@tabler/icons-react';
 import { Link } from '@tanstack/react-router';
+import { memo } from 'react';
 
 type ActivityPreviewProps = {
   activity: ActivitySeed;
@@ -40,7 +41,7 @@ type ActivityPreviewProps = {
   panel?: ActivityPreviewPanel;
 };
 
-export function ActivityPreview({
+function ActivityPreviewView({
   activity,
   assignment,
   compact = false,
@@ -169,6 +170,9 @@ export function ActivityPreview({
     </div>
   );
 }
+
+/** Memoized: session updates re-render the page around it, not this tree. */
+export const ActivityPreview = memo(ActivityPreviewView);
 
 function ActivityPreviewActionLink({
   action,

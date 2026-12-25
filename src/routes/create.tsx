@@ -18,7 +18,7 @@ import { seo } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 import { IconDeviceGamepad2, IconSparkles } from '@tabler/icons-react';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 
 export const Route = createFileRoute('/create')({
   validateSearch: (
@@ -81,7 +81,7 @@ function CreatePage() {
   const { source, template } = Route.useSearch();
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const [sessionReady, setSessionReady] = useState(false);
-  useEffect(() => setSessionReady(true), []);
+  useEffect(() => startTransition(() => setSessionReady(true)), []);
   const navigate = useNavigate();
   // Client-side navigations skip the server middleware; send signed-in
   // teachers to the workspace editor here too.
