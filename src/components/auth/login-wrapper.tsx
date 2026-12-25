@@ -10,7 +10,7 @@ import {
 import { Routes } from '@/lib/routes';
 import { getPathWithLocale, getSafeCallbackPath } from '@/lib/urls';
 import { useRouter } from '@tanstack/react-router';
-import React, { useEffect, useState } from 'react';
+import React, { startTransition, useEffect, useState } from 'react';
 interface LoginWrapperProps {
   children: React.ReactNode;
   mode?: 'modal' | 'redirect';
@@ -37,7 +37,7 @@ export function LoginWrapper({
   const [open, setOpen] = useState(false);
   const defaultCallbackUrl = getPathWithLocale(Routes.Create);
   useEffect(() => {
-    setMounted(true);
+    startTransition(() => setMounted(true));
   }, []);
   const handleRedirect = () => {
     const safeCallbackUrl = getSafeCallbackPath(

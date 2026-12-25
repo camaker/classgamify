@@ -1,4 +1,5 @@
 import type { AssignmentStatusFilter } from '@/assignments/list-filters';
+import { normalizeAssignmentListSearch } from '@/assignments/list-filters';
 import type { AssignmentListSummary } from '@/assignments/list-summary';
 import {
   assignmentListActionCopy,
@@ -11,6 +12,7 @@ import {
   NativeSelect,
   NativeSelectOption,
 } from '@/components/ui/native-select';
+import { useDebouncedSearchInput } from '@/hooks/use-debounced-search-input';
 import { IconFilter, IconSearch, IconX } from '@tabler/icons-react';
 
 type AssignmentListFiltersProps = {
@@ -34,6 +36,11 @@ export function AssignmentListFilters({
   summary,
   total,
 }: AssignmentListFiltersProps) {
+  const searchInput = useDebouncedSearchInput({
+    normalize: normalizeAssignmentListSearch,
+    onCommit: onSearch,
+    value: search,
+  });
   const searchDescriptionId = 'assignment-list-search-description';
   const statusFilterDescriptionId = 'assignment-status-filter-description';
   const searchPanelView = buildAssignmentListSearchPanelView({
@@ -54,18 +61,21 @@ export function AssignmentListFilters({
           <IconSearch className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 size-4 text-muted-foreground" />
           <Input
             id="assignment-list-search"
-            value={search}
+            value={searchInput.text}
             placeholder={assignmentListSearchCopy.placeholder}
             className="pl-9 pr-9"
             aria-describedby={searchDescriptionId}
-            onChange={(event) => onSearch(event.currentTarget.value)}
+            onChange={(event) => searchInput.change(event.currentTarget.value)}
           />
-          {searchPanelView.hasSearchValue ? (
+          {searchInput.text ? (
             <button
               type="button"
               aria-label={assignmentListSearchCopy.clearSearchLabel}
               className="-translate-y-1/2 absolute top-1/2 right-3 text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => onSearch('')}
+              onClick={() => {
+                searchInput.reset();
+                onSearch('');
+              }}
             >
               <IconX className="size-4" />
             </button>
@@ -120,7 +130,10 @@ export function AssignmentListFilters({
             type="button"
             variant="outline"
             className="w-full bg-background lg:w-auto"
-            onClick={onClear}
+            onClick={() => {
+              searchInput.reset();
+              onClear();
+            }}
           >
             <IconFilter className="size-4" />
             {assignmentListActionCopy.clearFilters}

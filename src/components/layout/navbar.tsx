@@ -26,7 +26,7 @@ import { UserButton } from '@/components/shared/user-button';
 import { LoginWrapper } from '@/components/auth/login-wrapper';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { websiteConfig } from '@/config/website';
 interface NavbarProps {
   scroll?: boolean;
@@ -42,8 +42,10 @@ export function Navbar({ scroll = true }: NavbarProps) {
   const showBarBg = scroll && scrolled;
   // Sync mount (avoid auth hydration mismatch) and close menu on route change
   useEffect(() => {
-    setMounted(true);
-    setMenuValue(null);
+    startTransition(() => {
+      setMounted(true);
+      setMenuValue(null);
+    });
   }, [pathname]);
   return (
     <header

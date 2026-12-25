@@ -58,11 +58,21 @@ import { m } from '@/locale/paraglide/messages';
 import { getPathWithLocale } from '@/lib/urls';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from '@tanstack/react-router';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import {
+  type ReactNode,
+  startTransition,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { toastPlanLimitOrError } from '@/components/payment/plan-limit-toast';
 import { PlanLimitNotice } from '@/components/payment/plan-limit-notice';
+import { useDeferredFormValues } from '@/hooks/use-deferred-form-values';
 import { usePlanUsage } from '@/hooks/use-plan-usage';
 import { buildPlanLimitReachedMessage } from '@/payment/plan-usage-view';
 import { trackPvuvEvent } from '@/lib/pvuv-event';
@@ -103,8 +113,12 @@ export function ActivityCreateForm({
     resolver: (values, context, options) =>
       zodResolver(createActivityInputSchema)(values, context, { ...options }),
   });
-  const selectedTemplate = form.watch('templateType');
-  const watchedValues = form.watch();
+  // Derived panels follow the form in a transition, so typing in a field only
+  // re-renders that field before the next paint.
+  const watchedValues = useDeferredFormValues(form);
+  const selectedTemplate = watchedValues.templateType;
+  const { sourceMaterials } = watchedValues;
+  const deferredDraftSourceText = useDeferredValue(draftSourceText);
   const isGeneratingDraft = draftMutation.isPending;
   const hasUser = isMounted && Boolean(session?.user);
   const { data: planUsage } = usePlanUsage(hasUser && mode === 'create');
@@ -120,18 +134,29 @@ export function ActivityCreateForm({
           planId: planUsage.planId,
         })
       : undefined;
-  const draftSourceState = buildActivityEditorDraftSourceState({
-    draftSourceText,
-    sourceMaterials: watchedValues.sourceMaterials,
-  });
-  const aiDraftPanelView = buildActivityEditorAiDraftPanelView({
-    draftSourceText,
-    hasUser,
-    isGeneratingDraft,
-    sourceState: draftSourceState,
-  });
+  const draftSourceState = useMemo(
+    () =>
+      buildActivityEditorDraftSourceState({
+        draftSourceText: deferredDraftSourceText,
+        sourceMaterials,
+      }),
+    [deferredDraftSourceText, sourceMaterials]
+  );
+  const aiDraftPanelView = useMemo(
+    () =>
+      buildActivityEditorAiDraftPanelView({
+        draftSourceText: deferredDraftSourceText,
+        hasUser,
+        isGeneratingDraft,
+        sourceState: draftSourceState,
+      }),
+    [deferredDraftSourceText, draftSourceState, hasUser, isGeneratingDraft]
+  );
   const modeView = buildActivityEditorModeView(mode);
-  const selectOptionsView = buildActivityEditorSelectOptions();
+  const selectOptionsView = useMemo(
+    () => buildActivityEditorSelectOptions(),
+    []
+  );
   const workflowView = useMemo(() => buildActivityEditorWorkflowView(), []);
   const templateView = useMemo(
     () =>
@@ -153,11 +178,17 @@ export function ActivityCreateForm({
   };
 
   useEffect(() => {
-    setIsMounted(true);
+    startTransition(() => setIsMounted(true));
   }, []);
 
+  // useForm already starts from the first initialValues; resetting to them on
+  // mount would render the whole editor a second time during hydration.
+  const appliedInitialValues = useRef(initialValues);
   useEffect(() => {
-    if (!initialValues) return;
+    if (!initialValues || initialValues === appliedInitialValues.current) {
+      return;
+    }
+    appliedInitialValues.current = initialValues;
     form.reset(initialValues);
     setDraftSourceText(buildActivityEditorDraftSourceText(initialValues));
     setDraftResult(undefined);
@@ -200,16 +231,17 @@ export function ActivityCreateForm({
     }
   }
 
-  function applyTemplateScaffold() {
+  const applyTemplateScaffold = useCallback(() => {
+    const current = form.getValues();
     const scaffoldApplication = buildActivityEditorTemplateScaffoldApplication({
-      current: form.getValues(),
-      templateType: selectedTemplate,
+      current,
+      templateType: current.templateType,
     });
     form.reset(scaffoldApplication.values);
     setDraftSourceText(scaffoldApplication.draftSourceText);
     setDraftResult(undefined);
     toast.success(scaffoldApplication.successMessage);
-  }
+  }, [form]);
 
   function syncAttachedMaterialsForDraft() {
     setDraftSourceText(

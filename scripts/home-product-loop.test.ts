@@ -24,3 +24,22 @@ test('homepage visual model and handoff share route constants', () => {
   assert.equal(pageView.hero.browseTemplatesAction.to, Routes.Templates);
   assert.equal(pageView.hero.worksheetAction.to, Routes.Worksheets);
 });
+
+test('homepage hero keeps create as the only solid button', () => {
+  const heroStart = HOME_ROUTE_SOURCE.indexOf('pageView.hero.primaryAction.to');
+  const heroEnd = HOME_ROUTE_SOURCE.indexOf('</section>', heroStart);
+  const hero = HOME_ROUTE_SOURCE.slice(heroStart, heroEnd);
+  const buttons = hero.match(/buttonVariants\(\{[^}]*\}\)/g) ?? [];
+
+  assert.equal(
+    buttons.filter((button) => !button.includes('variant:')).length,
+    1,
+    'Only the create action should use the solid default button.'
+  );
+  assert.match(hero, /browseTemplatesAction[\s\S]*worksheetAction/);
+  assert.doesNotMatch(
+    hero,
+    /text-primary|bg-primary/,
+    'Browse and worksheet links should not use the primary action color.'
+  );
+});
