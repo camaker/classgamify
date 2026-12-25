@@ -8,13 +8,14 @@ import type {
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { IconLayoutGrid, IconSparkles } from '@tabler/icons-react';
+import { memo } from 'react';
 
 type ActivityTemplateReadinessPanelProps = {
   sectionId?: string;
   summary: ActivityTemplateReadinessPanelSummary;
 };
 
-export function ActivityTemplateReadinessPanel({
+function ActivityTemplateReadinessPanelView({
   sectionId,
   summary,
 }: ActivityTemplateReadinessPanelProps) {
@@ -66,6 +67,10 @@ export function ActivityTemplateReadinessPanel({
     </div>
   );
 }
+
+export const ActivityTemplateReadinessPanel = memo(
+  ActivityTemplateReadinessPanelView
+);
 
 function ActivityTemplateReadyOption({
   option,

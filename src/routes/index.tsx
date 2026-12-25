@@ -125,14 +125,14 @@ function HomePage() {
                 <Link
                   to={pageView.hero.browseTemplatesAction.to}
                   aria-label={pageView.hero.browseTemplatesAction.ariaLabel}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
                 >
                   {pageView.hero.browseTemplatesAction.label} →
                 </Link>
                 <Link
                   to={pageView.hero.worksheetAction.to}
                   aria-label={pageView.hero.worksheetAction.ariaLabel}
-                  className="text-primary underline-offset-4 hover:underline"
+                  className="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
                 >
                   {pageView.hero.worksheetAction.label} →
                 </Link>

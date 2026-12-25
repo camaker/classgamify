@@ -3,6 +3,7 @@ import type {
   ActivitySourceMaterialFilter,
   ActivityTemplateFilter,
 } from '@/activities/library-filters';
+import { normalizeActivityLibrarySearch } from '@/activities/library-filters';
 import type { ActivityLibrarySummary } from '@/activities/library-summary';
 import {
   activityLibrarySearchCopy,
@@ -20,6 +21,7 @@ import {
   IconSearch,
   IconX,
 } from '@tabler/icons-react';
+import { useDebouncedSearchInput } from '@/hooks/use-debounced-search-input';
 
 type ActivityLibrarySearchProps = {
   isLoading: boolean;
@@ -54,6 +56,11 @@ export function ActivityLibrarySearch({
   total,
   value,
 }: ActivityLibrarySearchProps) {
+  const searchInput = useDebouncedSearchInput({
+    normalize: normalizeActivityLibrarySearch,
+    onCommit: onSearch,
+    value,
+  });
   const searchDescriptionId = 'activity-library-search-description';
   const sourceFilterDescriptionId = 'activity-source-filter-description';
   const statusFilterDescriptionId = 'activity-status-filter-description';
@@ -86,18 +93,21 @@ export function ActivityLibrarySearch({
           />
           <Input
             id="activity-library-search"
-            value={value}
+            value={searchInput.text}
             placeholder={activityLibrarySearchCopy.placeholder}
             className="pl-9 pr-9"
             aria-describedby={searchDescriptionId}
-            onChange={(event) => onSearch(event.currentTarget.value)}
+            onChange={(event) => searchInput.change(event.currentTarget.value)}
           />
-          {searchPanelView.hasSearchValue ? (
+          {searchInput.text ? (
             <button
               type="button"
               aria-label={activityLibrarySearchCopy.clearSearchLabel}
               className="-translate-y-1/2 absolute top-1/2 right-3 text-muted-foreground transition-colors hover:text-foreground"
-              onClick={onClearSearch}
+              onClick={() => {
+                searchInput.reset();
+                onClearSearch();
+              }}
             >
               <IconX aria-hidden="true" className="size-4" />
             </button>
@@ -221,7 +231,10 @@ export function ActivityLibrarySearch({
             variant="outline"
             size="sm"
             className="bg-background"
-            onClick={onClearFilters}
+            onClick={() => {
+              searchInput.reset();
+              onClearFilters();
+            }}
           >
             <IconX aria-hidden="true" className="size-4" />
             {activityLibrarySearchCopy.clearFiltersLabel}

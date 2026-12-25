@@ -5,13 +5,14 @@ import type {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { IconSparkles } from '@tabler/icons-react';
+import { memo } from 'react';
 
 type ActivityTemplateScaffoldPanelProps = {
   onApplyScaffold: () => void;
   setupView: ActivityEditorTemplateSetupView;
 };
 
-export function ActivityTemplateScaffoldPanel({
+function ActivityTemplateScaffoldPanelView({
   onApplyScaffold,
   setupView,
 }: ActivityTemplateScaffoldPanelProps) {
@@ -50,6 +51,10 @@ export function ActivityTemplateScaffoldPanel({
     </div>
   );
 }
+
+export const ActivityTemplateScaffoldPanel = memo(
+  ActivityTemplateScaffoldPanelView
+);
 
 function ActivityTemplateRequirementBadge({
   requirement,

@@ -134,7 +134,11 @@ export const Route = createRootRouteWithContext<{
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname }) ?? '';
   const canonicalPathname = getCanonicalPathname(pathname);
-  const matches = useRouterState({ select: (s) => s.matches }) ?? [];
+  // Select the boolean, not the matches array: the array changes several times
+  // per navigation and would re-render the navbar and footer each time.
+  const hasOnlyRootMatch = useRouterState({
+    select: (s) => (s.matches?.length ?? 0) <= 1,
+  });
   const isAuthPages = canonicalPathname.startsWith(Routes.Auth);
   // Student play links stay focused: no marketing navbar or footer.
   const isStudentPlayPages = canonicalPathname.startsWith('/play/');
@@ -147,7 +151,7 @@ function RootComponent() {
   const isNotFound =
     canonicalPathname !== Routes.Root &&
     canonicalPathname !== '' &&
-    matches.length <= 1;
+    hasOnlyRootMatch;
 
   if (isAuthPages || isStudentPlayPages || isProtectedPages || isNotFound) {
     return (

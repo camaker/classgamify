@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/collapsible';
 import { Link, useLocation } from '@tanstack/react-router';
 import { IconChevronRight, IconMenu2, IconX } from '@tabler/icons-react';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Logo } from '@/components/shared/logo';
 import { ModeSwitcherHorizontal } from '@/components/theme/mode-switcher-horizontal';
@@ -38,7 +38,7 @@ export function NavbarMobile({ className, ...props }: NavbarMobileProps) {
   // The session is only read after mount (avoids a hydration mismatch); the bar
   // itself is in the server HTML, so the page below does not move down later.
   useEffect(() => {
-    setMounted(true);
+    startTransition(() => setMounted(true));
     setOpen(false);
   }, [pathname]);
   return (

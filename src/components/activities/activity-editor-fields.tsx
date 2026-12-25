@@ -23,14 +23,14 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { m } from '@/locale/paraglide/messages';
 import { IconPaperclip } from '@tabler/icons-react';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, memo, type ReactNode } from 'react';
 import type { Control } from 'react-hook-form';
 
 type ActivityEditorFieldsProps = {
   control: Control<CreateActivityInput>;
 };
 
-export function ActivityEditorPrimaryFields({
+function ActivityEditorPrimaryFieldsView({
   control,
   templateView,
 }: ActivityEditorFieldsProps & {
@@ -75,7 +75,11 @@ export function ActivityEditorPrimaryFields({
   );
 }
 
-export function ActivityEditorDetailsFields({
+export const ActivityEditorPrimaryFields = memo(
+  ActivityEditorPrimaryFieldsView
+);
+
+function ActivityEditorDetailsFieldsView({
   control,
   selectOptionsView,
 }: ActivityEditorFieldsProps & {
@@ -181,12 +185,18 @@ export function ActivityEditorDetailsFields({
   );
 }
 
-export function ActivityEditorStructuredContentFields({
+export const ActivityEditorDetailsFields = memo(
+  ActivityEditorDetailsFieldsView
+);
+
+type StructuredContentFieldsProps = ActivityEditorFieldsProps & {
+  requirements: readonly ActivityTemplateContentRequirement[];
+};
+
+function ActivityEditorStructuredContentFieldsView({
   control,
   requirements,
-}: ActivityEditorFieldsProps & {
-  requirements: readonly ActivityTemplateContentRequirement[];
-}) {
+}: StructuredContentFieldsProps) {
   const primaryContent = CONTENT_REQUIREMENT_ORDER.filter(
     (kind: StructuredContentKind) => requirements.includes(kind)
   );
@@ -388,6 +398,14 @@ export function ActivityEditorStructuredContentFields({
     </>
   );
 }
+
+export const ActivityEditorStructuredContentFields = memo(
+  ActivityEditorStructuredContentFieldsView,
+  // Template views are rebuilt per render, so compare requirements by value.
+  (previous, next) =>
+    previous.control === next.control &&
+    previous.requirements.join() === next.requirements.join()
+);
 
 /** The structured content lists a template can play from. */
 type StructuredContentKind = 'groups' | 'pairs' | 'questions';
